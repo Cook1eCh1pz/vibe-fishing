@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vibe Fishing: pick a look</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c0c0c;color:#e6e6e6;font:15px/1.5 "Cascadia Mono",Consolas,Menlo,monospace}
+main{max-width:1500px;margin:auto;padding:24px 20px 60px}
+h1{font-size:20px;margin:0 0 4px}p{margin:0;color:#9a9a9a}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px;margin-top:28px}
+h2{font-size:16px;margin:0}h2 span{color:#9a9a9a;margin-right:8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid #2c2c2c;margin-top:10px}
+.pair canvas{width:100%;display:block}
+@media(max-width:1000px){#grid{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>Pick a look</h1><p>Same frog, same two rods. Left: the normal rod. Right: an aura rod. Everything is made of real terminal characters.</p>
+<div id="grid"></div></main>
+<script type="module">
+// Animated effects for sprites. Pure functions of time: no state, no DOM, no Node, so the
+// web gallery and the game share this file. `fx` lines in a sprite file become { type, ...options }.
+const RGB = new Map()
+const rgb = hex => {
+  let c = RGB.get(hex)
+  if (!c) RGB.set(hex, c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)))
+  return c
+}
+const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
+const rand = n => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s) }
+const mod = (a, n) => ((a % n) + n) % n
+const wave = (t, every) => 0.5 - 0.5 * Math.cos((t / every) * Math.PI * 2)
+const spin = ([r, g, b], turn) => {
+  const a = turn * Math.PI * 2, c = Math.cos(a), s = Math.sin(a) * 0.57735, k = (1 - c) / 3
+  const m = [c + k, k - s, k + s]
+  return [r * m[0] + g * m[1] + b * m[2], r * m[2] + g * m[0] + b * m[1], r * m[1] + g * m[2] + b * m[0]].map(v => Math.max(0, Math.min(255, v)))
+}
+
+const FX = {
+  shimmer: { color: '#ffffff', every: 3, width: 3, power: 0.7, keys: '' },
+  pulse: { keys: '', color: '#ffffff', every: 2, power: 0.6 },
+  cycle: { keys: '', every: 1 },
+  hue: { keys: '', every: 6, spread: 0.03 },
+  glow: { color: '#ffffff', size: 2, power: 0.4, every: 3, at: 'all', rainbow: 0 },
+  sparks: { colors: '#ffffff', count: 5, at: 'all', move: 'up', life: 1.6, reach: 6, shape: 'dot' },
+  orbit: { colors: '#ffffff', count: 2, at: 'reel', radius: 7, tilt: 0.4, every: 3, trail: 3 },
+  bolt: { color: '#ffffff', every: 1.4, count: 1 },
+  flame: { colors: '#fff3b0,#ffb13d,#e8482e', height: 4, keys: '', density: 0.6 },
+  rings: { color: '#ffffff', at: 'tip', every: 2, size: 7 },
+  glitch: { every: 2.2, colors: '#ff2e88,#2ef2ff', shift: 3 },
+}
+
+function parseFx(text) {
+  const [type, ...rest] = text.trim().split(/\s+/)
+  const defaults = FX[type]
+  if (!defaults) throw new Error(`unknown fx "${type}"; known: ${Object.keys(FX).join(' ')}`)
+  const fx = { type, ...defaults }
+  for (const pair of rest) {
+    const at = pair.indexOf('='), key = pair.slice(0, at), value = pair.slice(at + 1)
+    if (!(key in defaults)) throw new Error(`fx ${type} has no option "${key}"; it takes ${Object.keys(defaults).join(' ')}`)
+    fx[key] = typeof defaults[key] === 'number' ? Number(value) : value
+    if (Number.isNaN(fx[key])) throw new Error(`fx ${type} ${key}: "${value}" is not a number`)
+  }
+  return fx
+}
+
+const cache = new WeakMap()
+function shapeOf(rows) {
+  let s = cache.get(rows)
+  if (!s) {
+    s = []
+    rows.forEach((row, y) => { for (let x = 0; x < row.length; x++) if (row[x] !== '.') s.push({ x, y, k: row[x] }) })
+    cache.set(rows, s)
+  }
+  return s
+}
+
+/** Draws `sprite` at `t` seconds with `margin` spare pixels on each side. Returns { w, h, px }, px holding [r,g,b,alpha] or undefined. */
+function render(sprite, t = 0, frame = 'idle', margin = 8) {
+  const rows = sprite.frames[frame] ?? sprite.frames.idle, shape = shapeOf(rows)
+  const w = rows[0].length + margin * 2, h = rows.length + margin * 2, px = Array(w * h), fxs = sprite.fx ?? []
+  const spot = at => at === 'tip' ? (frame === 'bend' && sprite.anchors.tipbend) || sprite.anchors.tip : sprite.anchors[at] ?? sprite.anchors.grip
+  const has = (keys, k) => keys === '' || keys.includes(k)
+  const blend = (x, y, c, a) => {
+    x = Math.round(x) + margin; y = Math.round(y) + margin
+    if (a <= 0.02 || x < 0 || y < 0 || x >= w || y >= h) return
+    const i = y * w + x, under = px[i]
+    if (!under) { px[i] = [c[0], c[1], c[2], Math.min(1, a)]; return }
+    const out = a + under[3] * (1 - a)
+    px[i] = [...mix(under, c, a / out), out]
+  }
+  const pick = (list, i) => { const all = list.split(','); return rgb(all[mod(Math.floor(i), all.length)]) }
+
+  for (const f of fxs) if (f.type === 'glow') {
+    const near = f.at === 'all' ? shape : shape.filter(p => (p.x - spot(f.at).x) ** 2 + (p.y - spot(f.at).y) ** 2 < 36)
+    const best = new Map(), r = Math.ceil(f.size)
+    for (const p of near) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+      const d = Math.hypot(dx, dy), key = (p.y + dy + 64) * 256 + p.x + dx + 64
+      if (d <= f.size + 0.3 && d < (best.get(key) ?? 99)) best.set(key, d)
+    }
+    const level = f.power * (0.65 + 0.35 * wave(t, f.every))
+    for (const [key, d] of best) {
+      const x = key % 256 - 64, y = Math.floor(key / 256) - 64
+      blend(x, y, f.rainbow ? spin(rgb(f.color), t / f.every + (x - y) * 0.02) : rgb(f.color), level * (1 - d / (f.size + 1)))
+    }
+  }
+
+  const drawOrbit = (f, front) => {
+    const c = spot(f.at)
+    for (let i = 0; i < f.count; i++) for (let k = Math.round(f.trail); k >= 0; k--) {
+      const a = (t / f.every + i / f.count) * Math.PI * 2 - k * 0.22
+      if ((Math.sin(a) > 0) === front) blend(c.x + Math.cos(a) * f.radius, c.y + Math.sin(a) * f.radius * f.tilt, pick(f.colors, i), 1 - k / (f.trail + 1))
+    }
+  }
+  for (const f of fxs) if (f.type === 'orbit') drawOrbit(f, false)
+
+  for (const f of fxs) if (f.type === 'flame') {
+    const beat = Math.floor(t * 9)
+    for (const p of shape) if (has(f.keys, p.k) && rand(p.x * 7 + p.y * 13) < f.density) {
+      const tall = f.height * rand(p.x * 3 + p.y * 5 + beat)
+      for (let k = 1; k <= tall; k++) blend(p.x - k * 0.35 + (rand(beat + p.x + k) - 0.5), p.y - k, pick(f.colors, (k / (f.height + 0.01)) * f.colors.split(',').length), 0.9 - k / (f.height + 2))
+    }
+  }
+
+  const tear = fxs.find(f => f.type === 'glitch')
+  const torn = tear && mod(t, tear.every) < 0.35 ? Math.floor(t * 14) : 0
+  for (const p of shape) {
+    let c = rgb(sprite.palette[p.k]), dx = 0
+    const along = p.x - p.y
+    for (const f of fxs) {
+      if (f.type === 'cycle' && f.keys.includes(p.k)) c = rgb(sprite.palette[f.keys[mod(f.keys.indexOf(p.k) - Math.floor(t / f.every * f.keys.length), f.keys.length)]])
+      else if (f.type === 'hue' && has(f.keys, p.k)) c = spin(c, t / f.every - along * f.spread)
+      else if (f.type === 'pulse' && has(f.keys, p.k)) c = mix(c, rgb(f.color), f.power * wave(t, f.every))
+      else if (f.type === 'shimmer' && has(f.keys, p.k)) {
+        const d = Math.abs(along - (mod(t / f.every, 1) * 90 - 40))
+        if (d < f.width) c = mix(c, rgb(f.color), f.power * (1 - d / f.width))
+      }
+    }
+    if (torn && rand(Math.floor(p.y / 3) + torn) > 0.55) {
+      dx = Math.round((rand(Math.floor(p.y / 3) * 3 + torn) - 0.5) * 2 * tear.shift)
+      blend(p.x + dx - 1, p.y, pick(tear.colors, 0), 0.7); blend(p.x + dx + 1, p.y, pick(tear.colors, 1), 0.7)
+    }
+    blend(p.x + dx, p.y, c, 1)
+  }
+
+  for (const f of fxs) {
+    if (f.type === 'orbit') drawOrbit(f, true)
+    else if (f.type === 'rings') {
+      const c = spot(f.at), u = mod(t / f.every, 1), r = 1 + u * f.size
+      for (let a = 0; a < 40; a++) blend(c.x + Math.cos(a / 40 * Math.PI * 2) * r, c.y + Math.sin(a / 40 * Math.PI * 2) * r, rgb(f.color), 0.8 * (1 - u))
+    } else if (f.type === 'bolt') {
+      for (let i = 0; i < f.count; i++) {
+        const local = t + i * f.every * 0.37, n = Math.floor(local / f.every)
+        if (mod(local, f.every) > 0.22) continue
+        let { x, y } = shape[Math.floor(rand(n + i * 31) * shape.length)]
+        const a = rand(n * 3 + i) * Math.PI * 2
+        for (let k = 0; k < 7; k++) { blend(x, y, rgb(f.color), 1 - k * 0.08); x += Math.cos(a) + (rand(n + k * 9 + Math.floor(t * 18)) - 0.5) * 1.8; y += Math.sin(a) + (rand(n + k * 5 + Math.floor(t * 18)) - 0.5) * 1.8 }
+      }
+    } else if (f.type === 'sparks') {
+      for (let i = 0; i < f.count; i++) {
+        const local = t / f.life + i / f.count, n = Math.floor(local), u = local - n, seed = n * 17 + i * 101
+        const from = f.at === 'all' ? shape[Math.floor(rand(seed) * shape.length)] : { x: spot(f.at).x + (rand(seed) - 0.5) * 6, y: spot(f.at).y + (rand(seed + 1) - 0.5) * 6 }
+        const a = rand(seed + 2) * Math.PI * 2, d = u * f.reach, sway = Math.sin(u * 6 + i) * 1.2
+        const [x, y] = { up: [from.x + sway, from.y - d], down: [from.x + sway * 0.4, from.y + d], out: [from.x + Math.cos(a) * d, from.y + Math.sin(a) * d], in: [from.x + Math.cos(a) * (f.reach - d), from.y + Math.sin(a) * (f.reach - d)], still: [from.x + Math.cos(a) * 3, from.y + Math.sin(a) * 3] }[f.move] ?? [from.x, from.y]
+        const c = pick(f.colors, rand(seed + 3) * 99), level = Math.sin(u * Math.PI)
+        blend(x, y, c, level)
+        if (f.shape === 'plus' && level > 0.6) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) blend(x + dx, y + dy, c, level * 0.6)
+      }
+    }
+  }
+  return { w, h, px }
+}
+
+{
+// Render styles: turn a pixel buffer from fx.mjs into terminal cells. One cell covers 1x2 pixels and
+// holds one character, one text colour and one background, which is all a terminal can draw.
+const lum = c => (c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11) / 255
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
+const DOT = [[0x01, 0x08], [0x02, 0x10], [0x04, 0x20], [0x40, 0x80]]
+const CODE = 'const fish=await(cast)=>{if(bug)return;}'
+const scale = (c, k) => [c[0] * k, c[1] * k, c[2] * k]
+// Dotted looks have no filled area to carry dark colours, so lift them until they show on black.
+// Glow pixels keep their hue but fade, so an aura never outshines the rod inside it.
+const lift = c => { const l = lum(c), k = c[3] > 0.9 ? 1 : 0.35 + 0.65 * c[3]; return [0, 1, 2].map(i => (c[i] + Math.max(0, 0.3 - l) * 150) * k) }
+// Near-black pixels (pupils, mouths) become gaps: that is how a dotted face stays readable.
+const ink = p => !p || (p[3] > 0.9 && lum(p) < 0.19) ? 0 : p[3] > 0.9 ? 0.3 + 0.7 * Math.sqrt(lum(p)) : p[3] * 0.55
+const flat = (a, b) => a?.[3] > 0.9 && b?.[3] > 0.9 && Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) < 130
+const dim = (p, k) => p && [p[0] * k, p[1] * k, p[2] * k, p[3]]
+// One text colour for two pixels: blend near colours, otherwise the stronger one wins.
+const pair = (a, b) => {
+  if (!a || !b) return a ?? b
+  const d = Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2])
+  if (d < 130) return [0, 1, 2, 3].map(i => (a[i] + b[i]) / 2)
+  return ink(a) >= ink(b) ? a : b
+}
+const braille = (x, y, a, b, level) => {
+  let bits = 0
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 2; c++) {
+    const v = level(r < 2 ? a : b)
+    if (v > (BAYER[((y * 4 + r) % 4) * 4 + (x * 2 + c) % 4] + 0.5) / 16) bits |= DOT[r][c]
+  }
+  return bits ? String.fromCharCode(0x2800 + bits) : ' '
+}
+const blocks = (a, b, bg) => {
+  const on = p => p && p[3] > 0.02 ? [0, 1, 2].map(i => bg[i] + (p[i] - bg[i]) * p[3]) : null
+  const t = on(a), u = on(b)
+  return t ? { ch: '▀', fg: t, bg: u } : u ? { ch: '▄', fg: u } : null
+}
+const ramp = (chars, a, b) => chars[Math.min(chars.length - 1, Math.floor((ink(a) + ink(b)) / 2 * chars.length * 0.999))]
+const half = (a, b, both, top, bottom) => ink(a) > 0.12 && ink(b) > 0.12 ? both : ink(a) > 0.12 ? top : ink(b) > 0.12 ? bottom : ' '
+
+const STYLES = [
+  { id: 'blocks', name: 'Blocks', about: 'What we have now.', cell: (x, y, a, b, bg) => blocks(a, b, bg) },
+  { id: 'dots', name: 'Dots', about: 'Every pixel becomes four tiny dots.', cell: (x, y, a, b) => ({ ch: braille(x, y, a, b, p => ink(p) && (p[3] > 0.9 ? 1 : p[3] * 0.6)), fg: lift(pair(a, b)) }) },
+  { id: 'halftone', name: 'Halftone', about: 'Brighter means more dots, like a newspaper photo.', cell: (x, y, a, b) => ({ ch: braille(x, y, a, b, ink), fg: lift(pair(a, b)) }) },
+  { id: 'soft', name: 'Soft dots', about: 'Dots over a dark tint of the same colour.', cell: (x, y, a, b, bg) => {
+    const c = pair(a, b)
+    if (flat(a, b)) return { ch: braille(x, y, a, b, p => 0.25 + ink(p) * 0.4), fg: c, bg: scale(c, 0.62) }
+    return a?.[3] > 0.9 || b?.[3] > 0.9 ? blocks(dim(a, 0.8), dim(b, 0.8), bg) : { ch: braille(x, y, a, b, ink), fg: lift(c) } } },
+  { id: 'led', name: 'LED board', about: 'One dot per pixel on an even grid.', cell: (x, y, a, b) => {
+    const bits = (ink(a) > 0.1 ? 0x01 : 0) | (ink(b) > 0.1 ? 0x04 : 0)
+    return { ch: bits ? String.fromCharCode(0x2800 + bits) : ' ', fg: lift(pair(a, b)) } } },
+  { id: 'big', name: 'Big dots', about: 'Round dots that grow with brightness.', cell: (x, y, a, b) => ({ ch: half(a, b, ramp('··•●●●', a, b), '˙', '.'), fg: lift(pair(a, b)) }) },
+  { id: 'ascii', name: 'Classic ASCII', about: 'Keyboard characters, light to heavy.', cell: (x, y, a, b) => {
+    const both = ink(a) > 0.12 && ink(b) > 0.12
+    return { ch: both ? ramp('.:-=+*#%@@', a, b) : half(a, b, '', '"', '_'), fg: lift(pair(a, b)) } } },
+  { id: 'code', name: 'Made of code', about: 'The picture is written in code.', cell: (x, y, a, b) => ({ ch: ink(a) + ink(b) > 0.3 ? CODE[(x + y * 7) % CODE.length] : ' ', fg: lift(pair(a, b)) }) },
+  { id: 'hatch', name: 'Pen strokes', about: 'Slanted lines, like a sketch.', cell: (x, y, a, b) => {
+    const v = (ink(a) + ink(b)) / 2
+    return { ch: v > 0.72 ? '╳' : v > 0.12 ? '╱' : v > 0.05 ? '·' : ' ', fg: lift(pair(a, b)) } } },
+  { id: 'shade', name: 'Grain', about: 'Shaded blocks with a rough texture.', cell: (x, y, a, b, bg) => {
+    const c = pair(a, b)
+    if (flat(a, b)) return { ch: (x + y) % 2 ? '▒' : '░', fg: c, bg: scale(c, 0.6) }
+    return a?.[3] > 0.9 || b?.[3] > 0.9 ? blocks(dim(a, 0.85), dim(b, 0.85), bg) : { ch: ink(a) + ink(b) > 0.1 ? '░' : ' ', fg: lift(c) } } },
+  { id: 'outline', name: 'Outline', about: 'Dotted edges, nearly empty inside.', cell: (x, y, a, b, bg, at) => {
+    const edge = (px, py) => { const p = at(px, py); if (!p || !ink(p)) return 0; if (p[3] < 0.9) return p[3] * 0.3
+      return [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([i, j]) => { const q = at(px + i, py + j); return !q || q[3] < 0.9 || Math.abs(lum(p) - lum(q)) > 0.25 }) ? 1 : 0.05 }
+    const ea = edge(x, y * 2), eb = edge(x, y * 2 + 1)
+    return { ch: braille(x, y, a, b, p => p === a ? ea : eb), fg: lift(ea >= eb ? a ?? b : b ?? a) } } },
+  { id: 'mix', name: 'Solid + dotted aura', about: 'Blocks for the character and rod, dots for the glow.', cell: (x, y, a, b, bg) => {
+    const s = p => p && p[3] > 0.95 ? p : null
+    return s(a) || s(b) ? blocks(s(a), s(b), bg) : { ch: braille(x, y, a, b, p => p ? p[3] * 0.8 : 0), fg: lift(pair(a, b)) } } },
+]
+
+/** Converts { w, h, px } to rows of cells: null or { ch, fg, bg }. */
+function toCells({ w, h, px }, style, bg = [12, 12, 12]) {
+  const at = (x, y) => x < 0 || y < 0 || x >= w || y >= h ? undefined : px[y * w + x]
+  return Array.from({ length: h / 2 }, (_, y) => Array.from({ length: w }, (_, x) => {
+    const a = at(x, y * 2), b = at(x, y * 2 + 1)
+    return a || b ? style.cell(x, y, a, b, bg, at) : null
+  }))
+}
+
+globalThis.STYLES=STYLES;globalThis.toCells=toCells
+}
+const D={"frog":{"name":"Puddle","palette":{"o":"#22503f","g":"#6fbf4b","h":"#a8e05f","s":"#46975a","l":"#e2f2a8","e":"#26283f","p":"#e99a6a","a":"#ffcf3f","H":"#ffe98a","b":"#e39a2c","q":"#8a4a26"},"anchors":{"hand":{"x":17,"y":16},"hat":{"x":8,"y":2}},"frames":{"idle":["....................","...oooo....oooo.....","..ohhggo..ohhggo....",".ohgggggoohgggggo...",".ohleeggoohleeggo...",".ogleellgggleellgo..","ohhgllggggggllgggo..","ohgggggggggggggsso..","ohgggggggggggggsso..","ogppgggggggggggpso..","ogeeeeeeeeeeeeegso..",".olllllllllllleso...","..olllllllllllso....","...oooooooooooo.ooo.","...qHHaaaaaqqqqqgggo","...qHaaaaaqHaaabgggo","...qHaaaaaqaaaabggso","...qHaaaaaaqqqqqooo.","...qbbbbbbbbbbq.....","....qqqqqqqqqq......","...oggggoggggo......","....oooo.oooo......."],"idle2":["....................","....................","...oooo....oooo.....","..ohhggo..ohhggo....",".ohgggggoohgggggo...",".ohleeggoohleeggo...",".ogleellgggleellgo..","ohhgllggggggllgggo..","ohgggggggggggggsso..","ohgggggggggggggsso..","ogppgggggggggggpso..","ogeeeeeeeeeeeeegso..",".olllllllllllleso...","..olllllllllllso....","...oooooooooooo.ooo.","...qHHaaaaaqqqqqgggo","...qHaaaaaqHaaabgggo","...qHaaaaaqaaaabggso","...qHaaaaaaqqqqqooo.","....qqqqqqqqqq......","...oggggoggggo......","....oooo.oooo......."],"blink":["....................","...oooo....oooo.....","..ohhggo..ohhggo....",".ohgggggoohgggggo...",".ohgggggoohgggggo...",".ogeeeeggggeeeeggo..","ohhggggggggggggggo..","ohgggggggggggggsso..","ohgggggggggggggsso..","ogppgggggggggggpso..","ogeeeeeeeeeeeeegso..",".olllllllllllleso...","..olllllllllllso....","...oooooooooooo.ooo.","...qHHaaaaaqqqqqgggo","...qHaaaaaqHaaabgggo","...qHaaaaaqaaaabggso","...qHaaaaaaqqqqqooo.","...qbbbbbbbbbbq.....","....qqqqqqqqqq......","...oggggoggggo......","....oooo.oooo......."]},"fx":[]},"plain":{"name":"Hello World","palette":{"b":"#c99a62","d":"#8a5c3a","e":"#6e4a32"},"anchors":{"grip":{"x":6,"y":22},"reel":{"x":9,"y":20},"tip":{"x":29,"y":7},"tipbend":{"x":29,"y":17}},"frames":{"idle":["................................","................................","................................","................................","................................","........................bbb.....","......................bb...bb...",".....................b.......b..","....................b...........","...................b............","..................b.............",".................b..............","................b...............","...............b................","..............b.................",".............b..................","............b...................","...........b....................","..........b.....................",".........de.....................","........de......................",".......de.......................","......de........................",".....de.........................","....de..........................","...de...........................","................................","................................"],"bend":["................................","................................","................................","................................","................................","................................","................................","................................","................................",".....................bbb........","...................bb...bb......",".................bb.......b.....","................b..........b....","...............b............b...","..............b.............b...",".............b...............b..","............b................b..","...........b.................b..","..........b.....................",".........de.....................","........de......................",".......de.......................","......de........................",".....de.........................","....de..........................","...de...........................","................................","................................"]},"fx":[]},"aura":{"name":"Rise and Redeploy","palette":{"o":"#7d1f33","r":"#d92f3a","n":"#ff6a2a","y":"#ffb52e","a":"#ffe27a","w":"#fff9dc","d":"#a02442","G":"#ffd24a","H":"#fff0a0","D":"#c07a26","b":"#3fd0d8","t":"#1f7fa8"},"anchors":{"grip":{"x":6,"y":22},"reel":{"x":17,"y":19},"tip":{"x":28,"y":13},"tipbend":{"x":27,"y":21}},"frames":{"idle":["................................",".....................nnn........","...................nnnnnnn......",".................n.rryyyynn.....","................nnnyyyyyyyyrn...","...............nnnyyywwwwwyrn...","..............nnyyywwwnnwwwrnn..","...............rrywwnnrnnnwyyn..",".............nnyywwnnnrrrnwwyn..","............nnyywwnnnr..rnwwwn..","............nyywwnnrrr...wbbtw..","...........nrrywnnr.r....wbttw..","...........nyywwnrr......rwwwn..","...........nywwrooo.......rnyn..","..........nywwnoayyo......rnyy..","..........nrwnoawyyno......ny...","..........ywwnoayyynno..........",".........nwwroawyyynnro.........","........HGwr.owyywynnwo.........",".......HHGD..oywwywwwro.........","......HHGD...oyynnwnnro.........",".....HHGD....onnnnnnrdo.........","....HHGDD....oonnnrrddo.........","...HHGDD.....HGGrrrGGD..........","..HHGDD.......GHGGGGD...........",".rrGDD.........oHGGDo...........",".rrrD..........HGGGDD...........",".rrr............................"],"bend":["................................","................................","................................","..................n...nnn.......",".................nnnnrrnnn......","...............nnnyyyyrrynn.....","..............nnnyyywwwyyyn.....","...............rrywwwwwwyyyr....",".............nnyywwnnnnwwyyrn...","............nnyywwnnnrnnwwyrnn..","............nyywwnnnrrrnnwwryn..","............rrwwnnrrr..rrnwyyn..","............yywwnrr....rnnwwyn..","...........nywwrooo....rrnwwyr..","..........nywwnoayyo.....nwwyr..","..........nrwnoawyyno...rrnyrn..","..........rwwnoayyynno..rrwwwn..",".........nwwroawyyynnro..wbbtw..","........HGGr.owyywynnwo..wbttw..",".......HHGD..oywwywwwro...wwwn..","......HHGD...oyynnwnnro...rny...",".....HHGD....onnnnnnrdo....n....","....HHGDD....oonnnrrddo.........","...HHGDD.....HGGrrrGGD..........","..HHGDD.......GHGGGGD...........",".rrGDD.........oHGGDo...........",".rrrD..........HGGGDD...........",".rrr............................"]},"fx":[{"type":"glow","color":"#ff7a2a","size":3,"power":0.45,"every":4,"at":"all","rainbow":0},{"type":"shimmer","color":"#ffffff","every":4,"width":4,"power":0.7,"keys":"GHDywa"},{"type":"flame","colors":"#fff3b0,#ffb13d,#e8482e","height":4,"keys":"n","density":0.35}]}}, W=56, H=46, CW=12, CH=24
+const blend=(px,x,y,c,a)=>{x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=W||y>=H||a<.02)return;const i=y*W+x,u=px[i];if(!u){px[i]=[c[0],c[1],c[2],a];return}const o=a+u[3]*(1-a);px[i]=[...mix(u,c,a/o),o]}
+function scene(rod,t){
+  const px=Array(W*H), f=D.frog, X=2, Y=H-6-f.frames.idle.length
+  const pose=mod(t,4.4)>4.2?'blink':mod(t,1.4)>.7?'idle2':'idle', body=f.frames[pose], hand=f.anchors.hand
+  body.forEach((r,y)=>[...r].forEach((k,x)=>k!=='.'&&blend(px,X+x,Y+y,rgb(f.palette[k]),1)))
+  const m=6,r=render(rod,t,'idle',m),ox=X+hand.x-rod.anchors.grip.x,oy=Y+hand.y-rod.anchors.grip.y
+  const tx=ox+rod.anchors.tip.x,ty=oy+rod.anchors.tip.y,bx=W-7,by=H-5+(mod(t,1.6)>.8?1:0)
+  for(let k=2;k<=60;k++){const u=k/60;blend(px,tx+(bx-tx)*u,ty+(by-1-ty)*(u*.4+u*u*.6),[190,196,214],.55)}
+  r.px.forEach((p,i)=>p&&blend(px,ox-m+i%r.w,oy-m+Math.floor(i/r.w),p,p[3]))
+  for(let y=hand.y-1;y<=hand.y+1;y++)for(let x=hand.x-1;x<=hand.x+1;x++){const k=body[y]?.[x]??'.';if(k!=='.')blend(px,X+x,Y+y,rgb(f.palette[k]),1)}
+  for(let x=0;x<W;x++){const v=Math.sin(x*.55+t*1.6)+Math.sin(x*.21-t);if(x>30&&v>.2)blend(px,x,H-2,[70,150,190],.9);if(x>26&&v<-.5)blend(px,x,H-1,[50,110,160],.9)}
+  for(const d of[0,1]){blend(px,bx+d,by-1,[255,90,79],1);blend(px,bx+d,by,[245,245,245],1)}
+  return{w:W,h:H,px}
+}
+const css=c=>'rgb('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+')'
+function paint(cv,cells){
+  const g=cv.getContext('2d');g.fillStyle='#0c0c0c';g.fillRect(0,0,cv.width,cv.height)
+  g.font='20px "Cascadia Mono",Consolas,"Segoe UI Symbol",monospace';g.textAlign='center';g.textBaseline='middle'
+  cells.forEach((row,y)=>row.forEach((c,x)=>{ if(!c)return; const X=x*CW,Y=y*CH
+    if(c.bg){g.fillStyle=css(c.bg);g.fillRect(X,Y,CW,CH)}
+    if(c.ch===' '||!c.ch)return; g.fillStyle=css(c.fg)
+    if(c.ch==='▀')g.fillRect(X,Y,CW,CH/2);else if(c.ch==='▄')g.fillRect(X,Y+CH/2,CW,CH/2)
+    else g.fillText(c.ch,X+CW/2,Y+CH/2+1) })) }
+const cards=STYLES.map((s,i)=>{const e=document.createElement('section');e.innerHTML='<h2><span>'+(i+1)+'</span>'+s.name+'</h2><p>'+s.about+'</p><div class="pair"><canvas></canvas><canvas></canvas></div>'
+  document.getElementById('grid').append(e);const cv=[...e.querySelectorAll('canvas')];cv.forEach(c=>{c.width=W*CW;c.height=H/2*CH});return{s,e,cv,seen:true}})
+const io=new IntersectionObserver(v=>v.forEach(x=>cards.find(c=>c.e===x.target).seen=x.isIntersecting));cards.forEach(c=>io.observe(c.e))
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches
+const draw=()=>{const t=still?1:performance.now()/1000,a=[scene(D.plain,t),scene(D.aura,t)];for(const c of cards)if(c.seen)c.cv.forEach((v,i)=>paint(v,toCells(a[i],c.s)))}
+document.fonts.ready.then(()=>{draw();setInterval(()=>document.hidden||draw(),120)})
+</script></body></html>
