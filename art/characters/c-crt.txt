@@ -1,0 +1,84 @@
+name Cathode
+about Boots in forty seconds. Still thinks it was worth the wait.
+color o #46304f
+color b #d8c6a0
+color s #a58d8c
+color h #f7ecc8
+color v #77607c
+color m #8ff0bc
+color G #e2ffe0
+color e #143c40
+color p #ff8f8a
+color r #ff6b3d
+color w #ffffff
+anchor hand 19,17
+anchor hat 12,1
+frame idle
+......................
+.....oooooooooooooo...
+....ohhhhhhhhhhhhhho..
+..ooohbooooooooooobo..
+.ossohboGGGmmmmmmobo..
+.ossohbomwemmmwemobo..
+.ovvohbomeemmmeemobo..
+.ossohbomeemmmeemobo..
+.ovvohbopmmmmmmmpobo..
+.ossohbommeeeeemmobo..
+.ossohbommmepemmmobo..
+.ossohbooooooooooobo..
+..osohbbbbbbbbbrbvbo..
+...oosssssssssssssso..
+.....oooooooooooooo...
+.......obbbbssooo.ooo.
+.......obbbbssovvowwwo
+.......obbbsssovvowwso
+........ooooooooo.ooo.
+.........oo..oo.......
+........orro.orro.....
+........oooo.ooooo....
+frame idle2
+......................
+......................
+.....oooooooooooooo...
+....ohhhhhhhhhhhhhho..
+..ooohbooooooooooobo..
+.ossohboGGGmmmmmmobo..
+.ossohbomwemmmwemobo..
+.ovvohbomeemmmeemobo..
+.ossohbomeemmmeemobo..
+.ovvohbopmmmmmmmpobo..
+.ossohbommeeeeemmobo..
+.ossohbommmepemmmobo..
+.ossohbooooooooooobo..
+..osohbbbbbbbbbrbvbo..
+...oosssssssssssssso..
+.....oooooooooooooo...
+.......obbbbssooo.ooo.
+.......obbbbssovvowwwo
+.......obbbsssovvowwso
+........ooooooooo.ooo.
+........orro.orro.....
+........oooo.ooooo....
+frame blink
+......................
+.....oooooooooooooo...
+....ohhhhhhhhhhhhhho..
+..ooohbooooooooooobo..
+.ossohboGGGmmmmmmobo..
+.ossohbommmmmmmmmobo..
+.ovvohbommmmmmmmmobo..
+.ossohbomeemmmeemobo..
+.ovvohbopmmmmmmmpobo..
+.ossohbommeeeeemmobo..
+.ossohbommmepemmmobo..
+.ossohbooooooooooobo..
+..osohbbbbbbbbbrbvbo..
+...oosssssssssssssso..
+.....oooooooooooooo...
+.......obbbbssooo.ooo.
+.......obbbbssovvowwwo
+.......obbbsssovvowwso
+........ooooooooo.ooo.
+.........oo..oo.......
+........orro.orro.....
+........oooo.ooooo....
