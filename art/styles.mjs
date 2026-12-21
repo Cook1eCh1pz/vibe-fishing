@@ -35,7 +35,19 @@ const blocks = (a, b, bg) => {
 const ramp = (chars, a, b) => chars[Math.min(chars.length - 1, Math.floor((ink(a) + ink(b)) / 2 * chars.length * 0.999))]
 const half = (a, b, both, top, bottom) => ink(a) > 0.12 && ink(b) > 0.12 ? both : ink(a) > 0.12 ? top : ink(b) > 0.12 ? bottom : ' '
 
+const grain = (x, y, a, b, bg) => {
+  if (!flat(a, b)) return blocks(dim(a, 0.85), dim(b, 0.85), bg)
+  const c = pair(a, b)
+  return { ch: (x + y) % 2 ? '▒' : '░', fg: c, bg: scale(c, 0.6) }
+}
+
 export const STYLES = [
+  // Pixels carry a layer in slot 4: 'c' marks the character. Half-clear pixels are aura.
+  { id: 'final', name: 'Your mix', about: 'Grain character, solid rod, dotted aura.', cell: (x, y, a, b, bg) => {
+    const s = p => p && p[3] > 0.95 ? p : undefined, t = s(a), u = s(b)
+    if (!t && !u) return { ch: braille(x, y, a, b, p => p ? p[3] * 0.8 : 0), fg: lift(pair(a, b)) }
+    return (!t || t[4] === 'c') && (!u || u[4] === 'c') ? grain(x, y, t, u, bg) : blocks(t?.[4] === 'c' ? dim(t, 0.85) : t, u?.[4] === 'c' ? dim(u, 0.85) : u, bg)
+  } },
   { id: 'blocks', name: 'Blocks', about: 'What we have now.', cell: (x, y, a, b, bg) => blocks(a, b, bg) },
   { id: 'dots', name: 'Dots', about: 'Every pixel becomes four tiny dots.', cell: (x, y, a, b) => ({ ch: braille(x, y, a, b, p => ink(p) && (p[3] > 0.9 ? 1 : p[3] * 0.6)), fg: lift(pair(a, b)) }) },
   { id: 'halftone', name: 'Halftone', about: 'Brighter means more dots, like a newspaper photo.', cell: (x, y, a, b) => ({ ch: braille(x, y, a, b, ink), fg: lift(pair(a, b)) }) },

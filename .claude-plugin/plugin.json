@@ -1,0 +1,8 @@
+{
+  "name": "vibe-fishing",
+  "version": "0.1.0",
+  "description": "An idle fishing game above your Claude Code prompt, paid for with the tokens you already spend",
+  "author": { "name": "Cook1eCh1pz" },
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}

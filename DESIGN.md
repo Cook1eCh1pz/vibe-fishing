@@ -51,6 +51,9 @@ Rod 2 costs 500K tokens and each rod costs 1.3 times the one before; rod 50 is a
 - Closing the game never costs anything. Events wait until the player is back.
 - Never suggest spending more tokens to progress.
 
-## Open
-- Do tokens spent before installing count, and if so how much?
-- Count cached re-reads fully (huge numbers) or only fresh tokens (about 40M for the same month)?
+## Chosen for version 1, easy to change
+- Every token counts, cached re-reads included, paid at the end of each turn.
+- Tokens spent before installing do not count. Everyone starts with 2M instead.
+- Look: grain characters, solid rods, dotted auras.
+- Simulated pace: about 100 hours with the panel open to own all 50 rods.
+- Not built yet: New Waters (rebirth), rod perks, more places to fish, a Fishdex page.

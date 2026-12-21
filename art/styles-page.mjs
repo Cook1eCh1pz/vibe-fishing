@@ -27,16 +27,17 @@ ${src('styles.mjs')}
 globalThis.STYLES=STYLES;globalThis.toCells=toCells
 }
 const D=${JSON.stringify(data)}, W=56, H=46, CW=12, CH=24
-const blend=(px,x,y,c,a)=>{x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=W||y>=H||a<.02)return;const i=y*W+x,u=px[i];if(!u){px[i]=[c[0],c[1],c[2],a];return}const o=a+u[3]*(1-a);px[i]=[...mix(u,c,a/o),o]}
+const blend=(px,x,y,c,a)=>{x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=W||y>=H||a<.02)return;const i=y*W+x,u=px[i];if(!u){px[i]=[c[0],c[1],c[2],a];return}const o=a+u[3]*(1-a);px[i]=[...mix(u,c,a/o),o,a>.95?undefined:u[4]]}
+const body1=(px,x,y,c)=>{blend(px,x,y,c,1);px[y*W+x][4]='c'}
 function scene(rod,t){
   const px=Array(W*H), f=D.frog, X=2, Y=H-6-f.frames.idle.length
   const pose=mod(t,4.4)>4.2?'blink':mod(t,1.4)>.7?'idle2':'idle', body=f.frames[pose], hand=f.anchors.hand
-  body.forEach((r,y)=>[...r].forEach((k,x)=>k!=='.'&&blend(px,X+x,Y+y,rgb(f.palette[k]),1)))
+  body.forEach((r,y)=>[...r].forEach((k,x)=>k!=='.'&&body1(px,X+x,Y+y,rgb(f.palette[k]))))
   const m=6,r=render(rod,t,'idle',m),ox=X+hand.x-rod.anchors.grip.x,oy=Y+hand.y-rod.anchors.grip.y
   const tx=ox+rod.anchors.tip.x,ty=oy+rod.anchors.tip.y,bx=W-7,by=H-5+(mod(t,1.6)>.8?1:0)
   for(let k=2;k<=60;k++){const u=k/60;blend(px,tx+(bx-tx)*u,ty+(by-1-ty)*(u*.4+u*u*.6),[190,196,214],.55)}
   r.px.forEach((p,i)=>p&&blend(px,ox-m+i%r.w,oy-m+Math.floor(i/r.w),p,p[3]))
-  for(let y=hand.y-1;y<=hand.y+1;y++)for(let x=hand.x-1;x<=hand.x+1;x++){const k=body[y]?.[x]??'.';if(k!=='.')blend(px,X+x,Y+y,rgb(f.palette[k]),1)}
+  for(let y=hand.y-1;y<=hand.y+1;y++)for(let x=hand.x-1;x<=hand.x+1;x++){const k=body[y]?.[x]??'.';if(k!=='.')body1(px,X+x,Y+y,rgb(f.palette[k]))}
   for(let x=0;x<W;x++){const v=Math.sin(x*.55+t*1.6)+Math.sin(x*.21-t);if(x>30&&v>.2)blend(px,x,H-2,[70,150,190],.9);if(x>26&&v<-.5)blend(px,x,H-1,[50,110,160],.9)}
   for(const d of[0,1]){blend(px,bx+d,by-1,[255,90,79],1);blend(px,bx+d,by,[245,245,245],1)}
   return{w:W,h:H,px}
