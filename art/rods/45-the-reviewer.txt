@@ -1,0 +1,434 @@
+name The Reviewer
+about It has read your commit history.
+color 0 #5a2a78
+color 1 #ffd23c
+color 2 #5a2a78
+color 3 #5a2a78
+color 4 #5a2a78
+color 5 #5a2a78
+color 6 #5a2a78
+color 7 #160a1e
+color 8 #5a2a78
+color 9 #5a2a78
+color a #5a2a78
+color A #a45cc8
+color b #3a1a58
+color c #231038
+color s #ff9ab8
+color S #c84a86
+color ! #5a2a78
+color $ #5a2a78
+color % #c84a86
+color & #f07a1c
+color ( #c84a86
+color ) #c84a86
+color * #c84a86
+color + #c84a86
+color , #ff9ab8
+color - #160a1e
+color : #ff9ab8
+color ; #ff9ab8
+color < #ff9ab8
+color > #ff9ab8
+color ? #a45cc8
+color @ #ffd23c
+color [ #a45cc8
+color ] #a45cc8
+color ^ #a45cc8
+color { #a45cc8
+color | #c84a86
+color } #ffd23c
+color ~ #c84a86
+color À #c84a86
+color Á #c84a86
+color Â #c84a86
+color Ã #5a2a78
+color Ä #f07a1c
+color Å #5a2a78
+color Æ #5a2a78
+color Ç #5a2a78
+color È #5a2a78
+color É #3a1a58
+color Ê #160a1e
+color Ë #3a1a58
+color Ì #3a1a58
+color Í #3a1a58
+color Î #3a1a58
+color Ï #ff9ab8
+color Ð #ffd23c
+color Ñ #ff9ab8
+color Ò #ff9ab8
+color Ó #ff9ab8
+color Ô #ff9ab8
+color Õ #ff9ab8
+color Ö #f07a1c
+color × #ff9ab8
+color Ø #ff9ab8
+color Ù #ff9ab8
+color Ú #ff9ab8
+color Û #a45cc8
+color Ü #160a1e
+color Ý #a45cc8
+color Þ #a45cc8
+color ß #a45cc8
+color à #a45cc8
+color á #231038
+color â #ffd23c
+color ã #231038
+color ä #231038
+color å #231038
+color æ #231038
+color ç #a45cc8
+color è #f07a1c
+color é #a45cc8
+color ê #a45cc8
+color ë #a45cc8
+color ì #a45cc8
+color í #231038
+color î #160a1e
+color ï #231038
+color ð #231038
+color ñ #231038
+color ò #231038
+color ó #fff4e4
+color ô #fff4e4
+color õ #fff4e4
+color ö #5a2a78
+color ÷ #fff4e4
+color ø #fff4e4
+color ù #fff4e4
+color ú #fff4e4
+color û #fff4e4
+color ü #5a2a78
+color ý #ffd23c
+color þ #fff4e4
+color ÿ #ffd23c
+color Ā #ffd23c
+color ā #fff4e4
+color Ă #5a2a78
+color ă #ffd23c
+color Ą #ffd23c
+color ą #ffd23c
+color Ć #ffd23c
+color ć #fff4e4
+color Ĉ #5a2a78
+color ĉ #fff4e4
+color Ċ #ffd23c
+color ċ #ffd23c
+color Č #ffd23c
+color č #ffd23c
+color Ď #5a2a78
+color ď #fff4e4
+color Đ #ffd23c
+color đ #fff4e4
+color Ē #fff4e4
+color ē #ffd23c
+color Ĕ #5a2a78
+color ĕ #fff4e4
+color Ė #fff4e4
+color ė #fff4e4
+color Ę #fff4e4
+color ę #fff4e4
+color Ě #5a2a78
+color ě #160a1e
+color Ĝ #fff4e4
+color ĝ #ffd23c
+color Ğ #ffd23c
+color ğ #fff4e4
+color Ġ #5a2a78
+color ġ #160a1e
+color Ģ #ffd23c
+color ģ #160a1e
+color Ĥ #ffd23c
+color ĥ #fff4e4
+color Ħ #5a2a78
+color ħ #160a1e
+color Ĩ #160a1e
+color ĩ #160a1e
+color Ī #160a1e
+color ī #ffd23c
+color Ĭ #5a2a78
+color ĭ #ffd23c
+color Į #160a1e
+color į #160a1e
+color İ #ffd23c
+color ı #160a1e
+color Ĳ #5a2a78
+color ĳ #fff4e4
+color Ĵ #160a1e
+color ĵ #ffd23c
+color Ķ #ffd23c
+color ķ #160a1e
+color ĸ #5a2a78
+color Ĺ #fff4e4
+color ĺ #ffd23c
+color Ļ #fff4e4
+color ļ #fff4e4
+color Ľ #160a1e
+color ľ #5a2a78
+color Ŀ #fff4e4
+color ŀ #fff4e4
+color Ł #ff5a6a
+color ł #ff5a6a
+color Ń #ff5a6a
+color ń #5a2a78
+color Ņ #ff5a6a
+color ņ #ff5a6a
+color Ň #160a1e
+color ň #ffd23c
+color ŉ #ffd23c
+color Ŋ #5a2a78
+color ŋ #160a1e
+color Ō #160a1e
+color ō #160a1e
+color Ŏ #ffd23c
+color ŏ #160a1e
+color Ő #5a2a78
+color ő #ffd23c
+color Œ #160a1e
+color œ #fff4e4
+color Ŕ #fff4e4
+color ŕ #fff4e4
+color Ŗ #5a2a78
+color ŗ #f07a1c
+color Ř #fff4e4
+color ř #f07a1c
+color Ś #f07a1c
+color ś #fff4e4
+color Ŝ #5a2a78
+color ŝ #160a1e
+color Ş #f07a1c
+color ş #160a1e
+color Š #f07a1c
+color š #f07a1c
+color Ţ #5a2a78
+color ţ #160a1e
+color Ť #160a1e
+color ť #160a1e
+color Ŧ #160a1e
+color ŧ #f07a1c
+color Ũ #5a2a78
+color ũ #f07a1c
+color Ū #160a1e
+color ū #160a1e
+color Ŭ #f07a1c
+color ŭ #160a1e
+color Ů #5a2a78
+color ů #f07a1c
+color Ű #160a1e
+color ű #f07a1c
+color Ų #f07a1c
+color ų #160a1e
+color Ŵ #5a2a78
+color ŵ #fff4e4
+color Ŷ #f07a1c
+color ŷ #fff4e4
+color Ÿ #fff4e4
+color Ź #f07a1c
+color ź #5a2a78
+color Ż #fff4e4
+color ż #fff4e4
+color Ž #ff5a6a
+color ž #ff5a6a
+color ſ #ff5a6a
+color ƀ #231038
+color Ɓ #ff5a6a
+color Ƃ #ff5a6a
+color ƃ #fff4e4
+color Ƅ #fff4e4
+color ƅ #fff4e4
+color Ɔ #231038
+color Ƈ #f07a1c
+color ƈ #fff4e4
+color Ɖ #f07a1c
+color Ɗ #f07a1c
+color Ƌ #fff4e4
+color ƌ #231038
+color ƍ #160a1e
+color Ǝ #f07a1c
+color Ə #160a1e
+color Ɛ #f07a1c
+color Ƒ #f07a1c
+color ƒ #231038
+color Ɠ #160a1e
+color Ɣ #160a1e
+color ƕ #160a1e
+color Ɩ #160a1e
+color Ɨ #f07a1c
+color Ƙ #231038
+color ƙ #f07a1c
+color ƚ #160a1e
+color ƛ #160a1e
+color Ɯ #f07a1c
+color Ɲ #160a1e
+color ƞ #231038
+color Ɵ #f07a1c
+color Ơ #160a1e
+color ơ #f07a1c
+color Ƣ #f07a1c
+color ƣ #160a1e
+color Ƥ #231038
+color ƥ #fff4e4
+color Ʀ #f07a1c
+color Ƨ #fff4e4
+color ƨ #fff4e4
+color Ʃ #f07a1c
+color ƪ #231038
+color ƫ #fff4e4
+color Ƭ #fff4e4
+color ƭ #160a1e
+color Ʈ #f07a1c
+color Ư #fff4e4
+color ư #5a2a78
+color Ʊ #160a1e
+color Ʋ #160a1e
+color Ƴ #160a1e
+color ƴ #f07a1c
+color Ƶ #160a1e
+color ƶ #5a2a78
+color Ʒ #fff4e4
+color Ƹ #160a1e
+color ƹ #f07a1c
+color ƺ #f07a1c
+color ƻ #fff4e4
+color Ƽ #5a2a78
+color ƽ #f07a1c
+color ƾ #f07a1c
+color ƿ #f07a1c
+color ǀ #f07a1c
+color ǁ #fff4e4
+color ǂ #5a2a78
+color ǃ #fff4e4
+color Ǆ #f07a1c
+color ǅ #f07a1c
+color ǆ #f07a1c
+color Ǉ #f07a1c
+color ǈ #5a2a78
+color ǉ #fff4e4
+color Ǌ #f07a1c
+anchor grip 6,28
+anchor reel 20,25
+anchor tip 34,12
+anchor tipbend 32,22
+fx cycle keys=012345 every=6
+fx cycle keys=6789!$ every=6
+fx cycle keys=%&()*+ every=6
+fx cycle keys=,-:;<> every=6
+fx cycle keys=?@[]^{ every=6
+fx cycle keys=|}~ÀÁÂ every=6
+fx cycle keys=ÃÄÅÆÇÈ every=6
+fx cycle keys=ÉÊËÌÍÎ every=6
+fx cycle keys=ÏÐÑÒÓÔ every=6
+fx cycle keys=ÕÖ×ØÙÚ every=6
+fx cycle keys=ÛÜÝÞßà every=6
+fx cycle keys=áâãäåæ every=6
+fx cycle keys=çèéêëì every=6
+fx cycle keys=íîïðñò every=6
+fx cycle keys=óôõö÷ø every=6
+fx cycle keys=ùúûüýþ every=6
+fx cycle keys=ÿĀāĂăĄ every=6
+fx cycle keys=ąĆćĈĉĊ every=6
+fx cycle keys=ċČčĎďĐ every=6
+fx cycle keys=đĒēĔĕĖ every=6
+fx cycle keys=ėĘęĚěĜ every=6
+fx cycle keys=ĝĞğĠġĢ every=6
+fx cycle keys=ģĤĥĦħĨ every=6
+fx cycle keys=ĩĪīĬĭĮ every=6
+fx cycle keys=įİıĲĳĴ every=6
+fx cycle keys=ĵĶķĸĹĺ every=6
+fx cycle keys=ĻļĽľĿŀ every=6
+fx cycle keys=ŁłŃńŅņ every=6
+fx cycle keys=ŇňŉŊŋŌ every=6
+fx cycle keys=ōŎŏŐőŒ every=6
+fx cycle keys=œŔŕŖŗŘ every=6
+fx cycle keys=řŚśŜŝŞ every=6
+fx cycle keys=şŠšŢţŤ every=6
+fx cycle keys=ťŦŧŨũŪ every=6
+fx cycle keys=ūŬŭŮůŰ every=6
+fx cycle keys=űŲųŴŵŶ every=6
+fx cycle keys=ŷŸŹźŻż every=6
+fx cycle keys=ŽžſƀƁƂ every=6
+fx cycle keys=ƃƄƅƆƇƈ every=6
+fx cycle keys=ƉƊƋƌƍƎ every=6
+fx cycle keys=ƏƐƑƒƓƔ every=6
+fx cycle keys=ƕƖƗƘƙƚ every=6
+fx cycle keys=ƛƜƝƞƟƠ every=6
+fx cycle keys=ơƢƣƤƥƦ every=6
+fx cycle keys=ƧƨƩƪƫƬ every=6
+fx cycle keys=ƭƮƯưƱƲ every=6
+fx cycle keys=ƳƴƵƶƷƸ every=6
+fx cycle keys=ƹƺƻƼƽƾ every=6
+fx cycle keys=ƿǀǁǂǃǄ every=6
+fx cycle keys=ǅǆǇǈǉǊ every=6
+fx glow color=#d02a6a size=3 power=0.45 every=4
+fx pulse keys=sS color=#ffe0f0 every=4 power=0.6
+frame idle
+........................................
+........................................
+........................................
+........................................
+...........................AAAAAA.......
+.........................AAaaa060A......
+........................AaaSsS%,%aA.....
+.......................AaasS.....saA....
+......................?6|s........saA...
+.....................AÃÉ%..........SA...
+....................Aaas...........sA...
+...................AaaS.......S....aA...
+..................AAas........Aas.saA...
+.................AAaSs.........AaSaA....
+.................?6ÏS...........AAA.....
+................AÃ6Õ....................
+...............AAaS.....................
+...............Aasccccc.................
+..............AaccAAAaacc...............
+.............AAcAAAAaaaaac..............
+............?ÛáAAAAaaaaaaac.............
+............çíçAAAóóóóóaaaac............
+...........AacAAóùùÿąċđđóaac............
+..........AacAAóùėĝģĩįĵĻđóabc...........
+.........AaacAŁùùĝĝŇĩōĵĵđđŁbc...........
+........AaabcAŁœœřřşťūűűŷŷŁbc...........
+......AAaab.caŽƃƃƉƉƏƕƛơơƧƧŽbc...........
+.....AAabb..caaóœėřƭťƳűĻŷóabc...........
+....AAabb....caaóœœƹƿǅŷŷóabc............
+...AAabb.....caaaaóóóóóaabbc............
+..AAabb.......caaaaaaaaabbc.............
+.AAabb.........caaaaaaabbc..............
+.Aabb...........ccbbbbbcc...............
+.abb..............ccccc.................
+frame bend
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................?Û?AA...........
+.....................AAAÃ6ÃaaAA.........
+....................AAaaSssSsaaAA.......
+..................?Û0ass.....SSaaA......
+.................Aç6ÃSs........saA......
+................AAaas...........SaA.....
+...............AAaccccc..........sA.....
+..............AAccAAAaacc........SaA....
+.............?ÛáAAAAaaaaac.......SaA....
+............AçíçAAAaaaaaaac.AS...saA....
+............AcAAAAóóóóóaaaacAas..SA.....
+...........AacAAóùùÿąċđđóaac.AssaaA.....
+..........AacAAóùėĝģĩįĵĻđóabcAaaAA......
+.........AaacAŁùùĝĝŇĩōĵĵđđŁbc...........
+.......AAabbcAŁœœřřşťūűűŷŷŁbc...........
+......AAabb.caŽƃƃƉƉƏƕƛơơƧƧŽbc...........
+.....AAabb..caaóœėřƭťƳűĻŷóabc...........
+....AAabb....caaóœœƹƿǅŷŷóabc............
+...AAabb.....caaaaóóóóóaabbc............
+..AAabb.......caaaaaaaaabbc.............
+.AAabb.........caaaaaaabbc..............
+.Aabb...........ccbbbbbcc...............
+.abb..............ccccc.................

@@ -11,8 +11,11 @@ color w #c9fff2
 color q #a93a8c
 color g #3fe0d0
 anchor grip 6,22
+anchor reel 18,20
 anchor tip 29,10
 anchor tipbend 29,20
+fx glow color=#3fe0d0 size=2 power=0.35 every=4
+fx pulse keys=w color=#161a34 every=1.6 power=1
 frame idle
 ................................
 ................................

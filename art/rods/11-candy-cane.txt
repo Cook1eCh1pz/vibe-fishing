@@ -11,8 +11,10 @@ color n #3fa595
 color q #e06a9f
 color g #3fa595
 anchor grip 6,22
+anchor reel 16,20
 anchor tip 27,10
 anchor tipbend 25,18
+fx sparks colors=#ffffff,#ffd0e2 count=3 move=still life=2.4 shape=plus
 frame idle
 ................................
 ................................

@@ -13,8 +13,11 @@ color y #46a3a8
 color z #8fdcc8
 color g #d9a184
 anchor grip 6,22
+anchor reel 16,19
 anchor tip 29,7
 anchor tipbend 29,17
+fx glow color=#ff7f9e size=2 power=0.35 every=4
+fx sparks colors=#c9f7ff,#8fdcc8 at=reel move=up count=5 life=3 reach=16
 frame idle
 ....................h...........
 ....................b..h........

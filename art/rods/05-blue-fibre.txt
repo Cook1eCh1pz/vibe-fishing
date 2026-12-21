@@ -14,6 +14,7 @@ color g #b4c2d6
 color q #a83a34
 color s #5e6c88
 anchor grip 6,22
+anchor reel 16,20
 anchor tip 29,7
 anchor tipbend 29,17
 frame idle

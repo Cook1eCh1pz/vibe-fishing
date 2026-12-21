@@ -3,27 +3,30 @@
 //        node sprite.mjs show  <character> [rod]            prints true-colour art in the terminal
 //        node sprite.mjs png   <out.png> <character...> [--rod <file>] [--frame <name>] [--cols N] [--scale N] [--bg #rrggbb]
 //        node sprite.mjs rods  <out.png> <rod...>
+//        node sprite.mjs strip <out.png> <rod...> [--steps 6] [--every 0.35] [--frame bend]   one row per rod, effects over time
 import { readFileSync, writeFileSync } from 'node:fs'
 import { deflateSync } from 'node:zlib'
 import { basename } from 'node:path'
+import { parseFx, render } from './fx.mjs'
 
 const HEX = /^#[0-9a-f]{6}$/i
 const point = text => { const [x, y] = text.split(',').map(Number); return { x, y } }
 
 export function parse(file) {
-  const sprite = { file, name: basename(file, '.txt'), palette: {}, anchors: {}, frames: {} }
+  const sprite = { file, name: basename(file, '.txt'), palette: {}, anchors: {}, frames: {}, fx: [] }
   let frame
   for (const [i, raw] of readFileSync(file, 'utf8').split(/\r?\n/).entries()) {
     const line = raw.trimEnd()
     const fail = why => { throw new Error(`${file}:${i + 1}: ${why}`) }
     if (line === '' || line.startsWith('//')) continue
-    const [, key, value] = line.match(/^(name|about|color|anchor|frame) (.+)$/) ?? []
+    const [, key, value] = line.match(/^(name|about|color|anchor|frame|fx) (.+)$/) ?? []
     if (key === 'name' || key === 'about') sprite[key] = value
     else if (key === 'color') {
       const [k, hex] = value.split(/\s+/)
       if (k.length !== 1 || k === '.' || !HEX.test(hex)) fail(`bad color "${value}"`)
       sprite.palette[k] = hex
     } else if (key === 'anchor') { const [k, at] = value.split(/\s+/); sprite.anchors[k] = point(at) }
+    else if (key === 'fx') { try { sprite.fx.push(parseFx(value)) } catch (e) { fail(e.message) } }
     else if (key === 'frame') sprite.frames[value] = frame = []
     else {
       if (!frame) fail('pixels before any frame')
@@ -131,5 +134,10 @@ if (import.meta.main) {
   } else if (cmd === 'show') console.log(ansi(compose(parse(files[0]), files[1] && parse(files[1]), flags.frame)))
   else if (cmd === 'png') png(files[0], files.slice(1).map(f => compose(parse(f), flags.rod && parse(flags.rod), flags.frame)), opts)
   else if (cmd === 'rods') png(files[0], files.slice(1).map(f => compose(parse(f))), opts)
+  else if (cmd === 'strip') {
+    const steps = +(flags.steps ?? 6), base = rgb(opts.bg)
+    const flat = c => ({ ...c, px: c.px.map(p => p && '#' + [0, 1, 2].map(i => Math.round(base[i] + (p[i] - base[i]) * p[3]).toString(16).padStart(2, '0')).join('')) })
+    png(files[0], files.slice(1).flatMap(f => Array.from({ length: steps }, (_, i) => flat(render(parse(f), i * (flags.every ?? 0.35), flags.frame ?? 'idle', 6)))), { ...opts, cols: steps, scale: +(flags.scale ?? 6) })
+  }
   else console.log('see the usage lines at the top of this file')
 }
