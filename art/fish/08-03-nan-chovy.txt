@@ -14,9 +14,9 @@ frame idle
 .........ooo..........
 ....ooooooooooooooo...
 oo.otttttttttttttttto.
-otoosdssdsddssdssdswko
-.otosddsdsssdsddsdswko
-.otosdsddssddsdsddssso
+otoosdssdsssssdssdswko
+.otosddsdssddsddsdswko
+.otosdsddsdsdsdsddssso
 otoosdssdsdsdsdssdssko
 oo.osdssdssddsdssdsso.
 ...obbbbbbbbbbbbbbbo..
@@ -25,9 +25,9 @@ frame idle2
 .........ooo..........
 ....ooooooooooooooo...
 .o.otttttttttttttttto.
-ootosdssdsddssdssdswko
-.otosddsdsssdsddsdswko
-.otosdsddssddsdsddssso
+ootosdssdsssssdssdswko
+.otosddsdssddsddsdswko
+.otosdsddsdsdsdsddssso
 ootosdssdsdsdsdssdssko
 .o.osdssdssddsdssdsso.
 ...obbbbbbbbbbbbbbbo..
