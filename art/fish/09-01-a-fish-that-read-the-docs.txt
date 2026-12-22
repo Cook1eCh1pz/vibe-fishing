@@ -5,7 +5,8 @@ color b #4fb8a8
 color B #8fe0cf
 color s #2f8f88
 color f #ffd08a
-color l #e6f8ff
+color G #ffd257
+color l #f2fbff
 color c #d2553f
 color p #fff6e0
 color d #b7a47c
@@ -17,10 +18,10 @@ frame idle
 ........oooooo......
 ......ooBBBBBBoo....
 o....oBBbbbbbbbbo...
-oo..obbbbbbkkkkkbo..
-obo.obbbbkkklllkbbo.
-obbobbbbbbbkllkkbbo.
-obbobbbbbbbkkkkkbko.
+oo..obbbbbbbGGGbbo..
+obo.obbbbbGGlllGbbo.
+obbobbbbbbbGlkkGbbo.
+obbobbbbbbbbGGGbbko.
 obo.osssssscpppcpppc
 oo...oosssfcdddcdddc
 o......ooofcpppcpppc
@@ -30,10 +31,10 @@ frame idle2
 ........oooooo......
 ......ooBBBBBBoo....
 .....oBBbbbbbbbbo...
-o...obbbbbbkkkkkbo..
-oo..obbbbkkklllkbbo.
-obbobbbbbbbkllkkbbo.
-obbobbbbbbbkkkkkbko.
+o...obbbbbbbGGGbbo..
+oo..obbbbbGGlllGbbo.
+obbobbbbbbbGlkkGbbo.
+obbobbbbbbbbGGGbbko.
 oo..osssssscpppcpppc
 o....oosssfcdddcdddc
 .......ooofcpppcpppc

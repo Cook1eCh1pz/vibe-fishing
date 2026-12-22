@@ -28,10 +28,10 @@ frame idle2
 ......gg.gAAAoo...
 .....g...gAAAAAo..
 g...g.g..gaaawkao.
-ggg....g.gaaawkaao
+gggg...g.gaaawkaao
 g..ggggggaaaaaaaao
 g..g....ggaaaaaako
-ggg....g.gssssssso
+gggg...g.gssssssso
 g...g.g..gsssssso.
 .....g...gssssso..
 ......gg.gsssoo...

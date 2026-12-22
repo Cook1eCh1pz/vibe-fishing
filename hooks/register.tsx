@@ -5,7 +5,7 @@ import type { Bar, Save } from '../types'
 import { AVATARS } from './art-data.ts'
 import { addTreat, avatarLevel, buddyPaceOf, callMeteor, catchUp, fish, isMeteor, levelOf, openSave, paceOf, payTokens, short } from './game.ts'
 import { SECTIONS } from './menu.ts'
-import { PANEL_W, drawCells, label } from './scene.ts'
+import { PANEL_W, drawCells } from './scene.ts'
 import type { Cursor, View } from './scene.ts'
 
 const FRAME_MS = 130
@@ -129,7 +129,7 @@ const show = async ($: EngineInterface) => {
   landing = buddyLanding = menu = null
   await change($, (s, now) => {
     const { save: next, away } = catchUp(s, now, Math.random)
-    if (away.count > 0) notice = { text: `While you were away your buddy caught ${away.count} fish, +${short(away.earned)}${away.best ? `. Best: ${label(away.best)}` : ''}`, until: now + 10_000 }
+    if (away.count > 0) notice = { text: `Your buddy caught ${short(away.count)} fish while away: +${short(away.earned)}`, until: now + 10_000 }
     return next
   })
   await update($, isOpen, () => true)
@@ -201,7 +201,7 @@ export const register: Register = on => {
     if (isMain) { workingSince = null; doneAt = await $.clock.now() }
     if (tokens > 0 || isTreat) {
       void change($, s => (isTreat ? addTreat(payTokens(s, tokens)) : payTokens(s, tokens)))
-      if (open && tokens > 0) void say($, `Payday: +${short(tokens)} tokens for the work${isTreat ? '. Next catch is Rare or better' : ''}`)
+      if (open && tokens > 0) void say($, `Payday! +${short(tokens)} tokens${isTreat ? '. Next catch: Rare or better' : ''}`)
     }
     return next(e)
   })
