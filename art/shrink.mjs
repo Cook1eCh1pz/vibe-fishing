@@ -1,4 +1,4 @@
-// Halves a rod for the scene; the menu shows the full drawing. Used by tools/build-art.mjs.
+// Halves a sprite. The scene uses it for fish wider than the one who caught them.
 const value = hex => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)); return Math.max(r, g, b) + (Math.max(r, g, b) - Math.min(r, g, b)) * 0.6 }
 export function shrink(sprite) {
   const { grip } = sprite.anchors

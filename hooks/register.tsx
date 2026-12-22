@@ -216,7 +216,7 @@ export const register: Register = on => {
     if (!isShown || e.props.hasSurvey || e.surface !== 'terminal') return next(e)
     const { Box, Button, Raster, Text } = $.ui.resolve(e)
     // Two rows are kept back: the buttons, and room for another plugin's band.
-    const columns = Math.min(PANEL_W, e.props.bodyColumns), rows = Math.min(14, e.props.maxRows - 2)
+    const columns = Math.min(PANEL_W, e.props.bodyColumns), rows = Math.min(20, e.props.maxRows - 2)
     if (rows < 10 || columns < 64) {
       site = null
       return <Text dimColor>Vibe fishing needs a bigger window. Esc puts it away.</Text>

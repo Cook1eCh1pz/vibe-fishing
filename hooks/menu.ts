@@ -1,14 +1,12 @@
 // The menu as data: its sections, and what one item of a section says and does. Nothing here draws.
 import type { Save } from '../types'
-import { AVATARS, BUDDIES, ICONS, RODS, SMALL_RODS } from './art-data.ts'
+import { AVATARS, BUDDIES, ICONS, RODS } from './art-data.ts'
 import type { Sprite } from './art-data.ts'
 import { DEX, TIERS } from './fish.ts'
 import { avatarLevel, buddyPaceOf, buddyPrice, buyBuddy, buyRod, buyUpgrade, levelOf, paceOf, rodPrice, short, upgradePrice, wearAvatar, xpFor } from './game.ts'
 
 export type Item = {
   sprite: Sprite
-  /** A half-size drawing, for things too big to show twice. */
-  small?: Sprite
   title: string
   color: number
   about: string
@@ -36,7 +34,7 @@ export const SECTIONS: Section[] = [
     item: (s, i) => {
       const sprite = RODS[i]!, t = TIERS[Math.floor(i / 5)]!, price = rodPrice(i), isNext = i === s.rods, isOwned = i < s.rods
       return {
-        sprite, small: SMALL_RODS[i]!, title: sprite.name, color: t.color, about: sprite.about, isShadow: i > s.rods, isGrain: false,
+        sprite, title: sprite.name, color: t.color, about: sprite.about, isShadow: i > s.rods, isGrain: false,
         lines: [t.name, isOwned ? (i === s.rod ? 'In your hands' : 'Yours') : `${short(price)} tokens`],
         action: isOwned ? (i === s.rod ? null : 'Use') : isNext ? 'Buy' : null,
         canAct: isOwned ? i !== s.rod : isNext && s.wallet >= price,

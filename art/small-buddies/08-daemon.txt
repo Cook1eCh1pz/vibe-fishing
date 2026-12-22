@@ -1,0 +1,70 @@
+name Daemon
+about Runs in the background. Slightly on fire.
+color m #d24a63
+color n #9a2f50
+color y #ffe066
+color h #f6ead2
+color e #2a1228
+color j #8a5a4a
+color F #ffb13d
+color K #4d5476
+color L #7d88ae
+color k #3c4262
+color v #7dff8a
+anchor tip 0,0
+anchor reel 7,9
+anchor brew 7,6
+fx sparks colors=#7dff8a,#d6ffd9 count=2 at=brew move=up life=2.8 reach=3
+fx pulse keys=y color=#ffffff every=3 power=0.45
+frame idle
+F...h.mmmmmm.h
+F...h.mmmmmm.h
+.F...hmymmymh.
+.F...hmymmymh.
+..jj..nnnnnn..
+..jj..nnnnnn..
+..LLvvvvvvvvLL
+..LLvvvvvvvvLL
+..KKLKKKKKKKkk
+..KKLKKKKKKKkk
+...KLKKKKKKkk.
+...KLKKKKKKkk.
+frame idle2
+FF..h.mmmmmm.h
+FF..h.mmmmmm.h
+.F...hmymmymh.
+.F...hmymmymh.
+..jj..nnnnnn..
+..jj..nnnnnn..
+..LLvvvvvvvvLL
+..LLvvvvvvvvLL
+..KKLKKKKKKKkk
+..KKLKKKKKKKkk
+...KLKKKKKKkk.
+...KLKKKKKKkk.
+frame blink
+F...h.mmmmmm.h
+F...h.mmmmmm.h
+.F...hmmmmmmh.
+.F...hnnmmnnh.
+..jj..nnnnnn..
+..jj..nnnnnn..
+..LLvvvvvvvvLL
+..LLvvvvvvvvLL
+..KKLKKKKKKKkk
+..KKLKKKKKKKkk
+...KLKKKKKKkk.
+...KLKKKKKKkk.
+frame catch
+.F..h.mmmmmm.h
+.F..h.mmmmmm.h
+.F...hmymmymh.
+.F...hmymmymh.
+..jj..nneenn..
+..jj..nneenn..
+..LLvvvvvvvvLL
+..LLvvvvvvvvLL
+..KKLKKKKKKKkk
+..KKLKKKKKKKkk
+...KLKKKKKKkk.
+...KLKKKKKKkk.

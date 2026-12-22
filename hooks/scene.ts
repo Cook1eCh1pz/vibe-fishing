@@ -1,8 +1,9 @@
 // Draws one frame of the panel as terminal cells: the fishing scene, or the menu. Pure: all it shows comes in through View.
 import type { Catch, Save } from '../types'
 import { render } from '../art/fx.mjs'
-import { STYLES, toCells } from '../art/styles.mjs'
-import { AVATARS, BUDDIES, RODS, SMALL_RODS } from './art-data.ts'
+import { fineCells } from '../art/fine.mjs'
+import { shrink } from '../art/shrink.mjs'
+import { AVATARS, BUDDIES, RODS } from './art-data.ts'
 import type { Sprite } from './art-data.ts'
 import { fishArt, tier } from './fish.ts'
 import { isMeteor, rodPrice, short } from './game.ts'
@@ -35,14 +36,16 @@ export type View = {
   moon?: Moon
 }
 
-const LOOK = STYLES.find(s => s.id === 'final')!
 const DEFAULT = 0x01000000
 const INK: RGB = [220, 222, 232], DIM: RGB = [138, 144, 164], FAINT: RGB = [92, 97, 120], GOLD: RGB = [255, 194, 71], GREEN: RGB = [111, 207, 124], JUNK: RGB = [150, 128, 104]
 const BITE_MS = 700, LEAP_MS = 1_000, SHOW_MS = 6_000
 /** The scene is this wide at most; anything wider goes to the facts beside it, then stays empty. */
-const SCENE_W = 86, SIDE_W = 28
-export const PANEL_W = SCENE_W + 2 + SIDE_W
-const DOCK = [9, 40] as const, BUDDY_X = 11, AVATAR_X = 26
+const SCENE_W = 88, SIDE_W = 28
+export const PANEL_W = SCENE_W + 3 + SIDE_W
+// Everything below is in fine pixels: 2 across and 4 down in a cell. Feet stand on a cell's edge, so sprites keep their crisp cells.
+const DOCK = [14, 62] as const, BUDDY_X = 18, AVATAR_X = 40, DOT = 0.94
+/** Nothing in the scene is wider than the one who caught it. */
+const FISH_W = 14
 const TRASH: Sprite = { name: 'Junk', about: '', palette: { o: '#6b5a48', f: '#a08a6c', e: '#d8c8a4' }, anchors: {}, fx: [], frames: { idle: ['..oooo..', '.offffo.', 'offeeffo', 'offfeffo', '.offffo.', '..oooo..'] } }
 
 const hex = (n: number): RGB => [n >> 16, (n >> 8) & 255, n & 255]
@@ -56,6 +59,15 @@ const wrap = (s: string, n: number) => {
   return lines
 }
 const artOf = (c: Catch) => (c.tier < 0 ? TRASH : fishArt(c.name) ?? TRASH)
+const smaller = new Map<string, Sprite>()
+/** The catch at scene size: big ones are drawn at half size, their full glory is in the picture beside it. */
+const sceneArtOf = (c: Catch): Sprite => {
+  const art = artOf(c)
+  if (art.frames.idle![0]!.length <= FISH_W) return art
+  const known = smaller.get(c.name) ?? shrink({ ...art, anchors: { grip: { x: 0, y: 0 } } })
+  smaller.set(c.name, known)
+  return known
+}
 const poseAt = (t: number) => (t % 4.4 > 4.25 ? 'blink' : t % 1.4 > 0.7 ? 'idle2' : 'idle')
 
 const canvas = (W: number, H: number) => {
@@ -92,71 +104,73 @@ const writer = (cells: Cell[][], W: number) => {
 }
 
 function paintScene(v: View): Cell[][] {
-  const isWide = v.columns >= PANEL_W, W = v.columns, S = isWide ? SCENE_W : W, H = v.rows * 2, t = (v.now / 1000) % 100_000
-  const { px, put: raw, stamp } = canvas(W, H)
+  const isWide = v.columns >= PANEL_W, C = v.columns, S = (isWide ? SCENE_W : C) * 2, H = v.rows * 4, t = (v.now / 1000) % 100_000
+  const { px, put: raw, stamp } = canvas(C * 2, H)
   const put: typeof raw = (x, y, c, a, layer) => { if (Math.round(x) < S) raw(x, y, c, a, layer) }
-  const avatar = AVATARS[v.save.avatar] ?? AVATARS[0]!, buddy = BUDDIES[v.save.buddy] ?? BUDDIES[0]!, rod = SMALL_RODS[v.save.rod] ?? SMALL_RODS[0]!
-  const shore = H - 5, bank = S - 9, storm = isMeteor(v.save, v.now), isRain = (v.weather ?? weatherAt(v.now)) === 'rain'
-  const isSea = (x: number) => (x < DOCK[0] || x >= DOCK[1]) && x < bank
+  const avatar = AVATARS[v.save.avatar] ?? AVATARS[0]!, buddy = BUDDIES[v.save.buddy] ?? BUDDIES[0]!, rod = RODS[v.save.rod] ?? RODS[0]!
+  const shore = H - 12, bank = S - 20, storm = isMeteor(v.save, v.now), isRain = (v.weather ?? weatherAt(v.now)) === 'rain'
 
-  // The sea first, so the moon can glint on it.
-  for (let y = shore + 1; y < H; y++) for (let x = 0; x < bank; x++) if (isSea(x)) {
-    const swell = Math.sin(x * 0.5 + t * 1.3 + y * 2) + Math.sin(x * 0.19 - t * 0.8 + y)
-    if (swell > 0.35) put(x, y, y < H - 2 ? [70, 150, 190] : [45, 100, 150], 0.9)
+  // The sea first, so the moon can glint on it: a few thin swells that come and go.
+  for (let j = 0; j < 4; j++) for (let x = 0; x < bank; x++) {
+    if (x >= DOCK[0] && x < DOCK[1] || Math.sin(x * 0.09 - t * (0.5 + j * 0.12) + j * 2.3) + Math.sin(x * 0.037 + t * 0.3 + j) < -0.15) continue
+    put(x, shore + 3 + j * 2.6 + Math.sin(x * 0.22 + t * 1.1 + j) * 0.8, [92 - j * 12, 176 - j * 22, 214 - j * 18], DOT)
   }
-  paintSky(put, { now: v.now, width: S, shore, height: H, seaFrom: DOCK[1], seaTo: bank - 2, top: isWide ? 0 : 3, ...(v.weather && { weather: v.weather }), ...(v.moon && { moon: v.moon }) })
+  paintSky(put, { now: v.now, width: S, shore, height: H, seaFrom: DOCK[1], seaTo: bank - 2, top: isWide ? 0 : 6, ...(v.weather && { weather: v.weather }), ...(v.moon && { moon: v.moon }) })
   if (storm) for (let i = 0; i < 8; i++) {
-    const u = (t * (0.5 + noise(i) * 0.4) + noise(i + 5)) % 1, x = noise(i + Math.floor(t * 0.6 + noise(i + 5)) * 13) * S * 1.2 - u * 26, y = u * shore
-    for (let k = 0; k < 7; k++) put(x + k * 1.2, y - k, k < 2 ? [255, 244, 214] : [255, 140, 70], k < 2 ? 1 : 0.8 - k * 0.1)
+    const go = t * (0.5 + noise(i) * 0.4) + noise(i + 5), u = go % 1, x = noise(i + Math.floor(go) * 13) * S * 1.2 - u * 52, y = u * shore
+    for (let k = 14; k >= 0; k--) put(x + k * 1.1, y - k, k < 3 ? [255, 244, 214] : [255, 160 - k * 5, 80], k < 2 ? 1 : DOT - k * 0.04)
   }
   // The far bank: a grassy hump with reeds, so the sea ends somewhere.
-  for (let x = bank - 2; x < S; x++) {
-    const d = x - bank + 2, top = Math.round(H - 1 - 4.2 * Math.sin(Math.min(1, d / 7) * 1.57))
-    for (let y = top; y < H; y++) put(x, y, y === top ? [98, 158, 84] : y === top + 1 ? [62, 112, 70] : [120, 100, 72], 1, 'c')
+  for (let x = bank - 4; x < S; x++) {
+    const top = Math.round(H - 9 * Math.sin(Math.min(1, (x - bank + 5) / 15) * 1.57))
+    for (let y = top; y < H; y++) put(x, y, y < top + 2 ? [98, 158, 84] : [66, 106, 68])
   }
-  for (const [d, tall] of [[3, 5], [5, 8], [8, 6]] as const) for (let k = 0; k < tall; k++) {
-    const isHead = k >= tall - 2
-    put(bank + d + Math.round((k / tall) ** 2 * (1.2 + Math.sin(t * 0.8 + d) * 0.8)), H - 5 - k, isHead ? [176, 116, 66] : [92, 146, 80], 1, 'c')
+  for (const [d, tall] of [[7, 10], [11, 15], [16, 12]] as const) for (let k = 0; k < tall; k++) {
+    const x = bank + d + Math.round((k / tall) ** 2 * (2 + Math.sin(t * 0.8 + d) * 1.4))
+    put(x, H - 9 - k, k >= tall - 4 ? [176, 116, 66] : [92, 146, 80])
   }
 
-  for (let x = DOCK[0]; x < DOCK[1]; x++) { put(x, shore, [201, 141, 90]); put(x, shore + 1, x % 7 === 6 ? [91, 58, 58] : [150, 96, 60]) }
-  for (const x of [DOCK[0] + 2, DOCK[1] - 4]) for (let y = shore + 2; y < H; y++) { put(x, y, [109, 67, 56]); put(x + 1, y, [84, 52, 50]) }
+  for (let x = DOCK[0]; x < DOCK[1]; x++) for (let y = 0; y < 4; y++) put(x, shore + y, y < 2 ? [201, 141, 90] : x % 12 > 9 ? [104, 66, 54] : [150, 96, 60])
+  for (const x of [DOCK[0] + 4, DOCK[1] - 6]) for (let y = shore + 4; y < H; y++) { put(x, y, [109, 67, 56]); put(x + 1, y, [84, 52, 50]) }
 
-  const line = (x0: number, y0: number, x1: number, y1: number, sag: number, a: number) => { for (let k = 1; k <= 50; k++) { const u = k / 50; put(x0 + (x1 - x0) * u, y0 + (y1 - y0) * (u * sag + u * u * (1 - sag)), [190, 196, 214], a) } }
-  const bob = (x: number, y: number) => { put(x, y - 1, [255, 90, 79]); put(x, y, [245, 245, 245]) }
+  const line = (x0: number, y0: number, x1: number, y1: number, sag: number) => { const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0)); for (let k = 1; k <= n; k++) { const u = k / n; put(x0 + (x1 - x0) * u, y0 + (y1 - y0) * (u * sag + u * u * (1 - sag)), [150, 156, 178], DOT) } }
+  const bob = (x: number, y: number) => { for (const d of [0, 1]) { put(x + d, y - 2, [255, 90, 79]); put(x + d, y - 1, [255, 90, 79]); put(x + d, y, [245, 245, 245]) } }
   const leap = (b: Bite, since: number, x0: number, x1: number, y0: number) => {
     const u = (since - BITE_MS) / LEAP_MS
     if (u < 0 || u > 1) return
-    const art = artOf(b.caught), w = art.frames.idle![0]!.length, h = art.frames.idle!.length
-    const x = x0 + (x1 - x0) * u, y = Math.max(h / 2, y0 - Math.sin(u * Math.PI) * shore * 0.6 - u * 9)
-    stamp(art, Math.round(x - w / 2), Math.round(y - h / 2), { t, frame: t % 0.3 > 0.15 ? 'idle2' : 'idle' })
-    if (b.caught.tier >= 3) for (let i = 0; i < 6 + b.caught.tier; i++) put(x + (noise(i + Math.floor(t * 8)) - 0.5) * (w + 10), y + (noise(i * 3 + Math.floor(t * 8)) - 0.5) * (h + 8), colorOf(b.caught), 0.6)
+    const art = sceneArtOf(b.caught), w = art.frames.idle![0]!.length, h = art.frames.idle!.length
+    const x = x0 + (x1 - x0) * u, y = Math.max(h / 2, y0 - Math.sin(u * Math.PI) * shore * 0.55 - u * 14)
+    if (b.caught.tier >= 3) for (let i = 0; i < 8 + b.caught.tier * 2; i++) put(x + (noise(i + Math.floor(t * 8)) - 0.5) * (w + 16), y + (noise(i * 3 + Math.floor(t * 8)) - 0.5) * (h + 14), colorOf(b.caught), DOT)
+    stamp(art, Math.round(x / 2 - w / 4) * 2, Math.round(y - h / 2), { t, frame: t % 0.3 > 0.15 ? 'idle2' : 'idle', isGrain: false })
   }
 
   // The buddy in its bucket, behind the player, fishing off the other side.
-  const since2 = v.buddyLanding ? v.now - v.buddyLanding.at : Infinity, by2 = shore + 2 + (t % 1.9 > 0.95 ? 1 : 0)
-  const buddyArt = buddy.frames.idle!, buddyY = shore - buddyArt.length, buddyPose = since2 < BITE_MS + LEAP_MS ? 'catch' : poseAt(t + 1.7), tip2 = buddy.anchors.tip
-  if (tip2 && since2 > BITE_MS + LEAP_MS) { line(BUDDY_X + tip2.x, buddyY + tip2.y, 4, by2 - 1, 0.3, 0.45); bob(4, by2) }
+  const since2 = v.buddyLanding ? v.now - v.buddyLanding.at : Infinity, by2 = shore + 6 + (t % 1.9 > 0.95 ? 1 : 0)
+  const buddyY = shore - buddy.frames.idle!.length, buddyPose = since2 < BITE_MS + LEAP_MS ? 'catch' : poseAt(t + 1.7), tip2 = buddy.anchors.tip
+  if (tip2 && since2 > BITE_MS + LEAP_MS) { line(BUDDY_X + tip2.x, buddyY + tip2.y, 7, by2 - 2, 0.3); bob(6, by2) }
   stamp(buddy, BUDDY_X, buddyY, { t, frame: buddyPose })
 
   const since = v.landing ? v.now - v.landing.at : Infinity, isPulling = since < BITE_MS, isOut = since >= BITE_MS && since < BITE_MS + LEAP_MS
-  const body = avatar.frames.idle!, Y = shore - body.length, hand = avatar.anchors.hand!, grip = rod.anchors.grip!
+  const Y = shore - avatar.frames.idle!.length, hand = avatar.anchors.hand!, grip = rod.anchors.grip!
   stamp(avatar, AVATAR_X, Y, { t, frame: poseAt(t) })
   const ox = AVATAR_X + hand.x - grip.x, oy = Y + hand.y - grip.y, tip = (isPulling && rod.anchors.tipbend) || rod.anchors.tip!
-  const tx = ox + tip.x, ty = oy + tip.y, bx = Math.min(tx + 13, bank - 5), by = shore + 2 + (isPulling ? 1 : t % 1.6 > 0.8 ? 1 : 0)
-  if (!isOut) line(tx, ty, bx, by - 1, isPulling ? 1 : 0.4, 0.55)
+  const tx = ox + tip.x, ty = oy + tip.y, bx = Math.min(tx + 34, bank - 14), by = shore + 6 + (isPulling ? 2 : t % 1.6 > 0.8 ? 1 : 0)
+  if (!isOut) line(tx, ty, bx, by - 2, isPulling ? 1 : 0.4)
   stamp(rod, ox, oy, { t, frame: isPulling ? 'bend' : 'idle', isGrain: false })
   if (!isOut) bob(bx, by)
-  if (isPulling) for (let i = 0; i < 6; i++) put(bx + Math.cos(i) * (2 + since / 160), by - Math.abs(Math.sin(i * 2)) * (since / 180), [150, 210, 235], 0.9)
-  if (v.buddyLanding) leap(v.buddyLanding, since2, 4, BUDDY_X + 6, by2)
-  if (v.landing) leap(v.landing, since, bx, AVATAR_X + 6, by)
+  if (isPulling) for (let i = 0; i < 12; i++) put(bx + Math.cos(i) * (3 + since / 90), by - Math.abs(Math.sin(i * 2)) * (since / 90), [150, 210, 235], DOT)
+  if (v.buddyLanding) leap(v.buddyLanding, since2, 6, BUDDY_X + 7, by2)
+  if (v.landing) leap(v.landing, since, bx, AVATAR_X + 8, by)
 
   // Beside the scene: the last catch as a picture. Without the room, only the words.
-  const X = S + 2, shown = v.landing && since > BITE_MS && since < SHOW_MS ? v.landing.caught : null
+  const X = S / 2 + 3, shown = v.landing && since > BITE_MS && since < SHOW_MS ? v.landing.caught : null
   const last = shown ?? v.save.log.find(c => c.tier >= 0) ?? null
-  if (isWide && last) { const art = artOf(last), rows = art.frames.idle!; stamp(art, X + Math.floor((SIDE_W - 4 - rows[0]!.length) / 2), 10 + Math.floor((14 - rows.length) / 2), { t, frame: t % 1.4 > 0.7 ? 'idle2' : 'idle' }) }
+  if (isWide && last) {
+    const art = artOf(last), rows = art.frames.idle!, room = H - 32, scale = Math.max(1, Math.min(2, Math.floor(room / rows.length)))
+    stamp(art, X * 2, H - 12 - rows.length * scale, { t, frame: t % 1.4 > 0.7 ? 'idle2' : 'idle', scale })
+  }
 
-  const cells: Cell[][] = toCells({ w: W, h: H, px }, LOOK), { text, bar, right } = writer(cells, W)
+  const cells: Cell[][] = fineCells({ w: C * 2, h: H, px }), { text, bar, right } = writer(cells, C), foot = v.rows - 1
   const justDone = v.doneAt !== null && v.now - v.doneAt < 60_000
   const status: [string, RGB] = v.workingSince !== null ? [`${t % 1 > 0.5 ? '●' : '○'} Claude is working ${clock(v.now - v.workingSince)}`, GOLD] : [justDone ? '● Claude is done' : '○ Claude is waiting for you', justDone ? GREEN : DIM]
   const says: [string, RGB] | null = v.notice && v.now < v.notice.until ? [v.notice.text, GREEN] : storm ? ['Context meteor! 5x luck, 3x speed', [255, 157, 92]] : isRain && !shown ? ['Rain. Fish bite faster', [130, 170, 220]] : null
@@ -164,36 +178,36 @@ function paintScene(v: View): Cell[][] {
   const { level, share } = levelBar(v.save.xp)
   if (isWide) {
     text(X, 0, ...status)
-    text(X, 1, `${short(v.save.wallet)} tokens`, INK)
-    const next = v.save.rods < RODS.length && v.save.wallet >= rodPrice(v.save.rods)
-    if (next) text(X + 16, 1, 'new rod!', GOLD)
-    text(X, 2, `Level ${level}`, DIM); bar(X + 10, 2, SIDE_W - 12, share, [125, 139, 255])
-    if (last) { text(X, 12, clip(`${last.isNew && shown ? 'NEW ' : ''}${label(last)}`, SIDE_W), colorOf(last)); text(X, 13, facts(last), DIM) }
-    if (says) wrap(says[0], SIDE_W).slice(0, 2).forEach((s, i) => text(X, 3 + i, s, says[1]))
-    else text(X, 3, `${short(v.save.worked)} spent since day one`, FAINT)
+    text(X, 2, `${short(v.save.wallet)} tokens`, INK)
+    if (v.save.rods < RODS.length && v.save.wallet >= rodPrice(v.save.rods)) right(2, 'new rod!', GOLD)
+    text(X, 3, `Level ${level}`, DIM); bar(X + 10, 3, SIDE_W - 10, share, [125, 139, 255])
+    if (last) { text(X, foot - 1, clip(`${last.isNew && shown ? 'NEW ' : ''}${label(last)}`, SIDE_W), colorOf(last)); text(X, foot, facts(last), DIM) }
+    if (says) wrap(says[0], SIDE_W).slice(0, 2).forEach((s, i) => text(X, 5 + i, s, says[1]))
   } else {
     text(0, 0, ...status); right(0, `Level ${level}   ${short(v.save.wallet)} tokens`, INK)
-    if (shown) { text(0, 1, clip(`${shown.isNew ? 'NEW ' : ''}${label(shown)}`, 40), colorOf(shown)); right(1, facts(shown), DIM) } else if (says) text(0, 1, clip(says[0], W), says[1])
+    if (shown) { text(0, 1, clip(`${shown.isNew ? 'NEW ' : ''}${label(shown)}`, 40), colorOf(shown)); right(1, facts(shown), DIM) } else if (says) text(0, 1, clip(says[0], C), says[1])
   }
   return cells
 }
 
 function paintMenu(v: View, { section, index }: Cursor): Cell[][] {
-  const W = v.columns, H = v.rows * 2, t = (v.now / 1000) % 100_000, isWide = W >= PANEL_W
-  const { px, stamp } = canvas(W, H), { count, item: at } = SECTIONS[section]!, item = at(v.save, index, v.now)
-  const side = isWide ? 22 : 0, middle = Math.min(46, W - 34)
+  const C = v.columns, H = v.rows * 4, t = (v.now / 1000) % 100_000, isWide = C >= PANEL_W
+  const { px, stamp } = canvas(C * 2, H), { count, item: at } = SECTIONS[section]!, item = at(v.save, index, v.now)
+  // In cells: a dim neighbour on either side of the big picture, then the words.
+  const side = isWide ? 20 : 0, middle = Math.min(46, C - 34)
   const place = (it: Item, x: number, room: number, isMain: boolean) => {
-    const art = isMain ? it.sprite : it.small ?? it.sprite, rows = art.frames.idle!, w = rows[0]!.length, h = rows.length
-    const scale = isMain && !it.small && h * 2 <= H && w * 2 <= room ? 2 : 1
-    stamp(art, x + Math.floor((room - w * scale) / 2), Math.max(0, Math.floor((H - h * scale) / 2)), { t, frame: isMain ? poseAt(t) : 'idle', isGrain: it.isGrain, scale, isShadow: it.isShadow, fade: isMain ? 1 : 0.45 })
+    const rows = it.sprite.frames.idle!, w = rows[0]!.length, h = rows.length
+    // Only even sizes line up with the cells. A rod may lose the end of its handle; anything with a face has to fit whole.
+    const scale = !isMain || w * 2 > room * 2 || h * 2 > H * (it.isGrain ? 1 : 1.2) ? 1 : h * 4 <= H * 0.6 ? 4 : 2
+    stamp(it.sprite, x * 2 + Math.floor((room * 2 - w * scale) / 4) * 2, Math.max(0, Math.floor((H - h * scale) / 8) * 4), { t, frame: isMain ? poseAt(t) : 'idle', isGrain: it.isGrain, scale, isShadow: it.isShadow, fade: isMain ? 1 : 0.4 })
   }
   if (isWide && index > 0) place(at(v.save, index - 1, v.now), 0, side, false)
   if (isWide && index < count - 1) place(at(v.save, index + 1, v.now), side + middle, side, false)
   place(item, side, middle, true)
 
-  const cells: Cell[][] = toCells({ w: W, h: H, px }, LOOK), { text } = writer(cells, W), X = side * 2 + middle + 1, room = W - X
+  const cells: Cell[][] = fineCells({ w: C * 2, h: H, px }), { text } = writer(cells, C), X = side * 2 + middle + 3, room = C - X
   text(X, 0, `${index + 1} of ${count}`, DIM)
-  const tokens = `${short(v.save.wallet)} tokens`; text(W - tokens.length, 0, tokens, GOLD)
+  const tokens = `${short(v.save.wallet)} tokens`; text(C - tokens.length, 0, tokens, GOLD)
   let y = 2
   for (const s of wrap(item.title, room).slice(0, 2)) text(X, y++, s, hex(item.color))
   for (const s of wrap(item.about, room).slice(0, 3)) text(X, y++, s, DIM)

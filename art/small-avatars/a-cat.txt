@@ -1,0 +1,62 @@
+name Marmalade
+about Knows exactly which fish is yours. Has already eaten it.
+color f #f0924a
+color s #c75f45
+color c #ffeed2
+color p #f58a7c
+color e #33203a
+color a #3f64a0
+color r #e2484d
+anchor hand 14,10
+anchor hat 7,2
+frame idle
+.ff..........ff.
+.ff..........ff.
+.fffffssssfffff.
+.fffffssssfffff.
+.fffeeffffeefff.
+.fffeeffffeefff.
+.ffffffppffffff.
+.ffffffppffffff.
+..ssccccccccss..
+..ssccccccccss..
+.f..rrrrrrrraaff
+.f..rrrrrrrraaff
+.fffaaccaacc....
+.fffaaccaacc....
+....ss....ss....
+....ss....ss....
+frame idle2
+.ff..........ff.
+.ff..........ff.
+.fffffssssfffff.
+.fffffssssfffff.
+.fffeeffffeefff.
+.fffeeffffeefff.
+.ffffffppffffff.
+.ffffffppffffff.
+..ssccccccccss..
+..ssccccccccss..
+f...rrrrrrrraaff
+f...rrrrrrrraaff
+.fffaaccaacc....
+.fffaaccaacc....
+....ss....ss....
+....ss....ss....
+frame blink
+.ff..........ff.
+.ff..........ff.
+.fffffssssfffff.
+.fffffssssfffff.
+.fffeeffffeefff.
+.ffffffffffffff.
+.ffffffppffffff.
+.ffffffppffffff.
+..ssccccccccss..
+..ssccccccccss..
+.f..rrrrrrrraaff
+.f..rrrrrrrraaff
+.fffaaccaacc....
+.fffaaccaacc....
+....ss....ss....
+....ss....ss....

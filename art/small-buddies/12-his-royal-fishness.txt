@@ -1,0 +1,84 @@
+name His Royal Fishness
+about A fish. Fishing. Do not bring it up.
+color O #ff9a3c
+color H #ffd08a
+color s #c9571f
+color e #2a1838
+color k #ff5f7a
+color y #ffd23e
+color r #ff4f6a
+color w #ffffff
+color R #b0284a
+color d #d99422
+anchor tip 0,4
+anchor reel 7,13
+fx glow color=#ffd65a size=1 power=0.35 every=3 at=reel
+fx sparks colors=#fff3a8,#ffffff count=2 at=reel move=still life=2.6
+frame idle
+......y.rr.y..
+......y.rr.y..
+......yyyyyy..
+......yyyyyy..
+y....OOOOOOO..
+y....OOOOOOO..
+.y..OOOeOOeO.O
+.y..OOOeOOeO.O
+..yyHHHHkkHHOO
+..yyHHHHkkHHOO
+..wwwwOOwwOOww
+..wwwwOOwwOOww
+..RRRRRRRRRRRR
+..RRRRRRRRRRRR
+..yyyyyyyyyydd
+..yyyyyyyyyydd
+frame idle2
+..............
+..............
+......y.rr.y..
+......y.rr.y..
+y.....yyyyyy..
+y.....yyyyyy..
+.y...OOOOOOO..
+.y...OOOOOOO..
+..yyOOOeOOeOOO
+..yyOOOeOOeOOO
+..wwwwOOwwOOww
+..wwwwOOwwOOww
+..RRRRRRRRRRRR
+..RRRRRRRRRRRR
+..yyyyyyyyyydd
+..yyyyyyyyyydd
+frame blink
+......y.rr.y..
+......y.rr.y..
+......yyyyyy..
+......yyyyyy..
+y....OOOOOOO..
+y....OOOOOOO..
+.y..OOOOOOOO.O
+.y..OOssOOss.O
+..yyHHHHkkHHOO
+..yyHHHHkkHHOO
+..wwwwOOwwOOww
+..wwwwOOwwOOww
+..RRRRRRRRRRRR
+..RRRRRRRRRRRR
+..yyyyyyyyyydd
+..yyyyyyyyyydd
+frame catch
+......y.rr.y..
+......y.rr.y..
+......yyyyyy..
+......yyyyyy..
+..y..OOOOOOO.O
+..y..OOOOOOO.O
+..y.OOOeOOeO.O
+..y.OOOeOOeO.O
+..yyHHHHeeHHOO
+..yyHHHHeeHHOO
+..wwwwwwwwwwww
+..wwwwwwwwwwww
+..RRRRRRRRRRRR
+..RRRRRRRRRRRR
+..yyyyyyyyyydd
+..yyyyyyyyyydd

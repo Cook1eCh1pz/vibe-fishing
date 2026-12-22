@@ -1,0 +1,69 @@
+name First Contact
+about Came forty light years for the fishing.
+color 1 #ffe066
+color 2 #6fd8f5
+color 3 #ff6fb0
+color a #8fe0c0
+color s #5cb89a
+color o #2e6e68
+color e #1a1433
+color y #ff6fb0
+color i #9aa6c8
+color S #c8d0e4
+color H #f4f8ff
+anchor tip 0,0
+anchor reel 7,9
+fx cycle keys=123 every=3
+fx pulse keys=y color=#ffffff every=2.5 power=0.5
+frame idle
+i.......yy....
+i.......yy....
+.i...aaaaaaaa.
+.i...aaaaaaaa.
+..iiaaeeaaeeaa
+..iiaaeeaaeeaa
+..HHHHHHHHHHHH
+..HHHHHHHHHHHH
+..SS1S2S3S1SSS
+..SS1S2S3S1SSS
+...SSSSSSSSSS.
+...SSSSSSSSSS.
+frame idle2
+i.......yy....
+i.......yy....
+.i..aaaaaaaaaa
+.i..aaaaaaaaaa
+..iiaaeeaaeeaa
+..iiaaeeaaeeaa
+..HHHHHHHHHHHH
+..HHHHHHHHHHHH
+..SS1S2S3S1SSS
+..SS1S2S3S1SSS
+...SSSSSSSSSS.
+...SSSSSSSSSS.
+frame blink
+i.......yy....
+i.......yy....
+.i...aaaaaaaa.
+.i...aaaaaaaa.
+..iiaassaassaa
+..iiaassaassaa
+..HHHHHHHHHHHH
+..HHHHHHHHHHHH
+..SS1S2S3S1SSS
+..SS1S2S3S1SSS
+...SSSSSSSSSS.
+...SSSSSSSSSS.
+frame catch
+..i..aaayyaaa.
+..i..aaayyaaa.
+..i.aaeeaaeeaa
+..i.aaeeaaeeaa
+..iiaaaaooaaaa
+..iiaaaaooaaaa
+..HHHHHHHHHHHH
+..HHHHHHHHHHHH
+..SS1S2S3S1SSS
+..SS1S2S3S1SSS
+...SSSSSSSSSS.
+...SSSSSSSSSS.

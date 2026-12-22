@@ -1,0 +1,62 @@
+name Mister Bun
+about Heart rate: four. Best rate on the pier.
+color f #b07a4e
+color s #8a5745
+color d #6d4240
+color e #2c1c2e
+color k #ff9d2e
+color a #a3b45c
+color b #7a8c4c
+anchor hand 14,10
+anchor hat 7,2
+frame idle
+..ss..kkkk..ss..
+..ss..kkkk..ss..
+.ffffffffffffff.
+.ffffffffffffff.
+.fffffeeffffeef.
+.ffffffffffffff.
+.fffffffddddfff.
+.fffffffddddfff.
+.ffffffffffffff.
+.ffffffffffffff.
+....aaaaaaaaaaff
+....aaaaaaaaaaff
+....bbbbbbbb....
+....bbbbbbbb....
+....dd....dd....
+....dd....dd....
+frame idle2
+......kkkk..ss..
+......kkkk..ss..
+.ffffffffffffff.
+.ffffffffffffff.
+.fffffeeffffeef.
+.ffffffffffffff.
+.fffffffddddfff.
+.fffffffddddfff.
+.ffffffffffffff.
+.ffffffffffffff.
+....aaaaaaaaaaff
+....aaaaaaaaaaff
+....bbbbbbbb....
+....bbbbbbbb....
+....dd....dd....
+....dd....dd....
+frame blink
+..ss..kkkk..ss..
+..ss..kkkk..ss..
+.ffffffffffffff.
+.ffffffffffffff.
+.fffffssffffssf.
+.ffffffffffffff.
+.fffffffddddfff.
+.fffffffddddfff.
+.ffffffffffffff.
+.ffffffffffffff.
+....aaaaaaaaaaff
+....aaaaaaaaaaff
+....bbbbbbbb....
+....bbbbbbbb....
+....dd....dd....
+....dd....dd....

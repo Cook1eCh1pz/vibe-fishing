@@ -21,6 +21,7 @@ It needs Claude Code in a terminal at least 64 columns wide. Try it with `claude
 ## Working on it
 
 - `art/` holds the drawings as text files. After changing one, run `node tools/build-art.mjs`, then `node art/catalog.mjs` for a page of all of them.
+- `art/fine.mjs` turns pixels into characters, eight pixels to a cell. `node art/fine-view.mjs out.png <sprites>` shows what a terminal will show; [FINE-BRIEF.md](art/FINE-BRIEF.md) says how to draw for it.
 - `hooks/game.ts` has the rules, `hooks/menu.ts` the menu, `hooks/scene.ts` and `hooks/sky.ts` the drawing, `hooks/register.tsx` the plugin.
 - `node tools/preview.mjs out.html scene` (or `menu`) shows real panel frames in a browser. `node tools/pace.mjs` plays through the prices.
 - `claude plugin validate .` and `claude plugin test .` check it.

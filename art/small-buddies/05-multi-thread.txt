@@ -1,0 +1,64 @@
+name Multi-Thread
+about Eight arms. One rod. Zero coordination.
+color o #7a3a80
+color u #c86bd6
+color v #9a48ae
+color e #2a1838
+color i #b98a55
+color a #b9783e
+color z #8a5530
+color m #8791aa
+anchor tip 0,0
+anchor reel 7,9
+frame idle
+i....uuuuuuu..
+i....uuuuuuu..
+.i..uuueuueu.u
+.i..uuueuueu.u
+..iivvvvvvvvuu
+..iivvvvvvvvuu
+..mmmmuummuumm
+..mmmmuummuumm
+..aaaauuaaaazz
+..aaaauuaaaazz
+..mmmmmmmmmmmm
+..mmmmmmmmmmmm
+frame idle2
+i.............
+i.............
+.i...uuuuuuu.u
+.i...uuuuuuu.u
+..iiuuueuueuuu
+..iiuuueuueuuu
+..mmmmuummuumm
+..mmmmuummuumm
+..aaaauuaaaazz
+..aaaauuaaaazz
+..mmmmmmmmmmmm
+..mmmmmmmmmmmm
+frame blink
+i....uuuuuuu..
+i....uuuuuuu..
+.i..uuuuuuuu.u
+.i..uuoouuoo.u
+..iivvvvvvvvuu
+..iivvvvvvvvuu
+..mmmmuummuumm
+..mmmmuummuumm
+..aaaauuaaaazz
+..aaaauuaaaazz
+..mmmmmmmmmmmm
+..mmmmmmmmmmmm
+frame catch
+..i..uuuuuuu.u
+..i..uuuuuuu.u
+..i.uuueuueu.u
+..i.uuueuueu.u
+..iivvvvoovvuu
+..iivvvvoovvuu
+..mmmmmmmmuumm
+..mmmmmmmmuumm
+..aaaaaaaaaazz
+..aaaaaaaaaazz
+..mmmmmmmmmmmm
+..mmmmmmmmmmmm

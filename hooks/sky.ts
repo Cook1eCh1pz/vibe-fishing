@@ -28,7 +28,10 @@ const MOONS: Record<Moon, { base: number[]; shade: number[]; glow: number[] }> =
 }
 const STARS = [[226, 232, 255], [255, 240, 205], [168, 200, 255], [255, 205, 226]]
 
-/** Paints everything above the water line and the light it throws on the sea. */
+/** Dots stay dots: just short of solid, so the renderer draws them as fine points. */
+const DOT = 0.94
+
+/** Paints everything above the water line and the light it throws on the sea. All sizes are in fine pixels. */
 export function paintSky(put: Put, o: { now: number; width: number; shore: number; height: number; seaFrom: number; seaTo: number; top: number; weather?: Weather; moon?: Moon }) {
   const { now, width: W, shore, height: H } = o, t = (now / 1000) % 100_000
   const weather = o.weather ?? weatherAt(now), moon = o.moon ?? moonAt(now)
@@ -36,63 +39,57 @@ export function paintSky(put: Put, o: { now: number; width: number; shore: numbe
   const veil = weather === 'rain' ? 0.75 * strength : weather === 'cloudy' ? 0.35 * strength : 0
 
   if (weather === 'aurora') for (let x = 0; x < W; x++) {
-    const top = 3 + Math.sin(x * 0.09 + t * 0.25) * 2.5 + Math.sin(x * 0.23 - t * 0.17) * 1.5, tall = 7 + Math.sin(x * 0.31 + t * 0.5) * 2.5
-    for (let k = 0; k < tall; k++) { const u = k / tall; put(x, top + k, [80 + 110 * u, 240 - 130 * u, 170 + 70 * u], (0.62 - u * 0.5) * strength) }
+    const top = 6 + Math.sin(x * 0.045 + t * 0.25) * 4 + Math.sin(x * 0.11 - t * 0.17) * 2.5, tall = 13 + Math.sin(x * 0.16 + t * 0.5) * 5
+    for (let k = 0; k < tall; k++) { const u = k / tall; put(x, top + k, [80 + 110 * u, 240 - 130 * u, 170 + 70 * u], (0.5 - u * 0.45) * strength) }
   }
 
-  for (let i = 0; i < Math.round(W / 3); i++) {
-    const x = Math.floor(noise(i + 9) * W), y = Math.floor(noise(i + 70) ** 1.2 * (shore - 5)), kind = noise(i + 200), color = STARS[Math.floor(noise(i + 300) * STARS.length)]!
-    const beat = 0.5 + 0.5 * Math.sin(t * (0.6 + noise(i + 400)) + i * 2.4), light = (1 - veil) * (0.35 + 0.65 * beat)
-    if (kind < 0.62) put(x, y, color, 0.6 * light)
-    else if (kind < 0.8) put(x, y, color, light > 0.5 ? 1 : 0.6)
-    else {
-      // The showy ones flare into a cross at the top of their beat.
-      const flare = Math.max(0, beat - 0.4) * 1.6 * (1 - veil)
-      if (veil < 0.5) put(x, y, beat > 0.6 ? [255, 255, 255] : color, 1)
-      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
-        put(x + dx, y + dy, color.map(c => c * 0.75), flare > 0.7 ? 1 : flare)
-        put(x + dx * 2, y + dy * 2, color, flare * 0.8)
-        if (flare > 0.8) put(x + dx * 3, y + dy * 3, color, 0.4)
-      }
-    }
+  for (let i = 0; i < Math.round(W / 6); i++) {
+    const x = Math.floor(noise(i + 9) * W), y = Math.floor(noise(i + 70) ** 1.2 * (shore - 14)), color = STARS[Math.floor(noise(i + 300) * STARS.length)]!
+    const beat = 0.5 + 0.5 * Math.sin(t * (0.5 + noise(i + 400) * 0.9) + i * 2.4), light = (1 - veil) * (0.4 + 0.6 * beat), dim = color.map(c => c * light)
+    put(x, y, dim, DOT)
+    if (noise(i + 200) < 0.72 || veil > 0.5) continue
+    // The showy ones open into a four-pointed star and close again.
+    const reach = Math.round(beat * 3.4)
+    for (let k = 1; k <= reach; k++) for (const [dx, dy] of [[k, 0], [-k, 0], [0, k], [0, -k]] as const) put(x + dx, y + dy, color.map(c => c * light * (1 - k * 0.16)), DOT)
+    if (reach >= 3) for (const [dx, dy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]] as const) put(x + dx, y + dy, dim, DOT)
   }
 
-  const trip = Math.floor(t / 19), run = (t % 19) / 0.9
+  const trip = Math.floor(t / 19), run = (t % 19) / 1.1
   if (run < 1 && veil < 0.5) {
-    const x = (0.25 + noise(trip) * 0.6) * W + run * 20, y = 1 + noise(trip + 5) * 5 + run * 7
-    for (let k = 0; k < 9; k++) put(x - k * 1.4, y - k * 0.5, k < 2 ? [255, 255, 255] : [170, 200, 255], k < 2 ? 1 : 0.8 - k * 0.08)
+    const x = (0.25 + noise(trip) * 0.6) * W + run * 46, y = 2 + noise(trip + 5) * 10 + run * 16
+    for (let k = 0; k < 22; k++) put(x - k * 1.1, y - k * 0.4, [255 - k * 6, 255 - k * 4, 255], DOT - k * 0.03)
   }
 
   if (moon !== 'none') {
-    const look = MOONS[moon], r = moon === 'ringed' ? 3.4 : 4.3, u = o.moon ? 0.35 : (now % NIGHT_MS) / NIGHT_MS
-    const cx = W * (0.94 - u * 0.5), cy = o.top + 7.5 - Math.sin(u * Math.PI) * 2
-    for (let y = -9; y <= 9; y++) for (let x = -9; x <= 9; x++) { const d = Math.hypot(x, y); if (d > r && d < r + 4) put(cx + x, cy + y, look.glow, 0.42 * (1 - (d - r) / 4) * (1 - veil * 0.6)) }
-    for (let y = -5; y <= 5; y++) for (let x = -5; x <= 5; x++) {
+    const look = MOONS[moon], r = moon === 'ringed' ? 6.6 : 8.4, u = o.moon ? 0.35 : (now % NIGHT_MS) / NIGHT_MS
+    const cx = Math.round(W * (0.93 - u * 0.45)), cy = Math.round(o.top + 13 - Math.sin(u * Math.PI) * 2)
+    for (let y = -16; y <= 16; y++) for (let x = -16; x <= 16; x++) { const d = Math.hypot(x, y); if (d > r && d < r + 7) put(cx + x, cy + y, look.glow, 0.3 * (1 - (d - r) / 7) * (1 - veil * 0.6)) }
+    for (let y = -9; y <= 9; y++) for (let x = -9; x <= 9; x++) {
       if (Math.hypot(x, y) > r) continue
-      if ((moon === 'crescent' && Math.hypot(x + 2.4, y + 0.8) < r) || (moon === 'half' && x < 0) || (moon === 'gibbous' && Math.hypot(x - 3.5, y) > 6.4)) continue
-      const isCrater = Math.hypot(x - 1.5, y + 1) < 1.2 || Math.hypot(x + 1.6, y - 1.6) < 1 || (x === 1 && y === 3)
-      const c = isCrater || x + y > r + 0.6 ? look.shade : look.base
-      put(cx + x, cy + y, c.map(v => v * (1 - veil * 0.5)), 1, 'c')
+      if ((moon === 'crescent' && Math.hypot(x + 4.6, y + 1.6) < r) || (moon === 'half' && x < 0) || (moon === 'gibbous' && Math.hypot(x - 7, y) > 12.5)) continue
+      const isCrater = Math.hypot(x - 3, y + 2.5) < 2.3 || Math.hypot(x + 3.4, y - 3) < 1.8 || Math.hypot(x - 2, y - 5) < 1.3
+      const c = isCrater || x + y > r + 1.6 ? look.shade : look.base
+      put(cx + x, cy + y, c.map(v => v * (1 - veil * 0.5)))
     }
-    if (moon === 'ringed') for (let a = 0; a < 40; a++) { const x = Math.cos(a / 40 * 6.283) * 7.5, y = Math.sin(a / 40 * 6.283) * 2 + x * 0.25; if (y > x * 0.25 || Math.hypot(x, y) > r) put(cx + x, cy + y, [255, 190, 230], 1) }
-    // Moonlight on the water: a bright path under the moon that breaks into glints towards the sides.
-    for (let y = shore + 1; y < H; y++) for (let k = -9; k <= 9; k++) {
-      const x = Math.round(cx) + k, wide = 3 + (y - shore) * 1.6, off = Math.abs(k) / wide
-      if (off > 1 || x <= o.seaFrom || x >= o.seaTo) continue
-      const spark = Math.sin((k >> 1) * 2.1 + y * 3.7 + t * 2.2) + Math.sin((k >> 1) * 0.9 - t * 1.4 + y), light = (1 - off * 0.55) * (1 - veil * 0.6)
-      if (spark > off * 1.6 - 0.5) put(x, y, look.base.map(c => c * light), off < 0.55 && spark > 0.1 ? 1 : 0.85 * light)
+    if (moon === 'ringed') for (let a = 0; a < 110; a++) { const x = Math.cos(a / 110 * 6.283) * 14, y = Math.sin(a / 110 * 6.283) * 3.4 + x * 0.25; if (y > x * 0.25 || Math.hypot(x, y) > r) put(cx + x, cy + y, [255, 190, 230]) }
+    // Moonlight on the water: a glittering path that widens towards the viewer.
+    for (let y = shore + 2; y < H; y++) for (let k = -20; k <= 20; k++) {
+      const x = cx + k, wide = 5 + (y - shore) * 1.3, far = Math.abs(k) / wide
+      if (far > 1 || x <= o.seaFrom || x >= o.seaTo) continue
+      const spark = Math.sin((k >> 2) * 2.1 + y * 2.3 + t * 2.1) + Math.sin((k >> 1) * 0.7 - t * 1.3 + y * 1.7)
+      if (spark > far * 1.5 - 0.2) put(x, y, look.base.map(c => c * (1 - far * 0.5) * (1 - veil * 0.6)), spark > 1.2 && far < 0.6 ? 1 : DOT)
     }
   }
 
   if (weather === 'rain' || weather === 'cloudy') for (let i = 0; i < 4; i++) {
-    const cx = ((noise(i + 31) * W * 1.4 + t * (0.5 + noise(i) * 0.6)) % (W + 34)) - 17, cy = 1.5 + noise(i + 8) * 4, long = 9 + noise(i + 3) * 7
-    for (let x = -long; x <= long; x++) for (let y = -3; y <= 2; y++) if ((x / long) ** 2 + ((y + Math.sin(x * 0.8 + i) * 0.8) / 2.6) ** 2 < 1) put(cx + x, cy + y, y < -1 ? [128, 138, 170] : [86, 94, 124], (weather === 'rain' ? 0.85 : 0.6) * strength)
+    const cx = ((noise(i + 31) * W * 1.4 + t * (1 + noise(i) * 1.2)) % (W + 70)) - 35, cy = 4 + noise(i + 8) * 9, long = 18 + noise(i + 3) * 15
+    for (let x = -long; x <= long; x++) for (let y = -6; y <= 5; y++) if ((x / long) ** 2 + ((y + Math.sin(x * 0.35 + i) * 1.6) / 5.2) ** 2 < 1) put(cx + x, cy + y, y < -1 ? [128, 138, 170] : [92, 100, 132], (weather === 'rain' ? 0.62 : 0.42) * strength)
   }
   if (weather === 'rain') {
-    for (let i = 0; i < W * 0.55 * strength; i++) {
-      const u = (t * (1.5 + noise(i) * 0.5) + noise(i + 50)) % 1, lane = noise(i + Math.floor(t * (1.5 + noise(i) * 0.5) + noise(i + 50)) * 7) * (W + 8), y = u * (shore + 2)
-      for (let k = 0; k < 3; k++) put(lane - u * 5 + k * 0.35, y - k, [130, 170, 220], 0.7 - k * 0.15)
+    for (let i = 0; i < W * 0.3 * strength; i++) {
+      const pace = 1.4 + noise(i) * 0.5, go = t * pace + noise(i + 50), u = go % 1, x = noise(i + Math.floor(go) * 7) * (W + 16) - u * 10, y = u * (shore + 4)
+      for (let k = 0; k < 4; k++) put(x + k * 0.35, y - k, [120, 156, 204], DOT)
     }
-    for (let i = 0; i < 7; i++) { const u = (t * 0.9 + noise(i)) % 1, x = o.seaFrom + 3 + noise(i + Math.floor(t * 0.9 + noise(i)) * 11) * (W - o.seaFrom - 8); put(x - u * 2.5, shore + 2, [150, 200, 235], 0.9 - u * 0.6); put(x + u * 2.5, shore + 2, [150, 200, 235], 0.9 - u * 0.6) }
+    for (let i = 0; i < 8; i++) { const go = t * 0.9 + noise(i), u = go % 1, x = o.seaFrom + 6 + noise(i + Math.floor(go) * 11) * (o.seaTo - o.seaFrom - 12); for (const d of [-1, 1]) for (const e of [0, 1]) put(x + d * (1 + u * 4) + e * d, shore + 5, [150, 200, 235].map(c => c * (1 - u * 0.6)), DOT) }
   }
 }

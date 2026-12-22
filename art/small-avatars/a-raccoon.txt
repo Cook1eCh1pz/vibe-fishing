@@ -1,0 +1,63 @@
+name Bandit
+about Swears that is his tackle box.
+color g #8e93a8
+color s #6c6f8c
+color d #4c4a68
+color c #f3efe6
+color e #1f1a30
+color w #ffffff
+color a #d1523f
+color b #97324a
+anchor hand 14,10
+anchor hat 7,2
+frame idle
+..gg........gg..
+..gg........gg..
+.gggggggggggggg.
+.gggggggggggggg.
+.gddwdccccdwddg.
+.gddwdccccdwddg.
+.gggddceecddggg.
+.gggddceecddggg.
+..ssccccccccss..
+..ssccccccccss..
+dd..aaaaaaaaaagg
+dd..aaaaaaaaaagg
+ggddbbbbbbbb....
+ggddbbbbbbbb....
+....ss....ss....
+....ss....ss....
+frame idle2
+..gg........gg..
+..gg........gg..
+.gggggggggggggg.
+.gggggggggggggg.
+.gddwdccccdwddg.
+.gddwdccccdwddg.
+.gggddceecddggg.
+.gggddceecddggg.
+..ssccccccccss..
+..ssccccccccss..
+gg..aaaaaaaaaagg
+gg..aaaaaaaaaagg
+ddggbbbbbbbb....
+ddggbbbbbbbb....
+....ss....ss....
+....ss....ss....
+frame blink
+..gg........gg..
+..gg........gg..
+.gggggggggggggg.
+.gggggggggggggg.
+.gddddccccddddg.
+.gddddccccddddg.
+.gggddceecddggg.
+.gggddceecddggg.
+..ssccccccccss..
+..ssccccccccss..
+dd..aaaaaaaaaagg
+dd..aaaaaaaaaagg
+ggddbbbbbbbb....
+ggddbbbbbbbb....
+....ss....ss....
+....ss....ss....

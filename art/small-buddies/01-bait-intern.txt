@@ -1,0 +1,65 @@
+name Bait Intern
+about Was the bait. Asked for a transfer.
+color o #a84a70
+color p #f58fa4
+color s #d9708c
+color e #3b2145
+color i #b98a55
+color h #d6dde8
+color b #94a0b6
+color d #68748f
+color D #4a546e
+anchor tip 0,0
+anchor reel 7,9
+frame idle
+i.....pppppp..
+i.....pppppp..
+.i..p.peppep..
+.i..p.peppep..
+..iippssssss..
+..iippssssss..
+..hhhhhhhhhhhh
+..hhhhhhhhhhhh
+..bbbbbbbDdddd
+..bbbbbbbDdddd
+...bbbbbDDddd.
+...bbbbbDDddd.
+frame idle2
+i.............
+i.............
+.i....pppppp..
+.i....pppppp..
+..iipppeppep..
+..iipppeppep..
+..hhhhpphhpphh
+..hhhhpphhpphh
+..bbbbbbbDdddd
+..bbbbbbbDdddd
+...bbbbbDDddd.
+...bbbbbDDddd.
+frame blink
+i.....pppppp..
+i.....pppppp..
+.i..p.pppppp..
+.i..p.ooppoo..
+..iippssssss..
+..iippssssss..
+..hhhhhhhhhhhh
+..hhhhhhhhhhhh
+..bbbbbbbDdddd
+..bbbbbbbDdddd
+...bbbbbDDddd.
+...bbbbbDDddd.
+frame catch
+..i.p.pppppp..
+..i.p.pppppp..
+..i.p.peppep..
+..i.p.peppep..
+..iippssooss..
+..iippssooss..
+..hhhhhhhhhhhh
+..hhhhhhhhhhhh
+..bbbbbbbDdddd
+..bbbbbbbDdddd
+...bbbbbDDddd.
+...bbbbbDDddd.

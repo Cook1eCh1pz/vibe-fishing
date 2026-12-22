@@ -53,7 +53,7 @@ Rod 2 costs 500K tokens and each rod costs 1.3 times the one before; rod 50 is a
 
 ## Chosen so far, easy to change
 - One wallet for all sessions, starting at 0. Every token counts, cached re-reads included, paid at the end of each turn.
-- Look: grain characters and fish, solid rods, dotted auras. The scene is 86 columns wide at most, so the sea stays small.
+- Look: fine pixels (2 across, 4 down in a cell), dotted auras, sky and sea, grain only on enlarged pictures. Scale: avatar 16 pixels, buddy 14, nothing leaping out of the sea wider than 14. The scene is 88 columns wide at most.
 - Avatars come from levels, never from tokens. Rods, buddies and upgrades cost tokens.
 - The sky follows the clock: weather changes every 4 minutes, the moon every 10. Only rain changes the game (fish bite faster).
 - Simulated pace with the panel open and no paydays: about 100 hours to own all 50 rods (`tools/pace.mjs`).
