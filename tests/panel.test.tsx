@@ -139,11 +139,11 @@ test('an avatar can be worn only from its level on', async ($, on) => {
 })
 
 test('a version 1 save keeps its tokens, rods and fish', () => {
-  const old = { v: 1, wallet: 7, worked: 9, caught: 20, rods: 3, rod: 2, character: 4, bait: 2, luck: 1, buddy: 2, lastAt: 5, meteorUntil: 0, meteors: 0, treats: 0, dex: { 'Lint Guppy': 2 }, log: [] }
+  const old = { v: 1, wallet: 7, worked: 9, caught: 20, rods: 3, rod: 2, character: 4, bait: 2, luck: 1, buddy: 2, lastAt: 5, meteorUntil: 0, meteors: 0, treats: 0, dex: { 'Null Herring': 2 }, log: [] }
   const now = openSave(old, 100)
   expect(now.wallet).toBe(7)
   expect(now.rods).toBe(3)
   expect(now.buddies).toBe(3)
-  expect(now.dex['Lint Guppy']).toBe(2)
+  expect(now.dex['Null Herring']).toBe(2)
   expect(now.xp).toBeGreaterThan(0)
 })

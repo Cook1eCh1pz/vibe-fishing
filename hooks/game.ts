@@ -34,7 +34,7 @@ export const upgradePrice = (s: Save, u: Upgrade) => (u === 'bait' ? 400_000 * 1
 
 export const xpFor = (level: number) => Math.ceil(60 * (level - 1) ** 2.3)
 export const levelOf = (xp: number) => Math.floor((xp / 60) ** (1 / 2.3) + 1e-9) + 1
-const AVATAR_LEVELS = [1, 3, 6, 10, 15, 20, 28, 38, 50, 70, 100]
+const AVATAR_LEVELS = [1, 3, 6, 10, 15, 20, 28, 38, 50, 70]
 export const avatarLevel = (i: number) => AVATAR_LEVELS[i] ?? 100 + (i - 10) * 50
 
 export const isMeteor = (s: Save, now: number) => now < s.meteorUntil

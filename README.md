@@ -3,7 +3,7 @@
 An idle fishing game that lives above your Claude Code prompt. Type `/vibe-fishing`, and a small character fishes by itself while Claude works.
 
 - **Your wallet is your tokens.** Every turn in every session pays out the tokens it used, from the day you add the plugin. No real money, ever.
-- **100 fish** in ten rarities that never run out, eight finishes that multiply a fish's value, and a Fishdex to fill.
+- **92 fish** in ten rarities that never run out, eight finishes that multiply a fish's value, and a Fishdex to fill.
 - **50 rods**, from a plain pole to pure light, with animated auras on the good ones.
 - **Avatars** unlock as you level up. You level up by catching fish.
 - **Buddies** sit in a bucket behind you and fish on their own, even while the panel is closed.
