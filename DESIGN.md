@@ -53,7 +53,7 @@ Rod 2 costs 500K tokens and each rod costs 1.3 times the one before; rod 50 is a
 
 ## Chosen so far, easy to change
 - One wallet for all sessions, starting at 0. Every token counts, cached re-reads included, paid at the end of each turn.
-- Look: fine pixels (2 across, 4 down in a cell), dotted auras, sky and sea, grain only on enlarged pictures. Scale: avatar 16 pixels, buddy 14, nothing leaping out of the sea wider than 14. The scene is 88 columns wide at most.
+- Look: fine pixels (2 across, 4 down in a cell), dotted auras, sky and sea, grain on enlarged pictures. Avatars and buddies are drawn in big square pixels, two to a cell, because a smaller pixel has to share its colour with its neighbours and the faces fall apart. They get smaller by losing rows and columns instead. Scale: avatar and buddy about 10 by 10 big pixels, nothing leaping out of the sea wider than 14. The scene is 88 columns wide at most.
 - Avatars come from levels, never from tokens. Rods, buddies and upgrades cost tokens.
 - The sky follows the clock: weather changes every 4 minutes, the moon every 10. Only rain changes the game (fish bite faster).
 - Simulated pace with the panel open and no paydays: about 100 hours to own all 50 rods (`tools/pace.mjs`).

@@ -1,0 +1,84 @@
+name Hoarder
+about Guards 4,000 open tabs and one gold coin.
+color o #1c5a50
+color g #3fbf8f
+color G #96f2c4
+color s #2a8f72
+color h #fff1c0
+color y #ffd23e
+color Y #fff3a8
+color e #2a1838
+color W #ff8f6b
+color x #d65a4c
+color i #b98a55
+color D #e0a52e
+color a #a8683a
+color z #7a4628
+color q #55301f
+color k #3a2018
+color r #ff5964
+anchor tip 0,2
+anchor reel 8,10
+anchor hoard 11,7
+fx shimmer keys=yYD color=#ffffff every=4 width=2 power=0.7
+fx sparks colors=#fff3a8,#ffffff count=2 at=hoard move=still life=2.6
+frame idle
+..............
+.....h....h...
+i...ohooooho.W
+.i..oGGggggoWW
+..i.oeggeggoWx
+...igeggegsor.
+...giGsGsGsoyY
+..yYyyYyyyyYyy
+..qDDDDDDDDDDq
+..qazaaDDaazaq
+..qazaaDkaazaq
+..qazaaaaaazaq
+..qDDDDDDDDDDq
+..qqqqqqqqqqqq
+frame idle2
+..............
+..............
+i....h....h...
+.i..ohooooho.W
+..i.oGGggggoWW
+...igeggeggorx
+...gieggegsoyY
+..yYyyYyyyyYyy
+..qDDDDDDDDDDq
+..qazaaDDaazaq
+..qazaaDkaazaq
+..qazaaaaaazaq
+..qDDDDDDDDDDq
+..qqqqqqqqqqqq
+frame blink
+..............
+.....h....h...
+i...ohooooho.W
+.i..oGGggggoWW
+..i.oggggggoWx
+...igeggegsor.
+...giGsGsGsoyY
+..yYyyYyyyyYyy
+..qDDDDDDDDDDq
+..qazaaDDaazaq
+..qazaaDkaazaq
+..qazaaaaaazaq
+..qDDDDDDDDDDq
+..qqqqqqqqqqqq
+frame catch
+.....h....h...
+..i.ohooooho.W
+..i.oGGggggoWW
+...ioeggeggoWx
+...igeggegso..
+...giGsGsGsor.
+...goggggssoyY
+..yYyyYyyyyYyy
+..qDDDDDDDDDDq
+..qazaaDDaazaq
+..qazaaDkaazaq
+..qazaaaaaazaq
+..qDDDDDDDDDDq
+..qqqqqqqqqqqq

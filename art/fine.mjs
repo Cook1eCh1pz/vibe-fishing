@@ -63,20 +63,29 @@ const dots = (x, y, p) => {
   }
   return bits ? { ch: String.fromCharCode(0x2800 + bits), fg: [r / sum, g / sum, b / sum], bg: null } : null
 }
-/** Converts { w, h, px } to rows of cells. A pixel is [r, g, b, alpha, layer]; layer 'c' gets grain where it is flat. */
+const dim = c => [c[0] * 0.85, c[1] * 0.85, c[2] * 0.85]
+/** Characters: two big square pixels to a cell, each in its own colour, and grain where the two are close. */
+const portrait = (x, y, a, b) => {
+  if (!a) return { ch: '▄', fg: dim(b), bg: null }
+  if (!b || Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) >= 130) return { ch: '▀', fg: dim(a), bg: b ? dim(b) : null }
+  const c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]
+  return { ch: (x + y) % 2 ? '▒' : '░', fg: c, bg: [c[0] * 0.6, c[1] * 0.6, c[2] * 0.6] }
+}
+/** Converts { w, h, px } to rows of cells. A pixel is [r, g, b, alpha, layer]; layer 'c' gets grain where it is flat, layer 'k' is a character. */
 export function fineCells({ w, h, px }) {
   const p = Array(8)
   return Array.from({ length: h / 4 }, (_, y) => Array.from({ length: w / 2 }, (_, x) => {
-    let solid = 0, any = 0, grain = 0
+    let solid = 0, any = 0, grain = 0, face = 0
     for (let i = 0; i < 8; i++) {
       const c = p[i] = px[(y * 4 + (i >> 1)) * w + x * 2 + (i & 1)]
-      if (c) { any++; if (c[3] > 0.95) { solid++; if (c[4] === 'c') grain++ } }
+      if (c) { any++; if (c[3] > 0.95) { solid++; if (c[4] === 'c') grain++; else if (c[4] === 'k') face++ } }
     }
     if (!any) return null
     if (!solid) return dots(x, y, p)
+    if (face && face === solid && face % 4 === 0 && !p[0] === !p[3] && !p[4] === !p[7]) return portrait(x, y, p[0]?.[4] && p[0], p[4]?.[4] && p[4])
     if (grain === 8 && p.every(c => off(c, p[0]) < 700)) { const c = p[0]; return { ch: (x + y) % 2 ? '▒' : '░', fg: c, bg: [c[0] * 0.7, c[1] * 0.7, c[2] * 0.7] } }
     if (solid === 8 && p.every(c => off(c, p[0]) < 30)) return { ch: '█', fg: p[0], bg: null }
-    for (let i = 0; i < 8; i++) if (p[i] && p[i][3] <= 0.95) p[i] = undefined
+    for (let i = 0; i < 8; i++) if (p[i] && p[i][3] <= 0.95) p[i] = undefined; else if (p[i]?.[4] === 'k') p[i] = dim(p[i])
     return fit(p)
   }))
 }

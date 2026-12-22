@@ -1,0 +1,70 @@
+name Pinch Request
+about Reviews everything. Approves nothing.
+color C #ff8a66
+color c #e8503f
+color x #b5303a
+color o #7a1f33
+color w #ffffff
+color e #2a1a33
+color i #b98a55
+color y #ffd23e
+color Y #fff0a0
+color b #4a90d9
+color B #8cc2f5
+color n #2f62a8
+color q #27468a
+color W #f4f8ff
+anchor tip 0,1
+anchor reel 7,9
+frame idle
+............
+i........C.C
+.i....w.wCCC
+..i..oececc.
+...iCocccco.
+...Cioxccxo.
+..yYYyyyyyyy
+..qBbbbbbbnq
+..qBbbbbbbnq
+...qWWWWWWq.
+...qBbbbbnq.
+....qqqqqq..
+frame idle2
+............
+i...........
+.i.......C.C
+..i...w.wCCC
+...iCoececc.
+...Ciocccco.
+..yYYyyyyyyy
+..qBbbbbbbnq
+..qBbbbbbbnq
+...qWWWWWWq.
+...qBbbbbnq.
+....qqqqqq..
+frame blink
+............
+i........C.C
+.i.......CCC
+..i..occccc.
+...iCocccco.
+...Cioxccxo.
+..yYYyyyyyyy
+..qBbbbbbbnq
+..qBbbbbbbnq
+...qWWWWWWq.
+...qBbbbbnq.
+....qqqqqq..
+frame catch
+..i......C.C
+..C.C.w.wCCC
+...i.oececc.
+...iCocccco.
+...Cioxccxo.
+...C.occcco.
+..yYYyyyyyyy
+..qBbbbbbbnq
+..qBbbbbbbnq
+...qWWWWWWq.
+...qBbbbbnq.
+....qqqqqq..

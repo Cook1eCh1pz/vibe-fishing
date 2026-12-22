@@ -5,8 +5,8 @@ import { TIERS } from '../hooks/fish.ts'
 const here = import.meta.dirname, code = f => readFileSync(`${here}/${f}`, 'utf8').replace(/^export /gm, '')
 const hex = n => '#' + n.toString(16).padStart(6, '0')
 const groups = [
-  { title: 'Buddies', note: 'They sit in a bucket behind you and fish on their own.', color: '#dcdee8', isGrain: true, list: BUDDIES },
-  { title: 'Avatars', note: 'Unlocked by levelling up. You level up by catching fish.', color: '#dcdee8', isGrain: true, list: AVATARS },
+  { title: 'Buddies', note: 'They sit in a bucket behind you and fish on their own.', color: '#dcdee8', isGrain: true, isFace: true, list: BUDDIES },
+  { title: 'Avatars', note: 'Unlocked by levelling up. You level up by catching fish.', color: '#dcdee8', isGrain: true, isFace: true, list: AVATARS },
   ...FISH.map((list, i) => ({ title: `${TIERS[i].name} fish`, note: `1 in ${TIERS[i].oneIn.toLocaleString('en')}`, color: hex(TIERS[i].color), isGrain: true, list })),
   { title: 'Rods', note: 'Bought with tokens, in this order.', color: '#ffc247', isGrain: false, list: RODS },
 ]
@@ -24,13 +24,13 @@ for (const g of ${JSON.stringify(groups).replaceAll('<', '\\u003c')}) {
   for (const s of g.list) {
     const f = document.createElement('figure'), a = document.createElement('div'), c = document.createElement('canvas'), t = document.createElement('figcaption'), b = document.createElement('b')
     a.className = 'a'; b.textContent = s.name; b.style.color = g.color; t.append(b, s.about); a.append(c); f.append(a, t); box.append(f)
-    c.width = 32; c.sprite = s; c.isGrain = g.isGrain; c.phase = Math.random() * 3; eye.observe(c); draw(c, 0)
+    c.width = 32; c.sprite = s; c.isGrain = g.isGrain; c.isFace = g.isFace; c.phase = Math.random() * 3; eye.observe(c); draw(c, 0)
   }
 }
 function draw(c, now) {
   const t = now + c.phase, s = c.sprite, frame = t % 4.4 > 4.25 && s.frames.blink ? 'blink' : t % 1.4 > 0.7 && s.frames.idle2 ? 'idle2' : 'idle'
   const art = render(s, t, frame, M), Z = c.isGrain ? 2 : 1, w = art.w * Z + (art.w * Z) % 2, h = Math.ceil(art.h * Z / 4) * 4, px = Array(w * h), P = c.isGrain ? 4 : 5
-  for (let y = 0; y < art.h * Z; y++) for (let x = 0; x < art.w * Z; x++) { const p = art.px[(y / Z | 0) * art.w + (x / Z | 0)]; if (p) px[y * w + x] = c.isGrain ? [p[0], p[1], p[2], p[3], 'c'] : p }
+  for (let y = 0; y < art.h * Z; y++) for (let x = 0; x < art.w * Z; x++) { const p = art.px[(y / Z | 0) * art.w + (x / Z | 0)]; if (p) px[y * w + x] = c.isGrain ? [p[0], p[1], p[2], p[3], c.isFace ? 'k' : 'c'] : p }
   if (c.width !== w * P) { c.width = w * P; c.height = h * P }
   const g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height)
   const box = (x, y, on) => { for (let i = 0; i < 8; i++) if (on >> i & 1) g.fillRect((x * 2 + (i & 1)) * P, (y * 4 + (i >> 1)) * P, P, P) }

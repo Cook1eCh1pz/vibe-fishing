@@ -10,7 +10,7 @@ const load = dir => readdirSync(`${art}/${dir}`).filter(f => f.endsWith('.txt'))
 })
 const strip = list => list.map(({ file, ...s }) => s)
 const rods = load('rods'), fish = load('fish')
-const avatars = load('small-avatars').sort((a, b) => (b.name === 'Puddle') - (a.name === 'Puddle'))
+const avatars = load('mini').sort((a, b) => (b.name === 'Puddle') - (a.name === 'Puddle'))
 const tiers = Array.from({ length: 10 }, (_, i) => strip(fish.filter(f => Number(f.file.slice(0, 2)) === i + 1)))
 const names = fish.map(f => f.name), twice = names.filter((n, i) => names.indexOf(n) !== i)
 if (twice.length) throw new Error(`two fish share a name: ${twice}`)
@@ -20,7 +20,7 @@ export type Point = { x: number; y: number }
 export type Sprite = { name: string; about: string; palette: Record<string, string>; anchors: Record<string, Point>; frames: Record<string, string[]>; fx: { type: string }[] }
 export const RODS: Sprite[] = ${JSON.stringify(strip(rods))}
 export const AVATARS: Sprite[] = ${JSON.stringify(strip(avatars))}
-export const BUDDIES: Sprite[] = ${JSON.stringify(strip(load('small-buddies')))}
+export const BUDDIES: Sprite[] = ${JSON.stringify(strip(load('buddies')))}
 /** By tier, Common first. */
 export const FISH: Sprite[][] = ${JSON.stringify(tiers)}
 export const ICONS: Record<string, Sprite> = ${JSON.stringify(Object.fromEntries(load('icons').map(({ file, ...s }) => [file.slice(0, -4), s])))}

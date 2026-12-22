@@ -3,6 +3,7 @@ import type { Catch, Save } from '../types'
 import { render } from '../art/fx.mjs'
 import { fineCells } from '../art/fine.mjs'
 import { shrink } from '../art/shrink.mjs'
+import { trim } from '../art/trim.mjs'
 import { AVATARS, BUDDIES, RODS } from './art-data.ts'
 import type { Sprite } from './art-data.ts'
 import { fishArt, tier } from './fish.ts'
@@ -43,7 +44,7 @@ const BITE_MS = 700, LEAP_MS = 1_000, SHOW_MS = 6_000
 const SCENE_W = 88, SIDE_W = 28
 export const PANEL_W = SCENE_W + 3 + SIDE_W
 // Everything below is in fine pixels: 2 across and 4 down in a cell. Feet stand on a cell's edge, so sprites keep their crisp cells.
-const DOCK = [14, 62] as const, BUDDY_X = 18, AVATAR_X = 40, DOT = 0.94
+const DOCK = [14, 66] as const, BUDDY_END = 38, AVATAR_X = 42, DOT = 0.94
 /** Nothing in the scene is wider than the one who caught it. */
 const FISH_W = 14
 const TRASH: Sprite = { name: 'Junk', about: '', palette: { o: '#6b5a48', f: '#a08a6c', e: '#d8c8a4' }, anchors: {}, fx: [], frames: { idle: ['..oooo..', '.offffo.', 'offeeffo', 'offfeffo', '.offffo.', '..oooo..'] } }
@@ -68,6 +69,13 @@ const sceneArtOf = (c: Catch): Sprite => {
   smaller.set(c.name, known)
   return known
 }
+const slim = new Map<string, Sprite>()
+/** A character at scene size: the same pixels with the least telling rows and columns left out. The menu shows all of them. */
+const slimOf = (s: Sprite): Sprite => {
+  const known = slim.get(s.name) ?? trim(s)
+  slim.set(s.name, known)
+  return known
+}
 const poseAt = (t: number) => (t % 4.4 > 4.25 ? 'blink' : t % 1.4 > 0.7 ? 'idle2' : 'idle')
 
 const canvas = (W: number, H: number) => {
@@ -81,9 +89,9 @@ const canvas = (W: number, H: number) => {
     const sum = a + under[3] * (1 - a), out = under[3] < 0.95 ? Math.min(0.94, sum) : sum, k = Math.min(1, a / sum)
     px[i] = [under[0] + (c[0]! - under[0]) * k, under[1] + (c[1]! - under[1]) * k, under[2] + (c[2]! - under[2]) * k, out, a > 0.95 ? layer : under[4]]
   }
-  type Stamp = { t: number; frame?: string; isGrain?: boolean; scale?: number; isShadow?: boolean; fade?: number }
+  type Stamp = { t: number; frame?: string; isGrain?: boolean; isFace?: boolean; scale?: number; isShadow?: boolean; fade?: number }
   /** Draws a sprite with its effects, its top left pixel at (ox, oy). */
-  const stamp = (sprite: Sprite, ox: number, oy: number, { t, frame = 'idle', isGrain = true, scale = 1, isShadow = false, fade = 1 }: Stamp) => {
+  const stamp = (sprite: Sprite, ox: number, oy: number, { t, frame = 'idle', isGrain = true, isFace = false, scale = 1, isShadow = false, fade = 1 }: Stamp) => {
     const margin = sprite.fx.length ? 6 : 0
     const art = render(isShadow ? { ...sprite, fx: [] } : sprite, t, sprite.frames[frame] ? frame : 'idle', margin)
     const pad = isShadow ? (art.w - sprite.frames.idle![0]!.length) / 2 : margin
@@ -91,7 +99,7 @@ const canvas = (W: number, H: number) => {
       if (!p) return
       const x = ox + (i % art.w - pad) * scale, y = oy + (Math.floor(i / art.w) - pad) * scale, isSolid = p[3] > 0.95
       const c = isShadow ? [62, 67, 92] : [p[0] * fade, p[1] * fade, p[2] * fade]
-      for (let j = 0; j < scale; j++) for (let k = 0; k < scale; k++) put(x + k, y + j, c, p[3], isGrain && isSolid ? 'c' : undefined)
+      for (let j = 0; j < scale; j++) for (let k = 0; k < scale; k++) put(x + k, y + j, c, p[3], !isSolid ? undefined : isFace ? 'k' : isGrain ? 'c' : undefined)
     })
   }
   return { px, put, stamp }
@@ -107,7 +115,7 @@ function paintScene(v: View): Cell[][] {
   const isWide = v.columns >= PANEL_W, C = v.columns, S = (isWide ? SCENE_W : C) * 2, H = v.rows * 4, t = (v.now / 1000) % 100_000
   const { px, put: raw, stamp } = canvas(C * 2, H)
   const put: typeof raw = (x, y, c, a, layer) => { if (Math.round(x) < S) raw(x, y, c, a, layer) }
-  const avatar = AVATARS[v.save.avatar] ?? AVATARS[0]!, buddy = BUDDIES[v.save.buddy] ?? BUDDIES[0]!, rod = RODS[v.save.rod] ?? RODS[0]!
+  const avatar = slimOf(AVATARS[v.save.avatar] ?? AVATARS[0]!), buddy = slimOf(BUDDIES[v.save.buddy] ?? BUDDIES[0]!), rod = RODS[v.save.rod] ?? RODS[0]!
   const shore = H - 12, bank = S - 20, storm = isMeteor(v.save, v.now), isRain = (v.weather ?? weatherAt(v.now)) === 'rain'
 
   // The sea first, so the moon can glint on it: a few thin swells that come and go.
@@ -146,20 +154,20 @@ function paintScene(v: View): Cell[][] {
 
   // The buddy in its bucket, behind the player, fishing off the other side.
   const since2 = v.buddyLanding ? v.now - v.buddyLanding.at : Infinity, by2 = shore + 6 + (t % 1.9 > 0.95 ? 1 : 0)
-  const buddyY = shore - buddy.frames.idle!.length, buddyPose = since2 < BITE_MS + LEAP_MS ? 'catch' : poseAt(t + 1.7), tip2 = buddy.anchors.tip
-  if (tip2 && since2 > BITE_MS + LEAP_MS) { line(BUDDY_X + tip2.x, buddyY + tip2.y, 7, by2 - 2, 0.3); bob(6, by2) }
-  stamp(buddy, BUDDY_X, buddyY, { t, frame: buddyPose })
+  const BUDDY_X = BUDDY_END - buddy.frames.idle![0]!.length * 2, buddyY = shore - buddy.frames.idle!.length * 2, buddyPose = since2 < BITE_MS + LEAP_MS ? 'catch' : poseAt(t + 1.7), tip2 = buddy.anchors.tip
+  if (tip2 && since2 > BITE_MS + LEAP_MS) { line(BUDDY_X + tip2.x * 2, buddyY + tip2.y * 2, 7, by2 - 2, 0.3); bob(6, by2) }
+  stamp(buddy, BUDDY_X, buddyY, { t, frame: buddyPose, isFace: true, scale: 2 })
 
   const since = v.landing ? v.now - v.landing.at : Infinity, isPulling = since < BITE_MS, isOut = since >= BITE_MS && since < BITE_MS + LEAP_MS
-  const Y = shore - avatar.frames.idle!.length, hand = avatar.anchors.hand!, grip = rod.anchors.grip!
-  stamp(avatar, AVATAR_X, Y, { t, frame: poseAt(t) })
-  const ox = AVATAR_X + hand.x - grip.x, oy = Y + hand.y - grip.y, tip = (isPulling && rod.anchors.tipbend) || rod.anchors.tip!
+  const Y = shore - avatar.frames.idle!.length * 2, hand = avatar.anchors.hand!, grip = rod.anchors.grip!
+  stamp(avatar, AVATAR_X, Y, { t, frame: poseAt(t), isFace: true, scale: 2 })
+  const ox = AVATAR_X + hand.x * 2 - grip.x, oy = Y + hand.y * 2 - grip.y, tip = (isPulling && rod.anchors.tipbend) || rod.anchors.tip!
   const tx = ox + tip.x, ty = oy + tip.y, bx = Math.min(tx + 34, bank - 14), by = shore + 6 + (isPulling ? 2 : t % 1.6 > 0.8 ? 1 : 0)
   if (!isOut) line(tx, ty, bx, by - 2, isPulling ? 1 : 0.4)
   stamp(rod, ox, oy, { t, frame: isPulling ? 'bend' : 'idle', isGrain: false })
   if (!isOut) bob(bx, by)
   if (isPulling) for (let i = 0; i < 12; i++) put(bx + Math.cos(i) * (3 + since / 90), by - Math.abs(Math.sin(i * 2)) * (since / 90), [150, 210, 235], DOT)
-  if (v.buddyLanding) leap(v.buddyLanding, since2, 6, BUDDY_X + 7, by2)
+  if (v.buddyLanding) leap(v.buddyLanding, since2, 6, BUDDY_END - 10, by2)
   if (v.landing) leap(v.landing, since, bx, AVATAR_X + 8, by)
 
   // Beside the scene: the last catch as a picture. Without the room, only the words.
@@ -197,9 +205,10 @@ function paintMenu(v: View, { section, index }: Cursor): Cell[][] {
   const side = isWide ? 20 : 0, middle = Math.min(46, C - 34)
   const place = (it: Item, x: number, room: number, isMain: boolean) => {
     const rows = it.sprite.frames.idle!, w = rows[0]!.length, h = rows.length
+    const isFace = AVATARS.includes(it.sprite) || BUDDIES.includes(it.sprite)
     // Only even sizes line up with the cells. A rod may lose the end of its handle; anything with a face has to fit whole.
-    const scale = !isMain || w * 2 > room * 2 || h * 2 > H * (it.isGrain ? 1 : 1.2) ? 1 : h * 4 <= H * 0.6 ? 4 : 2
-    stamp(it.sprite, x * 2 + Math.floor((room * 2 - w * scale) / 4) * 2, Math.max(0, Math.floor((H - h * scale) / 8) * 4), { t, frame: isMain ? poseAt(t) : 'idle', isGrain: it.isGrain, scale, isShadow: it.isShadow, fade: isMain ? 1 : 0.4 })
+    const scale = isFace ? (isMain && h * 4 <= H * 0.8 ? 4 : 2) : !isMain || w * 2 > room * 2 || h * 2 > H * (it.isGrain ? 1 : 1.2) ? 1 : h * 4 <= H * 0.6 ? 4 : 2
+    stamp(it.sprite, x * 2 + Math.floor((room * 2 - w * scale) / 4) * 2, Math.max(0, Math.floor((H - h * scale) / 8) * 4), { t, frame: isMain ? poseAt(t) : 'idle', isGrain: it.isGrain, isFace, scale, isShadow: it.isShadow, fade: isMain ? 1 : 0.4 })
   }
   if (isWide && index > 0) place(at(v.save, index - 1, v.now), 0, side, false)
   if (isWide && index < count - 1) place(at(v.save, index + 1, v.now), side + middle, side, false)
