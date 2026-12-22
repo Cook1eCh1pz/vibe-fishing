@@ -41,10 +41,12 @@ const DEFAULT = 0x01000000
 const INK: RGB = [220, 222, 232], DIM: RGB = [138, 144, 164], FAINT: RGB = [92, 97, 120], GOLD: RGB = [255, 194, 71], GREEN: RGB = [111, 207, 124], JUNK: RGB = [150, 128, 104]
 const BITE_MS = 700, LEAP_MS = 1_000, SHOW_MS = 6_000
 /** The scene is this wide at most; anything wider goes to the facts beside it, then stays empty. */
-const SCENE_W = 88, SIDE_W = 28
+const SCENE_W = 96, SIDE_W = 28
 export const PANEL_W = SCENE_W + 3 + SIDE_W
+/** From here on there is room for the facts; the scene gives up its last few columns first. */
+const WIDE = PANEL_W - 8
 // Everything below is in fine pixels: 2 across and 4 down in a cell. Feet stand on a cell's edge, so sprites keep their crisp cells.
-const DOCK = [14, 66] as const, BUDDY_END = 38, AVATAR_X = 42, DOT = 0.94
+const DOCK = [14, 74] as const, BUDDY_END = 42, AVATAR_X = 48, DOT = 0.94
 /** Nothing in the scene is wider than the one who caught it. */
 const FISH_W = 14
 const TRASH: Sprite = { name: 'Junk', about: '', palette: { o: '#6b5a48', f: '#a08a6c', e: '#d8c8a4' }, anchors: {}, fx: [], frames: { idle: ['..oooo..', '.offffo.', 'offeeffo', 'offfeffo', '.offffo.', '..oooo..'] } }
@@ -70,10 +72,17 @@ const sceneArtOf = (c: Catch): Sprite => {
   return known
 }
 const slim = new Map<string, Sprite>()
-/** A character at scene size: the same pixels with the least telling rows and columns left out. The menu shows all of them. */
+/** A character at scene size. The menu shows the whole drawing. */
 const slimOf = (s: Sprite): Sprite => {
   const known = slim.get(s.name) ?? trim(s)
   slim.set(s.name, known)
+  return known
+}
+const stout = new Map<string, Sprite>()
+/** A rod at scene size: half the drawing in pixels twice as big, to match the one who holds it. */
+const stoutOf = (s: Sprite): Sprite => {
+  const known = stout.get(s.name) ?? shrink(s)
+  stout.set(s.name, known)
   return known
 }
 const poseAt = (t: number) => (t % 4.4 > 4.25 ? 'blink' : t % 1.4 > 0.7 ? 'idle2' : 'idle')
@@ -112,10 +121,10 @@ const writer = (cells: Cell[][], W: number) => {
 }
 
 function paintScene(v: View): Cell[][] {
-  const isWide = v.columns >= PANEL_W, C = v.columns, S = (isWide ? SCENE_W : C) * 2, H = v.rows * 4, t = (v.now / 1000) % 100_000
+  const isWide = v.columns >= WIDE, C = v.columns, S = (isWide ? C - 3 - SIDE_W : C) * 2, H = v.rows * 4, t = (v.now / 1000) % 100_000
   const { px, put: raw, stamp } = canvas(C * 2, H)
   const put: typeof raw = (x, y, c, a, layer) => { if (Math.round(x) < S) raw(x, y, c, a, layer) }
-  const avatar = slimOf(AVATARS[v.save.avatar] ?? AVATARS[0]!), buddy = slimOf(BUDDIES[v.save.buddy] ?? BUDDIES[0]!), rod = RODS[v.save.rod] ?? RODS[0]!
+  const avatar = slimOf(AVATARS[v.save.avatar] ?? AVATARS[0]!), buddy = slimOf(BUDDIES[v.save.buddy] ?? BUDDIES[0]!), rod = stoutOf(RODS[v.save.rod] ?? RODS[0]!)
   const shore = H - 12, bank = S - 20, storm = isMeteor(v.save, v.now), isRain = (v.weather ?? weatherAt(v.now)) === 'rain'
 
   // The sea first, so the moon can glint on it: a few thin swells that come and go.
@@ -161,10 +170,10 @@ function paintScene(v: View): Cell[][] {
   const since = v.landing ? v.now - v.landing.at : Infinity, isPulling = since < BITE_MS, isOut = since >= BITE_MS && since < BITE_MS + LEAP_MS
   const Y = shore - avatar.frames.idle!.length * 2, hand = avatar.anchors.hand!, grip = rod.anchors.grip!
   stamp(avatar, AVATAR_X, Y, { t, frame: poseAt(t), isFace: true, scale: 2 })
-  const ox = AVATAR_X + hand.x * 2 - grip.x, oy = Y + hand.y * 2 - grip.y, tip = (isPulling && rod.anchors.tipbend) || rod.anchors.tip!
-  const tx = ox + tip.x, ty = oy + tip.y, bx = Math.min(tx + 34, bank - 14), by = shore + 6 + (isPulling ? 2 : t % 1.6 > 0.8 ? 1 : 0)
+  const ox = AVATAR_X + (hand.x - grip.x) * 2, oy = Y + (hand.y - grip.y) * 2, tip = (isPulling && rod.anchors.tipbend) || rod.anchors.tip!
+  const tx = ox + tip.x * 2, ty = oy + tip.y * 2, bx = Math.min(tx + 34, bank - 14), by = shore + 6 + (isPulling ? 2 : t % 1.6 > 0.8 ? 1 : 0)
   if (!isOut) line(tx, ty, bx, by - 2, isPulling ? 1 : 0.4)
-  stamp(rod, ox, oy, { t, frame: isPulling ? 'bend' : 'idle', isGrain: false })
+  stamp(rod, ox, oy, { t, frame: isPulling ? 'bend' : 'idle', isGrain: false, scale: 2 })
   if (!isOut) bob(bx, by)
   if (isPulling) for (let i = 0; i < 12; i++) put(bx + Math.cos(i) * (3 + since / 90), by - Math.abs(Math.sin(i * 2)) * (since / 90), [150, 210, 235], DOT)
   if (v.buddyLanding) leap(v.buddyLanding, since2, 6, BUDDY_END - 10, by2)
@@ -199,7 +208,7 @@ function paintScene(v: View): Cell[][] {
 }
 
 function paintMenu(v: View, { section, index }: Cursor): Cell[][] {
-  const C = v.columns, H = v.rows * 4, t = (v.now / 1000) % 100_000, isWide = C >= PANEL_W
+  const C = v.columns, H = v.rows * 4, t = (v.now / 1000) % 100_000, isWide = C >= WIDE
   const { px, stamp } = canvas(C * 2, H), { count, item: at } = SECTIONS[section]!, item = at(v.save, index, v.now)
   // In cells: a dim neighbour on either side of the big picture, then the words.
   const side = isWide ? 20 : 0, middle = Math.min(46, C - 34)
@@ -224,7 +233,7 @@ function paintMenu(v: View, { section, index }: Cursor): Cell[][] {
   for (const s of item.lines.flatMap(l => wrap(l, room))) text(X, y++, s, INK)
   const said = v.notice && v.now < v.notice.until ? v.notice.text : null, foot = v.rows - 1
   if (said) text(X, foot - 1, clip(said, room), GREEN)
-  else if (item.action) text(X, foot - 1, item.canAct ? `Enter  ${item.action}` : 'Not enough tokens yet', item.canAct ? GOLD : FAINT)
+  else if (item.action) text(X, foot - 1, item.canAct ? `Enter or 6  ${item.action}` : 'Not enough tokens yet', item.canAct ? GOLD : FAINT)
   text(X, foot, '← → browse   Esc back', FAINT)
   return cells
 }

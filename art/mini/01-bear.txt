@@ -1,0 +1,53 @@
+name Captain Frost
+about Came for the ice. Stayed for the wifi.
+color o #46587c
+color w #f4f8ff
+color h #ffffff
+color s #c3d2e8
+color y #ffcf3f
+color Y #ffe98a
+color b #e39a2c
+color k #8a5a26
+color e #26283f
+color p #f5a3a3
+anchor hand 10,8
+anchor hat 4,0
+frame idle
+...kkkk.....
+oookYyykoo..
+owokYyykowo.
+okbbbbbbbk..
+ohwwwwwwso..
+owewwwwewo..
+owpweewpso..
+.oooooooooo.
+...kYyyykwwo
+...kyyybkoo.
+...kbbbbk...
+...ow..wo...
+frame idle2
+............
+...kkkk.....
+oookYyykoo..
+owokYyykowo.
+okbbbbbbbk..
+ohwwwwwwso..
+owewwwwewo..
+owpweewpso..
+.oooooooooo.
+...kYyyykwwo
+...kyyybkoo.
+...ow..wo...
+frame blink
+...kkkk.....
+oookYyykoo..
+owokYyykowo.
+okbbbbbbbk..
+ohwwwwwwso..
+owowwwwowo..
+owpweewpso..
+.oooooooooo.
+...kYyyykwwo
+...kyyybkoo.
+...kbbbbk...
+...ow..wo...

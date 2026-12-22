@@ -14,7 +14,7 @@ An idle fishing game that lives above your Claude Code prompt. Type `/vibe-fishi
 
 `/vibe-fishing` opens the panel. `1` opens the menu, `0` closes the panel, and both can be clicked.
 
-In the menu, `1` to `5` pick a section, the left and right arrows browse, Enter buys or equips, and Esc goes back. The menu only uses the arrows and Enter while your prompt is empty.
+In the menu, `1` to `5` pick a section, the left and right arrows browse, Enter or `6` buys or equips, and Esc goes back. The menu only uses the arrows and Enter while your prompt is empty.
 
 It needs Claude Code in a terminal at least 64 columns wide. Try it with `claude --plugin-dir <this folder>`.
 

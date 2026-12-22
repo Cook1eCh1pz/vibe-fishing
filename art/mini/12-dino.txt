@@ -1,0 +1,53 @@
+name Rex Ception
+about Unhandled. Short arms. Cannot catch anything.
+color o #1f6266
+color g #5ce0bd
+color h #b4f8e0
+color G #43c2a4
+color s #ff9a3c
+color e #1c2236
+color w #ffffff
+color p #ff9f8a
+color l #f4edc0
+color d #d8c88a
+anchor hand 10,8
+anchor hat 4,1
+frame idle
+..s..s..s...
+.oooooooo...
+ohhgggggGo..
+ohggggggGo..
+ogeggggego..
+ogpllllpgo..
+oglweewlgo..
+.oooooooooo.
+s..ollldoggo
+os.olllldoo.
+oGoolllddo..
+.oooog..go..
+frame idle2
+............
+..s..s..s...
+.oooooooo...
+ohhgggggGo..
+ohggggggGo..
+ogeggggego..
+ogpllllpgo..
+oglweewlgo..
+.oooooooooo.
+s..ollldoggo
+os.olllldoo.
+.oooog..go..
+frame blink
+..s..s..s...
+.oooooooo...
+ohhgggggGo..
+ohggggggGo..
+ogoggggogo..
+ogpllllpgo..
+oglweewlgo..
+.oooooooooo.
+s..ollldoggo
+os.olllldoo.
+oGoolllddo..
+.oooog..go..

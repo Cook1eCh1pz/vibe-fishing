@@ -1,0 +1,53 @@
+name Clover
+about Two ears. Still did not hear the build fail.
+color o #5a5a86
+color f #c4cbe6
+color h #e6eaf8
+color s #9ba3cc
+color p #ff9fb8
+color e #26283f
+color r #e2484d
+color R #ff7f7a
+color q #7a2440
+color a #f6e7c8
+anchor hand 10,8
+anchor hat 4,3
+frame idle
+.oo....oo...
+ohpo..opfo..
+ohpo..opfo..
+ohffooffso..
+ohffffffso..
+ofeffffefo..
+opffppffpo..
+.oooooooooo.
+...qRrrrqffo
+...qaaaaqoo.
+...qrrrrq...
+...of..fo...
+frame idle2
+............
+.oo....oo...
+ohpo..opfo..
+ohpo..opfo..
+ohffooffso..
+ohffffffso..
+ofeffffefo..
+opffppffpo..
+.oooooooooo.
+...qRrrrqffo
+...qaaaaqoo.
+...of..fo...
+frame blink
+.oo....oo...
+ohpo..opfo..
+ohpo..opfo..
+ohffooffso..
+ohffffffso..
+ofoffffofo..
+opffppffpo..
+.oooooooooo.
+...qRrrrqffo
+...qaaaaqoo.
+...qrrrrq...
+...of..fo...

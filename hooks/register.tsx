@@ -183,7 +183,7 @@ export const register: Register = on => {
     void step($, 1)
     return {}
   })
-  on('ui.key', { component: 'Prompt', key: 'return' }, async ($, e, next) => {
+  on('ui.key', { component: 'Prompt', key: ['return', 'enter'] }, async ($, e, next) => {
     if (!(await takesKeys($))) return next(e)
     void act($)
     return {}
@@ -237,7 +237,7 @@ export const register: Register = on => {
             {SECTIONS.map((s, i) => <Button key={`section-${i}`} plain hotkey={String(i + 1)} label={s.name} dimColor={i !== section} onPress={() => openSection($, i)} />)}
             <Button key="prev" plain label="◂" onPress={() => step($, -1)} />
             <Button key="next" plain label="▸" onPress={() => step($, 1)} />
-            {action ? <Button key="act" plain label={action} dimColor={!canAct} onPress={() => act($)} /> : null}
+            {action ? <Button key="act" plain hotkey="6" label={action} dimColor={!canAct} onPress={() => act($)} /> : null}
             <Button key="back" plain hotkey="0" label="Back" dimColor onPress={() => go($, null)} />
           </Box>
         )}
