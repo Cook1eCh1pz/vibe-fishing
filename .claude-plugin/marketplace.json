@@ -1,0 +1,14 @@
+{
+  "name": "cook1ech1pz",
+  "owner": {
+    "name": "Cook1eCh1pz"
+  },
+  "description": "Small, silly things for Claude Code",
+  "plugins": [
+    {
+      "name": "vibe-fishing",
+      "source": "./",
+      "description": "An idle fishing game above your Claude Code prompt. The tokens Claude works through become your in-game money."
+    }
+  ]
+}

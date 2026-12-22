@@ -1,6 +1,6 @@
 # Vibe fishing: game design, version 1
 
-An idle fishing panel inside Claude Code, opened with `/vibe-fishing`. It rolls up above the prompt, says whether Claude is working, and Esc puts it away. Feel: a Roblox "brainrot" game (nothing to manage, silly names, huge numbers, always one more thing to unlock) with WEBFISHING's charm.
+An idle fishing panel inside Claude Code, opened with `/vibe-fishing`. It rolls up above the prompt, says whether Claude is working, and Esc puts it away. Feel: an idle collecting game (nothing to manage, silly names, huge numbers, always one more thing to unlock) with WEBFISHING's charm.
 
 ## Decided with the user
 - Currency is tokens already spent on real work. Real money is never involved.

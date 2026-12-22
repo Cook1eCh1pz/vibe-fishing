@@ -250,5 +250,5 @@ export function drawCells(v: View): string {
     words[i++] = isInk ? pack(c.fg) : DEFAULT
     words[i++] = pack(c?.bg)
   }
-  return new Uint8Array(words.buffer).toBase64()
+  return (new Uint8Array(words.buffer) as Uint8Array & { toBase64(): string }).toBase64()
 }

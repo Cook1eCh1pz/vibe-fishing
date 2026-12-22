@@ -1,1 +1,16 @@
 out/
+# Made by catalog.mjs
+catalog.html
+# Early concepts, kept on disk only
+characters/
+scene.mjs
+scene.png
+showcase.mjs
+styles-page.mjs
+styles.mjs
+rods.html
+looks.html
+gallery.png
+rod-dark.png
+BRIEF.md
+ROD-BRIEF.md
