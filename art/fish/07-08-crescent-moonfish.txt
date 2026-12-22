@@ -1,0 +1,42 @@
+name Crescent Moonfish
+about Works nights. It is the dark mode.
+color o #8a7440
+color y #ffe99a
+color h #fffbd8
+color s #d9b85e
+color c #e0c070
+color b #5a6fe0
+color B #3f4fb0
+color w #ffffff
+color e #3a2a4a
+color k #ffb08a
+color m #3a2a4a
+anchor mouth 16,8
+fx glow color=#ffe99a size=1.5 power=0.3 every=4
+fx sparks colors=#ffffff,#bfd0ff move=still shape=plus count=2 life=2.4 reach=3
+frame idle
+oo.oo.......BBB...
+oyoyo......BbbbB..
+oyyyo.....BbbbbbBB
+.oyyo.....wwwwwwBw
+.oyyo.....oyyyyyo.
+.ohyo....oyyyyyyyo
+.ohyyo..oyyyyeeeyo
+.ohyyyooyyyyyyyyyo
+..ohyyyyyyyyyykymo
+..oyyccyyyyyyyyyo.
+...oyccyyycyyyso..
+....oosssssssoo...
+frame idle2
+............BBB...
+oo.oo......BbbbB..
+oyoyo.....BbbbbbBB
+oyyyo.....wwwwwwBw
+.oyyo.....oyyyyyo.
+.ohyo....oyyyyyyyo
+.ohyyo..oyyyyeeeyo
+.ohyyyooyyyyyyyyyo
+..ohyyyyyyyyyykymo
+..oyyccyyyyyyyyyo.
+...oyccyyycyyyso..
+....oosssssssoo...

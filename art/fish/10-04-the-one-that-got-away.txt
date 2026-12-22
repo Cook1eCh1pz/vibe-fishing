@@ -1,0 +1,40 @@
+name The One That Got Away
+about It was THIS big. No. Bigger. You had to be there.
+color o #8a6220
+color g #f2c94c
+color G #ffe89a
+color s #c48a2a
+color d #b07d22
+anchor mouth 21,7
+fx sparks at=mouth colors=#bfe6ff,#ffffff count=4 move=out life=1.4 reach=5
+fx glow color=#ffd257 size=2 power=0.25 every=5
+frame idle
+......................
+ooo...............oooo
+oGGoo..........oooGGGG
+.oGGGo.......ooGGGGGGG
+.oGgggo....ooGGggggggg
+..ogggoo.ooGGgggggdggg
+..oggggooggggggdgggggg
+..ogggggggggdggggggdgg
+..oggggoosgggggdgggggg
+..ogggoo.oossgggggdggg
+.ogggso....oossssggggg
+.osssso......oosssssss
+osssoo.........ooossss
+ooo...............oooo
+frame idle2
+......................
+.oo...............oooo
+.oGoo..........oooGGGG
+..oGGo.......ooGGGGGGG
+..oGggo....ooGGggggggg
+..ogggoo.ooGGgggggdggg
+..oggggooggggggdgggggg
+..ogggggggggdggggggdgg
+..oggggoosgggggdgggggg
+..ogggoo.oossgggggdggg
+..oggso....oossssggggg
+..ossso......oosssssss
+.ossoo.........ooossss
+.oo...............oooo

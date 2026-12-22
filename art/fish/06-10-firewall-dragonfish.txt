@@ -1,0 +1,38 @@
+name Firewall Dragonfish
+about Blocks every port. Yours first.
+color o #7a1a2a
+color r #e0432f
+color s #8f2030
+color f #ffa02e
+color y #ffe07a
+color e #1f0f1a
+color w #fff6e0
+color m #4a0f1e
+anchor mouth 15,7
+fx flame keys=f height=3 density=0.6
+frame idle
+...........y..y...
+....ffffoooyooyoo.
+f..foorrsrrorrrrro
+ff.forrrsrrorryyeo
+fffossssssssrryyeo
+.ffrrsrrrsrrrrrrro
+.ffrrsrrrsrwrwrwro
+fffosssssssmmmmmo.
+ff.orrrsrrrrwrwro.
+f...oorrsrrrrrro..
+......offooooooo..
+.......ff.........
+frame idle2
+...........y..y...
+....ffffoooyooyoo.
+.f.foorrsrrorrrrro
+.ffforrrsrrorryyeo
+.fffssssssssrryyeo
+..ffrsrrrsrrrrrrro
+..ffrsrrrsrwrwrwro
+.fffsssssssmmmmmo.
+.fforrrsrrrrwrwro.
+.f..oorrsrrrrrro..
+......offooooooo..
+.......ff.........

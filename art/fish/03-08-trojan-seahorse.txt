@@ -1,0 +1,28 @@
+name Trojan Seahorse
+about Free download. Please wheel it inside.
+color b #c98a4e
+color h #efc07e
+color s #8f5b45
+color c #e2504a
+color k #8a7598
+color K #c9a24e
+color e #24141c
+anchor mouth 9,2
+frame idle
+...c.hhb....
+..c.hbbbb...
+...chbebbb..
+..c.hbbs....
+...chbbbs...
+.....sbb.b..
+..kkkkkbbkk.
+..KK.....KK.
+frame idle2
+..c..hhb....
+...chbbbb...
+..c.hbebbb..
+...chbbs....
+..c.hbbbs...
+.....sbb.b..
+..kkkkkbbkk.
+...KK...KK..

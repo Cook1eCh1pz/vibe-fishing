@@ -1,0 +1,30 @@
+name Buffer Puffer
+about 99%. It has been 99% since Tuesday.
+color y #ffcf4a
+color h #fff0a0
+color s #e08a3a
+color w #fff3d6
+color g #46cf86
+color k #7a5a6a
+color t #e08a3a
+color e #2a1a2a
+color m #b84a4a
+anchor mouth 11,4
+frame idle
+...s..s..s..
+.s.hhhyyy..s
+..hhyyyyyy..
+t.yyyyeyyey.
+ttyyyyeyyemm
+t.wgggggkw..
+.s.wwwwww..s
+...s..s..s..
+frame idle2
+..s..s...s..
+.s.hhhyyy..s
+..hhyyyyyy..
+..yyyyeyyey.
+ttyyyyeyyemm
+..wgggggkw..
+.s.wwwwww..s
+..s..s...s..

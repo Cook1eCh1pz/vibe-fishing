@@ -1,0 +1,42 @@
+name Halley's Codmet
+about Back every 76 years. Still no estimate.
+color o #3f7fb0
+color h #ffffff
+color i #bfeaff
+color d #86bfe8
+color c #6fd8ff
+color b #4f8ff0
+color p #6a4fc8
+color e #14203a
+color w #ffffff
+color m #14203a
+color s #86bfe8
+anchor mouth 14,7
+fx cycle keys=pbc every=0.9
+fx sparks colors=#ffffff,#8fe8ff count=3 life=1.6 reach=3 move=still
+frame idle
+.........cc.......
+pp.....bcoooooo...
+.ppbb.bcohhiiiioo.
+...pbbccohiiiiiiio
+pp..bbcciiiiiweiio
+.pppbbccidiiieeiio
+..ppbbcciiiiiiiiio
+ppppbbccicciimmiio
+...pbbccocciiiiio.
+.ppbb.bcosidiiio..
+pp.....bcooooooo..
+.........cc.......
+frame idle2
+.........cc.......
+.......bcoooooo...
+pppbb.bcohhiiiioo.
+...pbbccohiiiiiiio
+ppp.bbcciiiiiweiio
+..ppbbccidiiieeiio
+pp.pbbcciiiiiiiiio
+.pppbbccicciimmiio
+...pbbccocciiiiio.
+pppbb.bcosidiiio..
+.......bcooooooo..
+.........cc.......

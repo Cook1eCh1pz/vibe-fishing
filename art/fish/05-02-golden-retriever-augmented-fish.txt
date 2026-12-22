@@ -1,0 +1,37 @@
+name Golden Retriever Augmented Fish
+about Fetches the right document. Drools on it.
+color o #7a4a1c
+color y #f2b544
+color h #ffd987
+color d #b9742a
+color c #fff0cf
+color n #33202a
+color e #2b1a24
+color m #6e2438
+color t #ff7f96
+color r #e0483e
+color g #ffe066
+color s #cf8a2f
+anchor mouth 13,6
+frame idle
+........ooooo...
+oo.....ohhyyyo..
+oyo..oodddyyyyo.
+oyyoohydddyeyyoo
+.oyyhyydddyeycnn
+.oyyyyydddccccco
+oyyoyyyodcmmmmo.
+oyo.osssrgrotto.
+oo...ossooootto.
+......oo....oo..
+frame idle2
+oo......ooooo...
+oyo....ohhyyyo..
+oyy..oodddyyyyo.
+.oyoohydddyeyyoo
+.oyyhyydddyeycnn
+oyyyyyydddccccco
+oyooyyyodcmmmmo.
+oo..osssrgrotto.
+.....ossooootto.
+......oo....oo..

@@ -1,0 +1,39 @@
+name Sardines.zip
+about Three fish, losslessly compressed.
+color m #9aa7b8
+color r #7d8a9c
+color R #d5dde8
+color y #ffd257
+color i #243049
+color t #4f7fb8
+color s #7fb0e0
+color b #e6eef6
+color k #12121a
+anchor mouth 18,5
+fx shimmer keys=mrR color=#ffffff every=4 width=2 power=0.6
+frame idle
+.rr.................
+rRRrmmmmmmmmmmmmmmm.
+rRrrmtissssssssksim.
+.rr.mttbbbbbbbbbbbm.
+..y.miiiiiiiiiiiiim.
+..y.miskssssssssitm.
+.yyymbbbbbbbbbbbttm.
+....miiiiiiiiiiiiim.
+....mtissssssssksim.
+....mttbbbbbbbbbbbm.
+....mmmmmmmmmmmmmmm.
+....................
+frame idle2
+.rr.................
+rRRrmmmmmmmmmmmmmmm.
+rRrrmitsssssssksiim.
+.rr.mttbbbbbbbbbbbm.
+..y.miiiiiiiiiiiiim.
+..y.miiksssssssstim.
+.yyymbbbbbbbbbbbttm.
+....miiiiiiiiiiiiim.
+....mitsssssssksiim.
+....mttbbbbbbbbbbbm.
+....mmmmmmmmmmmmmmm.
+....................

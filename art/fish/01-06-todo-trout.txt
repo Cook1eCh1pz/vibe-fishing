@@ -1,0 +1,25 @@
+name Todo Trout
+about Will swim upstream. Later. Probably Q3.
+color t #6d6a44
+color d #6d6a44
+color b #94905a
+color h #bdb878
+color s #6d6250
+color w #f1ead2
+color e #201e22
+color p #c58a6a
+anchor mouth 9,3
+frame idle
+....ddd...
+t.hhhhhbb.
+ttbwwwbebp
+ttbwswbbbp
+t.swwwsss.
+.....s....
+frame idle2
+....ddd...
+..hhhhhbb.
+ttbwwwbebp
+ttbwswbbbp
+..swwwsss.
+.....s....

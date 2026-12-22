@@ -1,0 +1,36 @@
+name Undefined Fish
+about typeof fish === 'undefined'. You caught it anyway.
+color o #5f6a8c
+color a #dfe3ec
+color b #9aa1b3
+color w #ffffff
+color k #12121a
+anchor mouth 17,5
+fx glitch every=4.4 shift=2
+fx cycle keys=ab every=4
+frame idle
+..........oooo....
+........ooaabboo..
+oo.....oaabbaabbo.
+oao...obaabbaabbao
+obao.oaabbaabwkabo
+obaaobaabbaabkkabo
+oabboabbaabbaabbao
+oabo.obbaabbaakkao
+obo...oabbaabbaoo.
+oo.....oobaaboo...
+.........oooo.....
+..................
+frame idle2
+..........oooo....
+........ooaabboo..
+.......oaabbaabbo.
+oo....obaabbaabbao
+oboo.oaabbaabwkabo
+obaaobaabbaabkkabo
+oabboabbaabbaabbao
+oaoo.obbaabbaakkao
+oo....oabbaabbaoo.
+.......oobaaboo...
+.........oooo.....
+..................

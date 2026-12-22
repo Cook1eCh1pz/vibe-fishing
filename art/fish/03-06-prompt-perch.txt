@@ -1,0 +1,28 @@
+name Prompt Perch
+about You are a helpful perch with 20 years of...
+color w #f2f5ff
+color l #b4bfe8
+color g #8a96cc
+color c #ff7a59
+color t #ff7a59
+color T #c94a5a
+color e #1c1e3a
+anchor mouth 11,4
+frame idle
+...wwwwwwww.
+t.wwwwwwwwww
+ttwggggwweww
+.twwwwwwweww
+.twggcwwwwee
+TTlwwwwwwwwl
+T..llllllll.
+...ll.......
+frame idle2
+...wwwwwwww.
+..wwwwwwwwww
+ttwggggwweww
+.twwwwwwweww
+.twggwwwwwee
+TTlwwwwwwwwl
+...llllllll.
+...ll.......

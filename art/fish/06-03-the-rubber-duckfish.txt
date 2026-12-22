@@ -1,0 +1,39 @@
+name The Rubber Duckfish
+about You explain the bug. It already knew.
+color o #96601c
+color y #ffd53d
+color h #fff2a0
+color d #e0a02a
+color s #e8a82e
+color e #2a1a22
+color b #ff8a2e
+color r #d9541e
+color p #ffae5c
+anchor mouth 15,5
+fx glow color=#ffd53d size=1.5 power=0.35 every=3
+frame idle
+.........ooooo....
+........ohhyyyo...
+.......ohhyyyyyo..
+.......oyyyyeeyo..
+oo.....oyyyyeebbbo
+oyo..ooyyyypybbbbb
+oyyoohhyyyyyyrrro.
+.oyyhyyydddyyyo...
+.oyyyyydyyydyyyo..
+oyyoyyyydddyyyyo..
+oyo.osssssssssso..
+oo...oooooooooo...
+frame idle2
+.........ooooo....
+........ohhyyyo...
+.......ohhyyyyyo..
+oo.....oyyyyeeyo..
+oyo....oyyyyeebbbo
+oyy..ooyyyypybbbbb
+.oyoohhyyyyyyrrro.
+.oyyhyyydddyyyo...
+oyyyyyydyyydyyyo..
+oyooyyyydddyyyyo..
+oo..osssssssssso..
+.....oooooooooo...

@@ -1,0 +1,22 @@
+name Commented-Out Clam
+about // does nothing. do not remove.
+color c #7fa36c
+color h #b2cd93
+color s #54755d
+color k #22332f
+color w #f4f4e6
+anchor mouth 7,3
+frame idle
+...hhcc...
+.hchcchcc.
+hchcchccsc
+.kkkwkkwk.
+cscsscsscs
+..ssssss..
+frame idle2
+..........
+...hhcc...
+hhchcchccs
+kkkkkkkkkk
+cscsscsscs
+..ssssss..

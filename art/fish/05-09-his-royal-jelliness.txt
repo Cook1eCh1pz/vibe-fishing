@@ -1,0 +1,38 @@
+name His Royal Jelliness
+about Rules the reef. Has no spine about it.
+color o #7a3d8f
+color p #d987e8
+color h #f7c8ff
+color s #a85bc4
+color y #ffd24a
+color r #ff4f6e
+color e #2a1438
+color m #2a1438
+color k #ff8fb8
+anchor mouth 8,7
+frame idle
+....y..y..y...
+....yryyyry...
+...ooooooooo..
+..ohhpppppppo.
+.ohhpppppppppo
+.ohpppepppeppo
+.oppppepppeppo
+.osspkpmmmpkso
+.oyooyooyooyo.
+..p.ss.pp.s.p.
+..pp.s..p.ss.p
+...p.ss.pp.s..
+frame idle2
+....y..y..y...
+....yryyyry...
+...ooooooooo..
+..ohhpppppppo.
+.ohhpppppppppo
+.ohpppepppeppo
+.oppppepppeppo
+.osspkpmmmpkso
+.oyooyooyooyo.
+..p.ss.pp.s.p.
+.pp.s..pp.s.p.
+.p..s..p..ss..

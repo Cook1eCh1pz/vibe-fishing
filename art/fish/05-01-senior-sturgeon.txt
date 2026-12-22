@@ -1,0 +1,33 @@
+name Senior Sturgeon
+about Has seen your framework before. It was called Perl.
+color o #4d4a6b
+color b #8a8fb5
+color l #b4bad8
+color s #686c96
+color y #ffd24a
+color w #f4efe2
+color e #1c1830
+color f #c98a2a
+anchor mouth 14,6
+frame idle
+oo..............
+obo..y..y..y....
+obbo.oyooyooyo..
+.obbllllllwwwo..
+..obbllllllelloo
+.obbbbbbbbbebbbo
+obbosssswwwwwwoo
+obo.ooffwwwwww..
+oo...offowwww...
+......oo..ww....
+frame idle2
+................
+ooo..y..y..y....
+obbo.oyooyooyo..
+obbbllllllwwwo..
+.oobbllllllelloo
+..bbbbbbbbbebbbo
+.obosssswwwwwwoo
+obo.ooffwwwwww..
+ob...offowwww...
+oo....oo..ww....

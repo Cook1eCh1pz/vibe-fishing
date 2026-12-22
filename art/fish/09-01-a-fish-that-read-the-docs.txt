@@ -1,0 +1,41 @@
+name A Fish That Read The Docs
+about Extremely rare. Presumed mythical by senior devs.
+color o #2a7477
+color b #4fb8a8
+color B #8fe0cf
+color s #2f8f88
+color f #ffd08a
+color l #e6f8ff
+color c #d2553f
+color p #fff6e0
+color d #b7a47c
+color k #12121a
+anchor mouth 18,5
+anchor book 15,8
+fx sparks at=book colors=#fff3b0,#ffffff count=2 move=up life=2.4 reach=4
+frame idle
+........oooooo......
+......ooBBBBBBoo....
+o....oBBbbbbbbbbo...
+oo..obbbbbbkkkkkbo..
+obo.obbbbkkklllkbbo.
+obbobbbbbbbkllkkbbo.
+obbobbbbbbbkkkkkbko.
+obo.osssssscpppcpppc
+oo...oosssfcdddcdddc
+o......ooofcpppcpppc
+...........cdddcddpc
+...........ccccccccc
+frame idle2
+........oooooo......
+......ooBBBBBBoo....
+.....oBBbbbbbbbbo...
+o...obbbbbbkkkkkbo..
+oo..obbbbkkklllkbbo.
+obbobbbbbbbkllkkbbo.
+obbobbbbbbbkkkkkbko.
+oo..osssssscpppcpppc
+o....oosssfcdddcdddc
+.......ooofcpppcpppc
+...........cdddcddpc
+...........ccccccccc

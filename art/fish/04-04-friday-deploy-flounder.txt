@@ -1,0 +1,32 @@
+name Friday Deploy Flounder
+about Shipped at 16:59. Phone is off.
+color b #c99a62
+color h #f0cc8c
+color s #8f6258
+color f #e0b070
+color p #ff5fa0
+color y #ffe066
+color c #5fd8e8
+color w #ffffff
+color e #22141f
+color t #8f6258
+color k #5a2f3a
+anchor mouth 13,5
+frame idle
+.........y....
+.........p....
+........ppc...
+..f.f.fcppppp.
+t.hhhhhwwbwwb.
+tthbsbbwebwebb
+ttbbbbsbbbbkk.
+t.fsfsfsfsf...
+frame idle2
+.........y....
+.........p....
+........ppc...
+..f.f.fcppppp.
+..hhhhhwwbwwb.
+tthbsbbwebwebb
+ttbbbbsbbbbkk.
+..sfsfsfsfs...

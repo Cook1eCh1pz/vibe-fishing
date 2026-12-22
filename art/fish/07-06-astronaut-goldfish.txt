@@ -1,0 +1,45 @@
+name Astronaut Goldfish
+about One small step. Then it forgot why.
+color o #5a6a94
+color g #3d5a8c
+color w #f4f6ff
+color f #ff9a2e
+color h #ffd06a
+color e #2a1a22
+color k #ff6f5a
+color m #2a1a22
+color r #ff4f5e
+color b #4fd0ff
+color s #b4bede
+anchor mouth 8,6
+fx sparks colors=#ffffff,#ffe08a move=still count=3 life=2 reach=3
+frame idle
+....oooooo....
+..oogggggwoo..
+.oggggffggwgo.
+oggfhhffffgwgo
+oggfhfeffefggo
+oggfffeffefggo
+oggfkffmmffkgo
+.oggffffffggo.
+..oossssssoo..
+f.owwwwwwwwwo.
+ffowwrbwwwswwo
+fffowwwwwwsoo.
+f..owwoowwo...
+...ooo..ooo...
+frame idle2
+....oooooo....
+..oogggggwoo..
+.oggggffggwgo.
+oggfhhffffgwgo
+oggfhfeffefggo
+oggfffeffefggo
+oggfkffmmffkgo
+.oggffffffggo.
+f.oossssssoo..
+ffowwwwwwwwwo.
+fffwwrbwwwswwo
+f..owwwwwwsoo.
+...owwoowwo...
+...ooo..ooo...

@@ -1,0 +1,29 @@
+name Cache Catfish
+about Remembers you perfectly. As someone else.
+color c #7f8fd0
+color h #b3c0f0
+color s #5a62a4
+color p #ff9db0
+color w #f3f0ff
+color t #5a62a4
+color e #1a1834
+color n #ff7f98
+anchor mouth 7,6
+frame idle
+....h.....h.
+t...hp...pc.
+tt..hhhcccc.
+.t.hcecccecc
+.tcccecccecc
+tt.wcwwnwwcw
+t...swwwwws.
+.....sssss..
+frame idle2
+....h.....h.
+....hp...pc.
+t...hhhcccc.
+.t.hcecccecc
+.tcccecccecc
+tt.wcwwnwwcw
+....swwwwws.
+.....sssss..

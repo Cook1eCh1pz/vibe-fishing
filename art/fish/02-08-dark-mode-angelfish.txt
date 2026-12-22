@@ -1,0 +1,23 @@
+name Dark Mode Angelfish
+about Light mode attracts bugs
+color v #7a63e0
+color h #a896ff
+color s #5444ae
+color m #ffe37a
+color t #5444ae
+color e #120f2c
+anchor mouth 9,3
+frame idle
+.hhh.......
+...hvvv....
+t.vmmvvvv..
+ttvmvvvevv.
+t.vmmvvss..
+.sss.......
+frame idle2
+..hh.......
+...hvvv....
+..vmmvvvv..
+ttvmvvvevv.
+..vmmvvss..
+..ss.......

@@ -1,0 +1,37 @@
+name 404 Plaice
+about Plaice not found.
+color o #7483a3
+color p #eceff6
+color t #9fb3d3
+color y #ffd257
+color g #58c07a
+color w #ffffff
+color k #12121a
+anchor mouth 17,6
+fx glitch every=4.2 shift=2
+frame idle
+..................
+....oooooo........
+o...opppppp.oooooo
+oo..opyypp.ppppppo
+oto.opyyppp.ppwkpo
+ottooppppp.pppkkpo
+ottooppppgg.pppppo
+oto.opgggg.ggppkpo
+oo..ogggggg.gggppo
+o...oooooo.ggggggo
+............oooooo
+..................
+frame idle2
+..................
+....oooooo........
+....opppppp.oooooo
+o...opyypp.ppppppo
+oo..opyyppp.ppwkpo
+ottooppppp.pppkkpo
+ottooppppgg.pppppo
+oo..opgggg.ggppkpo
+o...ogggggg.gggppo
+....oooooo.ggggggo
+............oooooo
+..................

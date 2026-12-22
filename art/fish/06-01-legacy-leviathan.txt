@@ -1,0 +1,40 @@
+name Legacy Leviathan
+about Written in 1987. Load-bearing. Do not wake.
+color o #1f5a52
+color g #3fa58a
+color h #7fdcb0
+color s #2b7d70
+color y #e8d9a0
+color e #ffe14a
+color k #0f2a2c
+color m #0f2a2c
+color w #fff8e0
+color b #c9d46a
+anchor mouth 17,6
+fx sparks colors=#c9d46a,#7fdcb0 count=3 life=2.6 reach=4
+frame idle
+.............y...y..
+............oyoooyo.
+...........ohhhhgggo
+...oooo....ohgggeego
+..ohhhgo...ogggbekgo
+oo.ohgbgo..ogggggggo
+ogoogoogo..oggmmmmmo
+ogggo..ogo.ogggwmwo.
+.ogso..oggoogbggooo.
+..oo...osggggggso...
+........osssssso....
+.........oooooo.....
+frame idle2
+.............y...y..
+............oyoooyo.
+...oooo....ohhhhgggo
+..ohhhgo...ohgggeego
+.ohgbgggo..ogggbekgo
+oo.ogoogo..ogggggggo
+ogoogoogo..oggmmmmmo
+ogggo..ogo.ogggwmwo.
+.ogso..oggoogbggooo.
+..oo...osggggggso...
+........osssssso....
+.........oooooo.....

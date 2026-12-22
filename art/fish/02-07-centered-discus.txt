@@ -1,0 +1,23 @@
+name Centered Discus
+about Took three hours to center. Off by one.
+color t #e8743a
+color b #3f9cf0
+color h #a5dcff
+color o #ff9a45
+color s #3a68c8
+color e #101c3a
+anchor mouth 9,3
+frame idle
+...hhobb...
+t.hbbobob..
+tthobobebb.
+ttbobobbbb.
+t.bbbobob..
+...ssoss...
+frame idle2
+...hhobb...
+..hbbobob..
+tthobobebb.
+ttbobobbbb.
+..bbbobob..
+...ssoss...

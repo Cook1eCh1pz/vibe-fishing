@@ -1,0 +1,69 @@
+name Tech Debt
+about Was here before you. Will outlast you.
+color o #2a7a4a
+color g #7be36a
+color G #d2ffac
+color s #4bb85a
+color e #1f2a2a
+color i #b98a55
+color h #e6eaf0
+color b #aab4c6
+color d #7d889e
+color q #4b556e
+color L #fff6e0
+color r #ff6b6b
+color R #c9484f
+anchor tip 0,1
+anchor reel 7,9
+frame idle
+............
+i...........
+.i...ooooo..
+..i.oGGgggo.
+...igeggeso.
+...gigeegso.
+..hhhghhhggh
+..qbbsbbbbgq
+..qLLLLLLLsq
+..qrrrrrrRRq
+..qbbbbbbbdq
+..qqqqqqqqqq
+frame idle2
+............
+i...........
+.i..........
+..i..ooooo..
+...igGGgggo.
+...gieggeso.
+..hhhghhhggh
+..qbbsbbbbgq
+..qLLLLLLLsq
+..qrrrrrrRRq
+..qbbbbbbbdq
+..qqqqqqqqqq
+frame blink
+............
+i...........
+.i...ooooo..
+..i.oGGgggo.
+...igsggsso.
+...gigeegso.
+..hhhghhhggh
+..qbbsbbbbgq
+..qLLLLLLLsq
+..qrrrrrrRRq
+..qbbbbbbbdq
+..qqqqqqqqqq
+frame catch
+..i.........
+..i..ooooo..
+...ioGGgggo.
+...igeggeso.
+...gigeegso.
+...goggggso.
+..hhhghhhggh
+..qbbsbbbbgq
+..qLLLLLLLsq
+..qrrrrrrRRq
+..qbbbbbbbdq
+..qqqqqqqqqq

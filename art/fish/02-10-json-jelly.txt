@@ -1,0 +1,23 @@
+name JSON Jelly
+about One trailing comma and it stings
+color p #ff7fc4
+color h #ffd0ec
+color q #c84fae
+color t #ff9fd6
+color u #a868e0
+color e #3a1040
+anchor mouth 6,2
+frame idle
+...hhpppp..
+..hhpppppp.
+..ppeppepp.
+..qpqpqpqp.
+..t.u.t.u..
+.t...u.t.u.
+frame idle2
+...hhpppp..
+..hhpppppp.
+..ppeppepp.
+..qpqpqpqp.
+..t.u.t.u..
+...t.u.t.u.

@@ -1,0 +1,49 @@
+name The Fish Under Everything
+about You have been standing on it this whole time.
+color o #2c5a96
+color b #3f7fb5
+color B #74b2e4
+color s #2f6199
+color g #3fae5a
+color t #9a6a3a
+color e #6fcf6a
+color y #f2dc9a
+color h #f4ead8
+color d #7a4a2a
+color r #e0554a
+color p #ffb38a
+color k #12121a
+anchor mouth 21,10
+anchor isle 13,1
+fx glow color=#74b2e4 size=2 power=0.25 every=6
+fx sparks at=isle colors=#ffffff,#dfe6f2 count=2 move=up life=2.6 reach=3
+frame idle
+........ggg...........
+.......ggtgg..........
+.......g.t.g.rrr......
+.........t...hdh..p...
+......eeeeeeeeeee.p...
+....yyyyyyyyyyyyyyttt.
+oo.oBBBBBBBBBBBBBBBBo.
+oboBbbbbbbbbbbbbbbbbbo
+obbbbbbbbbbbbbbbbbbbbo
+obbbbbbbbbbbbbbbkkbbbo
+obobbbbbbbbbbbbbbbbbko
+oo.osssssssssskkkkkko.
+....oosssssssssssoo...
+......ooooooooooo.....
+frame idle2
+........ggg...........
+.......ggtgg..........
+.......g.t.g.rrr......
+.........t...hdh..p...
+......eeeeeeeeeee.p...
+....yyyyyyyyyyyyyyttt.
+.o.oBBBBBBBBBBBBBBBBo.
+oooBbbbbbbbbbbbbbbbbbo
+obbbbbbbbbbbbbbbbbbbbo
+obbbbbbbbbbbbbbbkkbbbo
+ooobbbbbbbbbbbbbbbbbko
+.o.osssssssssskkkkkko.
+....oosssssssssssoo...
+......ooooooooooo.....

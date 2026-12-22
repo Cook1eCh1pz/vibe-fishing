@@ -1,0 +1,28 @@
+name SQL Squid
+about Drops tables. Also ink.
+color p #ff6f7d
+color h #ffb3a6
+color s #c23f74
+color t #ff8f8a
+color u #c23f74
+color w #fff4ec
+color e #2c1030
+anchor mouth 7,4
+frame idle
+...hh.......
+..hhh.......
+.hhhpppp.tt.
+hppppweptt.t
+pppppeepuuu.
+.pssssspt.tt
+..sss...uu..
+...ss.......
+frame idle2
+..hh........
+..hhh.......
+.hhhpppp..tt
+hppppweptttt
+pppppeepuu.u
+.psssssptttt
+..sss....uu.
+..ss........

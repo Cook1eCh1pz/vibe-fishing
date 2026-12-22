@@ -1,0 +1,44 @@
+name Moby Diff
+about +1 -40,000. The white whale of pull requests.
+color o #6f7f9c
+color w #eef2f8
+color W #ffffff
+color s #b9c4d6
+color j #d9c3cc
+color g #35d98a
+color r #ff4d6a
+color k #12121a
+anchor mouth 21,10
+anchor spout 18,1
+fx sparks at=spout colors=#bfe6ff,#ffffff count=3 move=up life=1.8 reach=4
+fx glow color=#ffffff size=2 power=0.22 every=6
+frame idle
+......................
+oo..oo................
+owoowo.....ooooooooo..
+.owwo....ooWWWWWWWWWo.
+..owo..ooWWWWWWWWWWWWo
+..owwooWWwwwwwwwwwwwwo
+..owwwwwwgwggggwwwwwwo
+..owwwwwwwwwwwwwwwkwwo
+...owwwwwrwrrrrrrwwwwo
+....osssssssssssssssso
+.....oossssoooooooooo.
+.......oooojjjjjjjjo..
+...........ooooooooo..
+......................
+frame idle2
+......................
+......................
+oo..oo.....ooooooooo..
+owoowo...ooWWWWWWWWWo.
+.owwo..ooWWWWWWWWWWWWo
+..owwooWWwwwwwwwwwwwwo
+..owwwwwwgwggggwwwwwwo
+..owwwwwwwwwwwwwwwkwwo
+...owwwwwrwrrrrrrwwwwo
+....osssssssssssssssso
+.....oossssoooooooooo.
+.......oooojjjjjjjjo..
+...........ooooooooo..
+......................

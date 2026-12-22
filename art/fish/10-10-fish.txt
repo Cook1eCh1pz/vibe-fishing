@@ -1,0 +1,19 @@
+name Fish.
+about Fish.
+color o #4f637c
+color b #8fa3b8
+color s #6c8098
+color k #12121a
+anchor mouth 7,1
+fx glow color=#ffffff size=1 power=0.15 every=8
+fx shimmer color=#ffffff every=8 width=2 power=0.3
+frame idle
+o.oooo..
+oobbbkbo
+oobsssso
+o.oooo..
+frame idle2
+..oooo..
+oobbbkbo
+oobsssso
+..oooo..

@@ -1,0 +1,27 @@
+name Regex Ray
+about Matches everything. Explains nothing.
+color b #c558d8
+color h #eea0f0
+color s #8340b4
+color y #ffe066
+color t #8340b4
+color w #ffffff
+anchor mouth 11,4
+frame idle
+...hh.......
+...hhbb.....
+...hbybbwb..
+...bbbbybbb.
+tttbybbbbbbb
+...bbbbybbb.
+...sbbbbwb..
+...ssb......
+frame idle2
+..hh........
+...hhbb.....
+...hbybbwb..
+tt.bbbbybbb.
+..tbybbbbbbb
+...bbbbybbb.
+...sbbbbwb..
+..ss........

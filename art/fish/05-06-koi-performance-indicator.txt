@@ -1,0 +1,33 @@
+name Koi Performance Indicator
+about Goes up and to the right. Nobody asks why.
+color o #8a4a2c
+color w #fff4e4
+color r #ff6a2e
+color s #e3c6b4
+color f #ffd24a
+color g #e09a2a
+color e #2a1a22
+color p #ff9f8a
+anchor mouth 14,4
+frame idle
+..........ooooo.
+.......ooorrwwoo
+.....oorrrrwewwo
+.fo.owwrrrwwewwo
+.ffowwwwrwwwwwwo
+..owrrwwwwwwpoo.
+.owrrrrwwsfoo...
+offrrwssoofgo...
+offfoooo..oo....
+.offo...........
+frame idle2
+..........ooooo.
+.......ooorrwwoo
+.....oorrrrwewwo
+.fo.owwrrrwwewwo
+.ffowwwwrwwwwwwo
+..owrrwwwwwwpoo.
+.owrrrrwwsfoo...
+ofrrrwssoofgo...
+.offffoo..oo....
+..offo..........

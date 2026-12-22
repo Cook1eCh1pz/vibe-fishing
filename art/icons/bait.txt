@@ -1,0 +1,23 @@
+name Bait
+about Fresher worms, faster bites.
+color g #5d7f8c
+color G #a9ccd6
+color d #35505e
+color l #c9803f
+color L #e9ad62
+color p #e8829a
+color q #a84f70
+color e #2a1c2c
+frame idle
+...LLLLLLLL...
+...llllllll...
+....gGGGGg....
+...gG....dg...
+..gG..pp..dg..
+..gG.pepe.dg..
+..gG.pppp.dg..
+..gGpppqq.dg..
+..gGppq.p.dg..
+..gG.pppppdg..
+...gGqqqqdg...
+....gggggg....

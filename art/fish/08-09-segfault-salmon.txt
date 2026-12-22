@@ -1,0 +1,39 @@
+name Segfault Salmon
+about Core dumped. Tail not recovered.
+color o #a84c4c
+color s #ff8f7a
+color S #ffb8a0
+color p #ffdccb
+color c #2ef2ff
+color m #ff2e88
+color w #ffffff
+color k #12121a
+anchor mouth 17,6
+fx glitch every=3.4 shift=3
+fx cycle keys=cm every=2
+frame idle
+..................
+...........ooooo..
+......s..ooSSSSSo.
+..c.....sSSsswksSo
+....s.s.ssssswksso
+s..m...s.sssssssso
+.....s..sspppppppo
+.s....c.s.pppppkpo
+....p..p.pppppppo.
+..m.....p.oppppoo.
+......p....ooooo..
+..................
+frame idle2
+..................
+...........ooooo..
+.....s...ooSSSSSo.
+.c.....s.SSsswksSo
+...s.s..ssssswksso
+..m...s..sssssssso
+....s...sspppppppo
+s....c..s.pppppkpo
+...p..p..pppppppo.
+.m.....p..oppppoo.
+.....p.....ooooo..
+..................

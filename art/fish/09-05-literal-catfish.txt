@@ -1,0 +1,35 @@
+name Literal Catfish
+about Its profile picture was a marlin.
+color o #a85a1e
+color c #ffa84a
+color n #ff8fa0
+color u #1f7478
+color t #3fc0b0
+color T #8fe8d8
+color s #2a9088
+color w #ffffff
+color k #12121a
+anchor mouth 18,7
+fx shimmer keys=tTs color=#ffffff every=4 width=2 power=0.6
+frame idle
+..........oo....oo..
+.........onco..onco.
+.........occcooccco.
+u...uuuuuocccccccco.
+uu.utttttocckccckco.
+ututtTtTtocckccckco.
+utttTtTttoccccnccco.
+ututtTtTtocwckckcwo.
+uu.usssssocccccccco.
+u...uuuuu.oooooooo..
+frame idle2
+..........oo....oo..
+.........onco..onco.
+.........occcooccco.
+....uuuuuocccccccco.
+u..utttttocckccckco.
+uuuttTtTtocckccckco.
+utttTtTttoccccnccco.
+uuuttTtTtocwckckcwo.
+u..usssssocccccccco.
+....uuuuu.oooooooo..

@@ -1,0 +1,40 @@
+name Deadlock Crab
+about Each claw is waiting for the other claw.
+color o #8a2f1c
+color r #f0683a
+color h #ffa86a
+color s #c44a26
+color y #ffd24a
+color g #d99a2a
+color k #5a3410
+color e #1f1420
+color w #fff6e4
+color m #5a1a1c
+anchor mouth 10,9
+fx pulse keys=yg color=#ffffff every=2.2 power=0.6
+frame idle
+.oooo...yyyy...oooo.
+ohrrro..y..y..ohrrro
+orrrrroyyyyyyorrrrro
+orroooyyykkyyyooorro
+orrrrrogykkygorrrrro
+.osrro.gggggg.orrso.
+..oroooweooewoooro..
+..osroowwoowwoorso..
+...osrhhrrrrrrrso...
+...orrrrmmmmrrrro...
+..oroossssssssooro..
+..o..o.oooooo.o..o..
+frame idle2
+.oooo...yyyy...oooo.
+ohrrro..y..y..ohrrro
+orrrrroyyyyyyorrrrro
+orroooyyykkyyyooorro
+orrrrrogykkygorrrrro
+.osrro.gggggg.orrso.
+..orooowwoowwoooro..
+..osrooweooewoorso..
+...osrhhrrrrrrrso...
+...orrrrmmmmrrrro...
+..oroossssssssooro..
+.o..o..oooooo..o..o.

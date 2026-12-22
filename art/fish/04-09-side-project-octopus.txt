@@ -1,0 +1,29 @@
+name Side Project Octopus
+about Eight arms, eight projects, zero launched
+color y #ffd23f
+color Y #e0953a
+color h #fff3a8
+color p #a66ff0
+color q #d0a5ff
+color s #7443b8
+color e #1e1038
+color c #ff9fc0
+anchor mouth 7,5
+frame idle
+.....hhyy.....
+....hyyyyy....
+...YYYYYYYYY..
+....qpppppp...
+.q..pepppep..p
+.pq.pcpepcp.pp
+..ppppspspppp.
+.pp.s.p.s..ss.
+frame idle2
+.....hhyy.....
+....hyyyyy....
+...YYYYYYYYY..
+....qpppppp...
+q...pepppep.p.
+pp..pcpepcp.pp
+..ppppspspppp.
+..ps.p.s.pp.s.

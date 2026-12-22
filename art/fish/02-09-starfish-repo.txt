@@ -1,0 +1,22 @@
+name Starfish Repo
+about Nine stars. Eight are alt accounts.
+color y #ffd34d
+color h #fff2a6
+color s #e8963c
+color e #3a1c2a
+color p #ff8f7a
+anchor mouth 5,3
+frame idle
+.....h.....
+....hyy....
+hhheyyyeyyy
+..ypyeypy..
+..yyyyyyy..
+.yss...sss.
+frame idle2
+...........
+.....h.....
+.hheyyyeyy.
+hyypyeypyyy
+..yyyyyyy..
+yss.....sss

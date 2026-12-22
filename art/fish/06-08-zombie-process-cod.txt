@@ -1,0 +1,35 @@
+name Zombie Process Cod
+about Killed nine times. Still holding the port.
+color o #2f5a3a
+color g #7fb85a
+color h #b8e07a
+color s #54873f
+color w #f2ecd8
+color y #fff08a
+color e #b0203a
+color k #2a3a2c
+color m #2a1a2c
+anchor mouth 16,6
+fx sparks colors=#9dff6a,#d8ffa0 count=4 life=2 reach=5
+frame idle
+..........ooooo...
+oo...w.w.ohhgggoo.
+ogo..w.woghggyyygo
+oggo.w.woggggyeygo
+.ogwwwwwwggggyyygo
+oggo.w.wokgkgggggo
+ogo..w.woskkkmmmmo
+oo...w.w.oskssswo.
+..........osssso..
+...........oooo...
+frame idle2
+..........ooooo...
+.oo..w.w.ohhgggoo.
+.ogo.w.woghggyyygo
+.ogg.w.woggggyeygo
+..ogwwwwwggggyyygo
+.ogg.w.wokgkgggggo
+.ogo.w.woskkkmmmmo
+.oo..w.w.oskssswo.
+..........osssso..
+...........oooo...

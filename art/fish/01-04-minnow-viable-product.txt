@@ -1,0 +1,22 @@
+name Minnow Viable Product
+about Ships with a head. The tail is on the roadmap.
+color g #6f7688
+color b #c2a878
+color h #e6d3a4
+color s #8f7560
+color e #241d26
+anchor mouth 9,3
+frame idle
+g..g.g....
+.g...hbbb.
+.g..hbbeb.
+.g..bbbebb
+.g...sss..
+g..g.g....
+frame idle2
+...g.g....
+g....hbbb.
+.g..hbbeb.
+.g..bbbebb
+g....sss..
+...g.g....

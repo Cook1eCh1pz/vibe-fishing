@@ -1,0 +1,24 @@
+name Lint Guppy
+about Flags your trailing bubbles.
+color f #b9a7c9
+color p #87759f
+color q #d8cbdf
+color b #a79a72
+color h #cfc393
+color s #776a62
+color e #241d2c
+anchor mouth 8,3
+frame idle
+.qf.......
+qffp.hh...
+fpqphbbb..
+qffpbbebb.
+fpqpssss..
+.ff...s...
+frame idle2
+qf........
+fqfp.hh...
+fpqphbbb..
+qffpbbebb.
+fpqpssss..
+ff....s...

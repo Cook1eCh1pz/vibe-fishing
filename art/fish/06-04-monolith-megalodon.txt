@@ -1,0 +1,38 @@
+name Monolith Megalodon
+about One file. Nine hundred teeth.
+color o #34507a
+color b #5f86b8
+color h #8fb8de
+color s #476a9a
+color w #eef4fb
+color e #101828
+color m #7a1f38
+color g #34507a
+anchor mouth 13,8
+fx sparks colors=#8fd8ff,#ffffff at=mouth move=in count=3 life=1.8 reach=5
+frame idle
+.......oo.........
+......obo.........
+oo...obbooooo.....
+obo.ohhhhhhbboo...
+obboohbbbbbbebbboo
+.obbbbbbgbgbebbbbo
+.obbbbbbgbgwmwmwmo
+obbosbbbgbgmmmmmo.
+obo.osswwwwmmmmo..
+oo...owwwwwwmwmwo.
+......obbowwwwwwo.
+.......ooo.ooooo..
+frame idle2
+.......oo.........
+......obo.........
+.oo..obbooooo.....
+.ob.ohhhhhhbboo...
+.oboohbbbbbbebbboo
+..obbbbbgbgbebbbbo
+..obbbbbgbgwmwmwmo
+.obosbbbgbgmmmmmo.
+.ob.osswwwwmmmmo..
+.oo..owwwwwwmwmwo.
+......obbowwwwwwo.
+.......ooo.ooooo..

@@ -1,0 +1,26 @@
+name Sardine Input
+about Comes in a tin. Reads one line at a time.
+color k #e3e8ee
+color g #b4bfcc
+color G #75829a
+color y #e2b659
+color r #c4533f
+color b #6f93b0
+color s #4e6a8c
+color t #5b7b9c
+color e #1d2233
+anchor mouth 9,4
+frame idle
+..kk......
+.kggggg...
+t.gyyyGbb.
+ttgyryGbeb
+t.gyyyGbbs
+..GGGGG...
+frame idle2
+..kk......
+tkggggg...
+t.gyyyGbb.
+ttgyryGbeb
+..gyyyGbbs
+..GGGGG...

@@ -1,0 +1,41 @@
+name Low Orbit Flying Fish
+about Great coverage. Except where you are.
+color o #4f5a80
+color w #eef2fa
+color s #a9b4d0
+color p #2f62d0
+color q #6fa8ff
+color r #ff7a3d
+color e #1a1c30
+color y #ff5a5a
+color m #1a1c30
+anchor mouth 14,7
+anchor ant 16,1
+fx rings color=#7fe8ff at=ant every=2 size=4
+fx pulse keys=y color=#ffffff every=1 power=0.8
+frame idle
+..ooooooooo.......
+..opqpqpqpo.....y.
+..oqpqpqpqo....o..
+oo.oooooooooooo...
+owo..owwwwwwwwwo..
+owwoowwwrrwwwewwo.
+.owwwwwwrrwwwewwo.
+owsoosssssssssmo..
+oso.ooooooooooo...
+oo.opqpqpqpo......
+...oqpqpqpqo......
+...ooooooooo......
+frame idle2
+..ooooooooo.......
+..opqpqpqpo.....y.
+..oqpqpqpqo....o..
+.oooooooooooooo...
+.owo.owwwwwwwwwo..
+.owwowwwrrwwwewwo.
+..owwwwwrrwwwewwo.
+.owsosssssssssmo..
+.osoooooooooooo...
+.ooopqpqpqpo......
+...oqpqpqpqo......
+...ooooooooo......

@@ -1,0 +1,42 @@
+name Fish Fish Fish
+about Rendered three times. Billed three times.
+color r #a3303f
+color R #ff6b6b
+color q #d9475a
+color g #1f8552
+color G #5fe391
+color h #34b56c
+color u #3050a8
+color U #6aa6ff
+color v #4279dc
+color w #ffffff
+color k #12121a
+anchor mouth 17,8
+fx glitch every=3.6 shift=3
+fx cycle keys=RGU every=6
+frame idle
+...rrrrrr.........
+r.rRRRRRRr........
+rrRRRRRwkr........
+rrRRRRRgggggg.....
+r.rqgqgGGGGGGg....
+...rggGGGGGwkg....
+....ggGGGGGuuuuuu.
+....g.ghuhuUUUUUUu
+.......guuUUUUUwku
+........uuUUUUUUku
+........u.uvvvvvvu
+...........uuuuuu.
+frame idle2
+...rrrrrr.........
+..rRRRRRRr........
+rrRRRRRwkr........
+rrRRRRRgggggg.....
+..rqqqgGGGGGGg....
+...rggGGGGGwkg....
+....ggGGGGGuuuuuu.
+......ghhhuUUUUUUu
+.......guuUUUUUwku
+........uuUUUUUUku
+..........uvvvvvvu
+...........uuuuuu.

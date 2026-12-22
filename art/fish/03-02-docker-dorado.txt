@@ -1,0 +1,30 @@
+name Docker Dorado
+about Runs the same in every ocean. Allegedly.
+color c #2fa7d8
+color C #7fe0ee
+color g #5fcf7a
+color y #ffd34a
+color Y #e09a34
+color s #c97a3a
+color t #2fa7d8
+color e #17202e
+color k #7a3a2a
+anchor mouth 11,5
+frame idle
+...CCcccc...
+.CccccccccC.
+t...ggggggg.
+tt.gyYyYygeg
+.ttyyYyYyyyy
+tt..yYyYyykk
+t.....Yyyyy.
+.......ss...
+frame idle2
+..CCcccc....
+.CccccccccC.
+....ggggggg.
+tt.gyYyYygeg
+.ttyyYyYyyyy
+tt..yYyYyykk
+......Yyyyy.
+.......ss...

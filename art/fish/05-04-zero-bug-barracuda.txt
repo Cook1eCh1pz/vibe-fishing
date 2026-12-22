@@ -1,0 +1,29 @@
+name Zero-Bug Barracuda
+about Nobody has dared to open the test report.
+color o #47607a
+color h #eef6fb
+color l #b9cbd9
+color s #8aa0b5
+color g #22b558
+color y #ffd24a
+color w #ffffff
+color e #1b1b2b
+anchor mouth 16,5
+frame idle
+oo......ooo.......
+olo....oyyo.......
+ollooooooooooooo..
+.olhhhhhhhghyelloo
+.olllllglglllllllo
+.olsssssgsowowowoo
+olloooosssssssssso
+oo.....oooooooooo.
+frame idle2
+.oo.....ooo.......
+.ol....oyyo.......
+.olooooooooooooo..
+..ohhhhhhhghyelloo
+..ollllglglllllllo
+..osssssgsowowowoo
+.oloooosssssssssso
+.oo....oooooooooo.

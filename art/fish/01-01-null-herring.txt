@@ -1,0 +1,24 @@
+name Null Herring
+about Points to nothing. Bites on nothing.
+color t #4d6b86
+color d #4d6b86
+color b #7497b0
+color h #b9d6e0
+color s #566f92
+color w #ffffff
+color m #2c3a55
+anchor mouth 9,3
+frame idle
+t...dd....
+tt.bhhhbb.
+.tbhbbwwbb
+.tbbbbwwbm
+tt.ssssss.
+t...s.....
+frame idle2
+....dd....
+t..bhhhbb.
+.tbhbbwwbb
+.tbbbbwwbm
+t..ssssss.
+....s.....

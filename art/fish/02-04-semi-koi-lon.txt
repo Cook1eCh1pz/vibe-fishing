@@ -1,0 +1,23 @@
+name Semi-Koi-lon
+about Always missing at the end of the line
+color q #ffc3a0
+color w #fff4e4
+color l #d9c3cf
+color r #e0392f
+color o #ff8a3c
+color e #2b1a2a
+anchor mouth 10,3
+frame idle
+q...wwwwo..
+qq.wwrrwoo.
+.qqwwwwwoeo
+.qqwwrrwwoo
+qq.llrllll.
+q....l..l..
+frame idle2
+....wwwwo..
+q..wwrrwoo.
+.qqwwwwwoeo
+.qqwwrrwwoo
+q..llrllll.
+....l..l...

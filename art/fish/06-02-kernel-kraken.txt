@@ -1,0 +1,38 @@
+name Kernel Kraken
+about Runs in ring 0. Hugs in ring 8.
+color o #7a1f4a
+color r #d63d6e
+color h #ff8fa0
+color s #a02a5c
+color k #3a1030
+color y #ffd84a
+color e #1a0f1c
+color m #2a0c22
+anchor mouth 9,7
+fx pulse keys=y color=#ff5a2e every=2.4 power=0.7
+frame idle
+.....oooooooo.....
+....ohhrrrrrro....
+...ohhrrrrrrrro...
+oo.ohrrrrrrrrro.oo
+oroorkkrrrrkkrooro
+orooryekrrkyerooro
+orsoryerrrryerosro
+.orsorrrmmrrrosro.
+..orrrrsrrsrrrro..
+.oorsorsrrsrosroo.
+orro.oro..oro.orro
+.oo.oo......oo.oo.
+frame idle2
+.....oooooooo.....
+....ohhrrrrrro....
+...ohhrrrrrrrro...
+...ohrrrrrrrrro...
+oo.orkkrrrrkkro.oo
+orooryekrrkyerooro
+orsoryerrrryerosro
+.orsorrrmmrrrosro.
+..orrrrsrrsrrrro..
+.oorsorsrrsrosroo.
+.oro.oro..oro.oro.
+.oo...oo..oo...oo.

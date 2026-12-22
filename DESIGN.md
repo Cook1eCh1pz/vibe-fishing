@@ -51,9 +51,10 @@ Rod 2 costs 500K tokens and each rod costs 1.3 times the one before; rod 50 is a
 - Closing the game never costs anything. Events wait until the player is back.
 - Never suggest spending more tokens to progress.
 
-## Chosen for version 1, easy to change
-- Every token counts, cached re-reads included, paid at the end of each turn.
-- Tokens spent before installing do not count. Everyone starts with 2M instead.
-- Look: grain characters, solid rods, dotted auras.
-- Simulated pace: about 100 hours with the panel open to own all 50 rods.
-- Not built yet: New Waters (rebirth), rod perks, more places to fish, a Fishdex page.
+## Chosen so far, easy to change
+- One wallet for all sessions, starting at 0. Every token counts, cached re-reads included, paid at the end of each turn.
+- Look: grain characters and fish, solid rods, dotted auras. The scene is 86 columns wide at most, so the sea stays small.
+- Avatars come from levels, never from tokens. Rods, buddies and upgrades cost tokens.
+- The sky follows the clock: weather changes every 4 minutes, the moon every 10. Only rain changes the game (fish bite faster).
+- Simulated pace with the panel open and no paydays: about 100 hours to own all 50 rods (`tools/pace.mjs`).
+- Not built yet: New Waters (rebirth), rod perks, more places to fish.

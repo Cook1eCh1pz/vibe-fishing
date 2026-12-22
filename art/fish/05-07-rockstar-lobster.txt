@@ -1,0 +1,39 @@
+name Rockstar Lobster
+about The job ad said rockstar. It read no further.
+color o #8a2430
+color r #e8473e
+color h #ff8f6e
+color s #b32f3c
+color k #17131f
+color w #ffffff
+color y #ffd24a
+color z #fff0a8
+color d #9a661c
+color l #6fd8ff
+anchor mouth 11,9
+frame idle
+.....dd.dd.dd.dd
+.....dy.yd.dy.yd
+.....dyyzd.dyyzd
+......dyd...dyd.
+oo....oroooooro.
+oro.oorhhrrrrrro
+orrosrrklkkkklko
+oorosrrkkkrrkkko
+orrosrrrrrrrrrso
+oro.osssswwwwso.
+oo...oooooooooo.
+.....o..o..o..o.
+frame idle2
+................
+.....dd.dd.dd.dd
+.....dy.yd.dy.yd
+.....dyyzd.dyyzd
+oo....oroooooro.
+oro.oorhhrrrrrro
+orrosrrklkkkklko
+oorosrrkkkrrkkko
+orrosrrrrrrrrrso
+oro.osssswwwwso.
+oo...oooooooooo.
+......o..o..o..o

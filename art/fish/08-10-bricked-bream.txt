@@ -1,0 +1,37 @@
+name Bricked Bream
+about Firmware update failed at 99%. Now it is a brick.
+color o #8a3626
+color r #c8553d
+color R #e88463
+color m #f0dcc0
+color e #2a1a1a
+color l #ff3b3b
+anchor mouth 17,7
+fx glitch every=4.8 shift=2
+fx pulse keys=l color=#2a1a1a every=1.8 power=0.9
+frame idle
+..........oo......
+........oorroo....
+......oommmmmmoo..
+o...oomRRRRmRRRRoo
+oo.orrmrrrrmreermo
+omommmmmmmmmmelmmo
+oRoRmRRRRmRRRRmRRo
+oo.omrrrrmrrrrmroo
+o...oommmmmmmmoo..
+......ooRRRmoo....
+........oooo......
+..................
+frame idle2
+..........oo......
+........oorroo....
+......oommmmmmoo..
+....oomRRRRmRRRRoo
+o..orrmrrrrmreermo
+ooommmmmmmmmmelmmo
+oooRmRRRRmRRRRmRRo
+o..omrrrrmrrrrmroo
+....oommmmmmmmoo..
+......ooRRRmoo....
+........oooo......
+..................

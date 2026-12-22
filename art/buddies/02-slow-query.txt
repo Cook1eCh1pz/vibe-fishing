@@ -1,0 +1,69 @@
+name Slow Query
+about Still loading. Has been since March.
+color o #8a6a2c
+color b #f3dc8f
+color c #fff5c8
+color e #3a2a35
+color S #f0a060
+color s #cf6f45
+color T #96433c
+color O #6e2f2f
+color i #b98a55
+color L #f0a276
+color t #d9784e
+color d #a8523b
+color r #7a3528
+anchor tip 0,1
+anchor reel 7,9
+frame idle
+............
+i...c.c.OOO.
+.i..o.oOSSsO
+..iobbbOSTSO
+...iebeOSSsO
+...oibbOsssO
+..LLLLLLLLLL
+..rtttttttdr
+...rddddddr.
+...rtttttdr.
+....rtttdr..
+....rrrrrr..
+frame idle2
+............
+i...........
+.i..c.c.OOO.
+..i.o.oOSSsO
+...ibbbOSTSO
+...oibeOSSsO
+..LLLLLLLLLL
+..rtttttttdr
+...rddddddrO
+...rtttttdr.
+....rtttdr..
+....rrrrrr..
+frame blink
+............
+i...c.c.OOO.
+.i..o.oOSSsO
+..iobbbOSTSO
+...ioboOSSsO
+...oibbOsssO
+..LLLLLLLLLL
+..rtttttttdr
+...rddddddr.
+...rtttttdr.
+....rtttdr..
+....rrrrrr..
+frame catch
+..ic...cOOO.
+..i.o.oOSSsO
+...ibbbOSTSO
+...iebeOSSsO
+...oibbOsssO
+...obbbOsssO
+..LLLLLLLLLL
+..rtttttttdr
+...rddddddr.
+...rtttttdr.
+....rtttdr..
+....rrrrrr..

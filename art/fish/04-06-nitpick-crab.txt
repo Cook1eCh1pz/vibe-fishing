@@ -1,0 +1,31 @@
+name Nitpick Crab
+about Approved, with 84 small comments
+color r #f0583f
+color h #ff9d6b
+color s #ad3350
+color g #ffd45a
+color c #a5ecf5
+color W #ffffff
+color k #a8703a
+color w #ffffff
+color e #26101c
+color m #5c1a30
+anchor mouth 6,6
+frame idle
+r.r........gg.
+rrr.......gWcg
+.r..w..w..gccg
+.r..e..e..kgg.
+.rrhhhrrrrk...
+..hhrrrrrrs...
+..rrrmmrrrs...
+.s.s.s.s.s.s..
+frame idle2
+rr.........gg.
+rrr.......gcWg
+.r..w..w..gccg
+.r..e..e..kgg.
+.rrhhhrrrrk...
+..hhrrrrrrs...
+..rrrmmrrrs...
+..s.s.s.s.s...

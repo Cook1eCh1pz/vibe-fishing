@@ -1,0 +1,30 @@
+name Ship-It Whale
+about It compiled once. Out it goes.
+color w #ffffff
+color W #c8d4ee
+color r #ff6b5a
+color c #9fe8ff
+color b #5a86d8
+color h #94bcf5
+color l #dbe6fa
+color t #3d5aa8
+color e #111a38
+anchor mouth 12,6
+frame idle
+........w.....
+.......wwW....
+......rrrrr...
+t.t....c.c....
+ttt..hhhbbbb..
+.tb.hhbbbbbbb.
+..bbbbbbbbebbb
+...lllllllll..
+frame idle2
+.......w......
+......wwW.....
+.....rrrrr....
+.......cc.....
+t.t..hhhbbbb..
+.tb.hhbbbbbbb.
+..bbbbbbbbebbb
+...lllllllll..

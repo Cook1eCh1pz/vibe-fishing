@@ -1,0 +1,32 @@
+name One-More-Fix Angler
+about It is 3 a.m. It has been 3 a.m. for hours.
+color k #7a86b0
+color y #ffe98a
+color Y #ffb84a
+color n #4f6aa0
+color h #7f9fd0
+color s #38487f
+color t #38487f
+color w #fff6e0
+color e #141226
+color m #1f1838
+color v #a87fc0
+anchor mouth 11,6
+frame idle
+......kkkkkk..
+.....k....yyy.
+t..hhhnn..yyy.
+tt.hnnnnnn.Y..
+.thnnnnwwnnn..
+ttnnnnnveewmw.
+t.nnnnnmmmmmm.
+...sssssswsws.
+frame idle2
+......kkkkkk..
+.....k....YYY.
+...hhhnn..YYY.
+tt.hnnnnnn.Y..
+.thnnnnwwnnn..
+ttnnnnnveewmw.
+..nnnnnmmmmmm.
+...sssssswsws.

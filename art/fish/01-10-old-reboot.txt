@@ -1,0 +1,24 @@
+name Old Reboot
+about Tried turning it off. Then on. Then off.
+color l #c79a6b
+color b #94674a
+color h #b98359
+color k #55505f
+color y #d9c48f
+color t #6f7f8f
+color e #23181d
+anchor mouth 9,4
+frame idle
+...lllll..
+...hbbby..
+t..hbbbb..
+tt.hbbbyb.
+ttbbbbebeb
+..kkk.kkkk
+frame idle2
+...lllll..
+...hbbby..
+...hbbbb..
+t..hbbbyb.
+ttbbbbebeb
+..kkk.kkkk

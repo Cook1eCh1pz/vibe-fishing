@@ -1,0 +1,40 @@
+name Fish Wearing A Smaller Fish
+about It's called fashion. The smaller fish is fine.
+color o #4a3894
+color P #b79cff
+color p #8f6fe8
+color s #6a4fc0
+color u #a0501e
+color a #ffa94d
+color e #e0782e
+color w #ffffff
+color k #12121a
+anchor mouth 19,7
+anchor hat 12,0
+fx sparks at=hat colors=#ffd257,#ffffff count=2 move=up life=2.2 reach=3
+frame idle
+.........uuuuuu.....
+......u.uaaaaaau....
+......uuaaaaawkau...
+......u.ueeeeeeu....
+.......ooooooooooo..
+o....ooPPPPPPPPPPPoo
+oo..oPPpppppppwwkppo
+opo.opppppppppwkkppo
+oppoppppppppppppkko.
+opo.osssssssssssso..
+oo...oossssssssoo...
+o......oooooooo.....
+frame idle2
+.........uuuuuu.....
+........uaaaaaau....
+......uuaaaaawkau...
+........ueeeeeeu....
+.......ooooooooooo..
+.....ooPPPPPPPPPPPoo
+o...oPPpppppppwwkppo
+oo..opppppppppwkkppo
+oppoppppppppppppkko.
+oo..osssssssssssso..
+o....oossssssssoo...
+.......oooooooo.....

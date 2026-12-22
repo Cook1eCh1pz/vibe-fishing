@@ -1,0 +1,47 @@
+name The Vibe Coder
+about Wrote this whole game. Has not read a line of it.
+color o #3d6a4a
+color b #7fcf8f
+color B #b6f0b8
+color s #4f9a68
+color f #d8f7c8
+color h #6a7090
+color H #ff5a8a
+color m #8f9ab5
+color n #c9d2e4
+color d #16202e
+color g #35d98a
+color p #ff7ab8
+color c #5ad8ff
+color w #ffffff
+color k #12121a
+anchor mouth 13,8
+anchor screen 17,6
+fx glow at=screen color=#35d98a size=2 power=0.3 every=3
+fx cycle keys=gpc every=3
+frame idle
+......................
+.....hhhhhh...........
+....hooooooh..........
+...hoBBBBBBoh.mmmmmmmm
+o..HBBbbbbbbo.mddddddm
+oo.HHbbbbwwkbomgggdddm
+oboHHbbbbwkkbomddppddm
+obbobbbbbbbbbomgdcccdm
+obobbbbbbbkkbomddddddm
+oo.osssssssfffmmmmmmmm
+o...oossssofnnnnnnnnnn
+......oooo..mmmmmmmmmm
+frame idle2
+......................
+.....hhhhhh...........
+....hooooooh..........
+...hoBBBBBBoh.mmmmmmmm
+...HBBbbbbbbo.mddddddm
+o..HHbbbbwwkbomgggdddm
+oooHHbbbbwkkbomddppddm
+obbobbbbbbbbbomgdcccdm
+ooobbbbbbbkkbomdggdddm
+o..osssssssfffmmmmmmmm
+....oossssofnnnnnnnnnn
+......oooo..mmmmmmmmmm

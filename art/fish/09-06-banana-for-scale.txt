@@ -1,0 +1,34 @@
+name Banana For Scale
+about Technically a fish. Included for scale.
+color o #9a7418
+color y #ffd94a
+color s #d9a82a
+color b #6b4a20
+color g #ff8a5a
+color u #b04a2a
+color c #4a8fe8
+color k #12121a
+anchor mouth 18,3
+fx glow color=#ffd94a size=1 power=0.3 every=4
+frame idle
+....................
+u..oo............bb.
+ugooyo.........oyyb.
+uggoyyo.......ooyyo.
+ugo.oyyoo...ooyykyo.
+uu...oyyyoooyyyykyo.
+.....oyyyccyyyyyko..
+......osyyyyyyyso...
+.......oosssssoo....
+.........ooooo......
+frame idle2
+....................
+...oo............bb.
+uuooyo.........oyyb.
+uggoyyo.......ooyyo.
+uuo.oyyoo...ooyykyo.
+.....oyyyoooyyyykyo.
+.....oyyyccyyyyyko..
+......osyyyyyyyso...
+.......oosssssoo....
+.........ooooo......

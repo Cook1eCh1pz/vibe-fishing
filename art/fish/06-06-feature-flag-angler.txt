@@ -1,0 +1,42 @@
+name Feature Flag Angler
+about That light is a feature flag. Leave it off.
+color o #4a3a7a
+color b #6e58a8
+color h #9a86d8
+color s #54428a
+color w #f0ecff
+color e #14101f
+color t #fff6dc
+color m #2a0f2a
+color l #6ff0ff
+color L #ffffff
+color f #4a3a7a
+anchor mouth 13,9
+anchor lure 13,3
+fx glow color=#6ff0ff at=lure size=2 power=0.5 every=2.4
+frame idle
+.........oooo.....
+........o....o....
+....ooooo...lll...
+...ohhhbboolLLLl..
+o.ohhbbbbbblLLLl..
+ooobbbbwwwbbllo...
+oboobbbwewbbbbo...
+obbbbbbwwwbbbbbo..
+oboobbbbbtmtmtmto.
+oo.obffbmmmmmmmo..
+...ossssmtmtmtmo..
+....oooooooooo....
+frame idle2
+.........oooo.....
+........o....o....
+....ooooo...lll...
+...ohhhbboolLLLl..
+..ohhbbbbbblLLLl..
+o.obbbbwwwbbllo...
+oooobbbwewbbbbo...
+obbbbbbwwwbbbbbo..
+oboobbbbbtmtmtmto.
+ob.obffbmmmmmmmo..
+oo.ossssmtmtmtmo..
+....oooooooooo....

@@ -1,0 +1,28 @@
+name Recursive Eel
+about To understand this eel, see: Recursive Eel
+color g #3fc9a0
+color h #a0f5c0
+color s #23848c
+color k #123c4a
+color e #0f2430
+color y #ffe066
+color w #ffffff
+anchor mouth 12,4
+frame idle
+...hhhhhgggg..
+.hhgyggygggggg
+hgg.....ggwegg
+gy......gggegg
+gg.......skkk.
+gys......ygg..
+.sggyggygggs..
+...ssssssss...
+frame idle2
+...hhhhhgggg..
+.hhggyggyggggg
+hyg.....ggwegg
+gg......gggegg
+gg.......skkk.
+ggs......ggg..
+.sgyggyggygs..
+...ssssssss...

@@ -1,0 +1,36 @@
+name The Last Commit
+about git commit -m "final". This time it's true.
+color o #8f9ab5
+color w #f4f6ff
+color c #17694a
+color G #5dffa0
+color k #12121a
+anchor mouth 21,6
+fx glow color=#35d98a size=2 power=0.3 every=4
+fx pulse keys=G color=#ffffff every=2 power=0.7
+frame idle
+......................
+.............oooooo...
+..........w.owwwwwwo..
+w......w..wowwwwwwwwo.
+.w..w..w..wowkkkwwwwwo
+..w.w..w..wowkGkwwwwwo
+...cGccGccGowkkkwwwwwo
+..w.w..w..wowwwwkwkwo.
+.w..w..w..w.owwwwwwo..
+w......w..w..oooooo...
+..........w...........
+......................
+frame idle2
+......................
+.............oooooo...
+..........w.owwwwwwo..
+.......w..wowwwwwwwwo.
+ww..w..w..wowkkkwwwwwo
+..w.w..w..wowkGkwwwwwo
+...cGccGccGowkkkwwwwwo
+..w.w..w..wowwwwkwkwo.
+ww..w..w..w.owwwwwwo..
+.......w..w..oooooo...
+..........w...........
+......................

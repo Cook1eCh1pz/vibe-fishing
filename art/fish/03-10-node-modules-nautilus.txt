@@ -1,0 +1,28 @@
+name Node Modules Nautilus
+about Heaviest object in the known sea
+color c #ffe3b0
+color h #fff6dc
+color r #d9603f
+color s #b0708a
+color t #6fc8c0
+color u #3f8f9c
+color e #1c2233
+anchor mouth 10,6
+frame idle
+...hhhhc....
+.hhrrrrcc...
+hhrccccrcc..
+hcrcrrcrcctt
+hcrcrccrtttt
+ccrccrrcttet
+.ccrccccuttt
+..ssssss.u.u
+frame idle2
+...hhhhc....
+.hhrrrrcc...
+hhrccccrcc..
+hcrcrrcrcctt
+hcrcrccrtttt
+ccrccrrcttet
+.ccrccccuttt
+..ssssss.uu.

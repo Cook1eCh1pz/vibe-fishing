@@ -1,0 +1,50 @@
+name Zombie Process
+about Exited three days ago. Refuses to be reaped.
+color o #453c7c
+color w #e9e6ff
+color h #fffdf0
+color s #b3abe8
+color k #241a40
+color p #ff86b0
+color r #c4477c
+anchor hand 10,7
+anchor hat 4,0
+frame idle
+...oooo.....
+.oohhwwoo...
+ohhwwwwwso..
+ohwkwwwkso..
+owwkwwwkso..
+owpwwkkwpo..
+owwwwwrwsooo
+owwwwwwwwwwo
+owwwwwwwsooo
+owwwwwwwso..
+owwowwowso..
+.oo.oo.oo...
+frame idle2
+............
+...oooo.....
+.oohhwwoo...
+ohhwwwwwso..
+ohwkwwwkso..
+owwkwwwkso..
+owpwwkkwpo..
+owwwwwrwsooo
+owwwwwwwwwwo
+owwwwwwwsooo
+owowwowwso..
+.o.oo.ooo...
+frame blink
+...oooo.....
+.oohhwwoo...
+ohhwwwwwso..
+ohwwwwwwso..
+owkkwwkkso..
+owpwwkkwpo..
+owwwwwrwsooo
+owwwwwwwwwwo
+owwwwwwwsooo
+owwwwwwwso..
+owwowwowso..
+.oo.oo.oo...

@@ -1,0 +1,24 @@
+name Shrimple Script
+about Yes, it really is that shrimple.
+color p #d98a76
+color h #f0b79c
+color s #b0625f
+color a #c98a86
+color l #b0625f
+color t #c0605e
+color e #2a1a26
+anchor mouth 8,2
+frame idle
+...hhpp..a
+.hpsppspa.
+.psppspepa
+pps.l.lpp.
+ps........
+.ttt......
+frame idle2
+...hhpp.a.
+.hpsppspa.
+.psppspepa
+pps..l.lp.
+ps........
+..tt......

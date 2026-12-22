@@ -1,0 +1,30 @@
+name Vibe Tuna
+about Never read the diff. Feels great about it.
+color p #ff8a6b
+color h #ffc78a
+color q #f0588a
+color v #9a48b8
+color t #7a3fb0
+color y #ffd45a
+color k #1c1530
+color w #7fe9ff
+color m #8a2a5a
+anchor mouth 11,5
+frame idle
+.....yyy....
+t...hhhppp..
+tt.hhpppppp.
+.ttpppkkkkkk
+.ttqqqqkwkkw
+tt.qqqqqqqmm
+t...vvvvvv..
+.....yy.....
+frame idle2
+....yyy.....
+....hhhppp..
+tt.hhpppppp.
+.ttpppkkkkkk
+.ttqqqqkwkkw
+tt.qqqqqqqmm
+....vvvvvv..
+....yy......

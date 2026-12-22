@@ -1,0 +1,25 @@
+name Boolean Bass
+about It bites or it does not. No third state.
+color r #ef5d5d
+color R #b03a5c
+color q #ff9b86
+color g #54cf7e
+color G #2f9270
+color l #aaf0a0
+color e #10262c
+color k #1c4a48
+anchor mouth 10,3
+frame idle
+...r.rg.g..
+r..qrrllgg.
+rrqrrrlggeg
+.rrrrrggggg
+rrRRRRGGkkk
+r...R.GGGG.
+frame idle2
+..r.r.g.g..
+...qrrllgg.
+rrqrrrlggeg
+.rrrrrggggg
+rrRRRRGGkkk
+....R.GGGG.

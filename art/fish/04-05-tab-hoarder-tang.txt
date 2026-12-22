@@ -1,0 +1,31 @@
+name Tab Hoarder Tang
+about 417 open tabs. One is playing music.
+color r #ff6b6b
+color y #ffd24d
+color g #62d98b
+color c #5fd0f0
+color b #3f6ff0
+color h #8ab4ff
+color s #2f46a8
+color t #ffd24d
+color e #0f1638
+color w #ffffff
+anchor mouth 13,5
+frame idle
+..rr.yy.gg.cc.
+..rrsyysggscc.
+t..hhhhhbbbb..
+tthhbbbbbbwebb
+.tbbbbbbbbeebb
+ttbbsssbbbbbbs
+t..sbbbbbbbs..
+.....ssssss...
+frame idle2
+.....yy.gg....
+..rrsyysggscc.
+...hhhhhbbbb..
+tthhbbbbbbwebb
+.tbbbbbbbbeebb
+ttbbsssbbbbbbs
+...sbbbbbbbs..
+.....ssssss...

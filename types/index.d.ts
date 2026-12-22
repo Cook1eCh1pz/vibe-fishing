@@ -9,19 +9,23 @@ export type Catch = {
 }
 
 export type Save = {
-  v: 1
+  v: 2
   wallet: number
-  /** Tokens earned from real work, ever. */
+  /** Tokens spent on real work in any session since the plugin was added. Only ever grows. */
   worked: number
   caught: number
-  /** How many rods are owned, always the cheapest ones first. */
+  /** From catching fish; unlocks avatars. */
+  xp: number
+  /** How many rods are owned, always the cheapest ones first; `rod` is the one in hand. */
   rods: number
   rod: number
-  character: number
+  avatar: number
+  buddies: number
+  buddy: number
   bait: number
   luck: number
-  buddy: number
   lastAt: number
+  buddyAt: number
   meteorUntil: number
   /** Meteors and good catches saved up while the panel was closed. */
   meteors: number
@@ -30,11 +34,11 @@ export type Save = {
   log: Catch[]
 }
 
-/** What the buttons under the scene need; the scene itself is repainted without a redraw. */
-export type Shop = { rod: string | null; bait: string; luck: string; buddy: string; canBuy: [boolean, boolean, boolean, boolean] }
+/** What the row of buttons shows. The pictures are repainted without a redraw. */
+export type Bar = { section: number | null; action: string | null; canAct: boolean }
 
 declare module 'claude-code' {
   interface PluginState {
-    'vibe-fishing': { isOpen: boolean; shop: Shaped<Shop> | null }
+    'vibe-fishing': { isOpen: boolean; bar: Shaped<Bar> }
   }
 }

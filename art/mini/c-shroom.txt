@@ -1,0 +1,54 @@
+name Log Shroom
+about Kept in the dark and fed on logs. Thriving.
+color o #361b55
+color c #9556cc
+color h #c78cf2
+color d #67389c
+color y #ffe89a
+color q #664458
+color f #f8e6c8
+color F #fff8dc
+color z #cda6ae
+color k #2a1838
+color p #ff8f98
+anchor hand 10,7
+anchor hat 5,0
+frame idle
+...oooooo...
+.oohhcyycoo.
+ohyyccyyccdo
+ocyyccccyydo
+oddddddddddo
+..qFkffkfq..
+..qFkffkfqqq
+..qpfkkfpffq
+..qfffffzqq.
+..qzffffzq..
+...qqqqqq...
+...qz..zq...
+frame idle2
+............
+...oooooo...
+.oohhcyycoo.
+ohyyccyyccdo
+ocyyccccyydo
+oddddddddddo
+..qFkffkfq..
+..qFkffkfqqq
+..qpfkkfpffq
+..qfffffzqq.
+...qqqqqq...
+...qz..zq...
+frame blink
+...oooooo...
+.oohhcyycoo.
+ohyyccyyccdo
+ocyyccccyydo
+oddddddddddo
+..qFfffffq..
+..qFkkfkkqqq
+..qpfkkfpffq
+..qfffffzqq.
+..qzffffzq..
+...qqqqqq...
+...qz..zq...

@@ -1,0 +1,36 @@
+name Pre-Revenue Narwhal
+about Worth a billion. Sells nothing. Has a great deck.
+color o #5a4a8c
+color b #a99be0
+color h #d6ccff
+color w #f6f0ff
+color y #ffe27a
+color g #e0a02c
+color e #1f1838
+color p #ff9fc0
+color m #1f1838
+color f #8272c4
+color l #d6ccff
+anchor mouth 13,7
+frame idle
+..............yy
+.oo.oo.......gy.
+obloblo.....yg..
+.obbbo.ooooogo..
+..obo.ohhhbbbbo.
+..obbohhbbbebbbo
+..obbbbbbbbebbbo
+...obbbbbbpbbmmo
+...oowwwwwwwwwo.
+.....ooooffooo..
+frame idle2
+..............yy
+.............gy.
+.oo.oo......yg..
+oblblooooooogo..
+..obo.ohhhbbbbo.
+..obbohhbbbebbbo
+..obbbbbbbbebbbo
+...obbbbbbpbbmmo
+...oowwwwwwwwwo.
+.....ooooffooo..

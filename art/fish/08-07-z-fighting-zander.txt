@@ -1,0 +1,36 @@
+name Z-Fighting Zander
+about Two fish, one coordinate. Neither will yield.
+color o #6f54a8
+color a #ff8a3d
+color b #3da5ff
+color w #ffffff
+color k #12121a
+anchor mouth 17,5
+fx glitch every=3.8 shift=2
+fx cycle keys=ab every=1.6
+frame idle
+.........oooo.....
+.......oobbbaoo...
+oo....obbaaabbbo..
+oao..oaaabbbwkabo.
+oaao.obbbaaawkbaao
+.oaaobaaabbbaaabbo
+.obboabbbaaawkbaao
+obbo.oaaabbbwkabo.
+obo..obbbaaabbbo..
+oo....oaabbbaao...
+.......ooaaaboo...
+.........oooo.....
+frame idle2
+.........oooo.....
+.......oobbbaoo...
+......obbaaabbbo..
+oo...oaaabbbwkabo.
+oaoo.obbbaaawkbaao
+.oaaobaaabbbaaabbo
+.obboabbbaaawkbaao
+oboo.oaaabbbwkabo.
+oo...obbbaaabbbo..
+......oaabbbaao...
+.......ooaaaboo...
+.........oooo.....

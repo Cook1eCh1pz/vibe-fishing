@@ -1,0 +1,47 @@
+name The Fisher Fish
+about It has been fishing for you this whole time.
+color o #963842
+color b #ff7f6a
+color B #ffb39c
+color s #cf574c
+color f #ffd08a
+color t #b9824a
+color n #8b96ad
+color r #ff4d4d
+color e #fbfbfb
+color w #ffffff
+color k #12121a
+anchor mouth 13,9
+anchor bob 20,8
+fx rings at=bob color=#bfe6ff every=3 size=3
+fx glow color=#ffb39c size=1 power=0.25 every=5
+frame idle
+...................t..
+..................t.n.
+.................t..n.
+.....oooooo.....t...n.
+...ooBBBBBBoo...t...n.
+o.oBBbbbbbbbbo.t....n.
+ooobbbbbbbwwkbot....r.
+obbbbbbbbbwkkbot....e.
+obbbbbbbbbbbbbft......
+obobbbbbbbbkkoft......
+oo.ossssssssso.t......
+o...oosssssoo.........
+......ooooo...........
+......................
+frame idle2
+...................t..
+..................t.n.
+.................t..n.
+.....oooooo.....t...n.
+...ooBBBBBBoo...t...n.
+..oBBbbbbbbbbo.t....n.
+o.obbbbbbbwwkbot....n.
+oobbbbbbbbwkkbot....r.
+obbbbbbbbbbbbbft....e.
+oobbbbbbbbbkkoft......
+o..ossssssssso.t......
+....oosssssoo.........
+......ooooo...........
+......................

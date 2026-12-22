@@ -1,0 +1,25 @@
+name Console Cod
+about Prints "here" and "here 2" when nervous.
+color t #7c7468
+color b #a89d88
+color h #cdc2a8
+color s #75697a
+color k #2b463f
+color g #74d98c
+color e #221d28
+color m #75697a
+anchor mouth 9,3
+frame idle
+..hhhhhh..
+t.gkkkkhb.
+ttkgkkkbeb
+ttgkkggbbb
+t.ssssssm.
+........m.
+frame idle2
+..hhhhhh..
+..gkkkkhb.
+ttkgkkkbeb
+ttgkkkkbbb
+..ssssssm.
+........m.

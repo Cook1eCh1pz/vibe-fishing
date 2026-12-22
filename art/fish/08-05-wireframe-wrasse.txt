@@ -1,0 +1,38 @@
+name Wireframe Wrasse
+about Art budget ran out at the gills.
+color g #3dff8f
+color o #8a3a1a
+color a #ff8a3d
+color A #ffbb70
+color s #cf5c2a
+color w #ffffff
+color k #12121a
+anchor mouth 17,6
+fx glitch every=4.6 shift=2
+fx pulse keys=g color=#eafff2 every=2.4 power=0.5
+frame idle
+........ggooo.....
+......gg.gAAAoo...
+g....g...gAAAAAo..
+gg..g.g..gaaawkao.
+g.gg...g.gaaawkaao
+g..ggggggaaaaaaaao
+g..g....ggaaaaaako
+g.gg...g.gssssssso
+gg..g.g..gsssssso.
+g....g...gssssso..
+......gg.gsssoo...
+........ggooo.....
+frame idle2
+........ggooo.....
+......gg.gAAAoo...
+.....g...gAAAAAo..
+g...g.g..gaaawkao.
+ggg....g.gaaawkaao
+g..ggggggaaaaaaaao
+g..g....ggaaaaaako
+ggg....g.gssssssso
+g...g.g..gsssssso.
+.....g...gssssso..
+......gg.gsssoo...
+........ggooo.....

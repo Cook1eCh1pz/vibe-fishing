@@ -1,0 +1,40 @@
+name Bootable Boot
+about A classic catch. Boots in under four seconds.
+color o #6b4226
+color b #a8703a
+color B #cf9550
+color s #7d4e2a
+color L #d9a869
+color t #8a8f9a
+color w #f0e0c0
+color e #ffffff
+color g #4dff88
+color k #12121a
+anchor mouth 15,9
+fx pulse keys=g color=#ffffff every=1.6 power=0.8
+frame idle
+...ooooooo......
+..oLLLLLLLo.....
+..obbbbbbbo.....
+..obBbgbbwo.....
+..obBbbbbbo.....
+..obbbbbbwooo...
+..obbbbbbbbbboo.
+..obbbbbbwbekBbo
+..ossssssssekbbo
+..osssssssskkkk.
+.otttttttttttto.
+.ooooo..ooooooo.
+frame idle2
+...ooooooo......
+..oLLLLLLLo.....
+..obbbbbbbo.....
+..obBbgbbwo.....
+..obBbbbbbo.....
+..obbbbbbwooo...
+..obbbbbbbbbboo.
+..obbbbbbwbekBbo
+..ossssssssekbbo
+..osssssssssssso
+.otttttttttttto.
+.ooooo..ooooooo.

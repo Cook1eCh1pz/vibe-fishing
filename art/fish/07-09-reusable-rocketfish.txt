@@ -1,0 +1,38 @@
+name Reusable Rocketfish
+about Lands upright nine times out of ten.
+color o #5a5a86
+color r #f0524a
+color w #f6f4ff
+color s #b8b8dc
+color b #5fd0ff
+color e #16182c
+color g #8a8ab0
+color f #ff8a2e
+color y #ffe07a
+color m #5a1a2a
+anchor mouth 15,6
+anchor jet 1,5
+fx cycle keys=fy every=0.4
+fx sparks colors=#ffb14a,#ffe9a0 at=jet move=out count=4 life=0.9 reach=4
+frame idle
+....oo............
+...orroo..........
+....orrroooooo....
+....owwwooowwroo..
+..fgowwobbbowrrro.
+fyygowwobebowrrrro
+fyygoswobebowrrmmo
+..fgosssooossrro..
+....orrroooooo....
+...oooo...........
+frame idle2
+....oo............
+...orroo..........
+....orrroooooo....
+....owwwooowwroo..
+.fygowwobbbowrrro.
+yyfgowwobebowrrrro
+.yfgoswobebowrrmmo
+..ygosssooossrro..
+....orrroooooo....
+...oooo...........

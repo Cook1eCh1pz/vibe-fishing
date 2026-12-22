@@ -1,0 +1,29 @@
+name Merge Mackerel
+about Two tails, one head, forty conflicts
+color g #4fcf8c
+color G #2f9a78
+color h #b0f5b0
+color b #4f9cff
+color B #3468c8
+color m #a678f0
+color M #d0b0ff
+color e #1a1238
+anchor mouth 11,4
+frame idle
+gG..........
+.Ghhgg......
+..gGggGMMm..
+...ggGgMmemm
+...bbBbmmmmm
+..bBbbBbmmm.
+.Bbbbb......
+bB..........
+frame idle2
+............
+gGhhgg......
+..gGggGMMm..
+...ggGgMmemm
+...bbBbmmmmm
+..bBbbBbmmm.
+bBbbbb......
+............

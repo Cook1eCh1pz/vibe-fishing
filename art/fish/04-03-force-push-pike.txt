@@ -1,0 +1,31 @@
+name Force-Push Pike
+about Overwrote the entire history of the river
+color g #6fae4f
+color h #b0d977
+color s #3f7460
+color y #e8e08a
+color t #3f7460
+color r #f0484a
+color R #a82a50
+color q #ff9a8a
+color w #fff0e0
+color e #142a24
+anchor mouth 7,5
+frame idle
+..........qr..
+..........rrr.
+..tt.....qRRrr
+t..hhhh.wrrrRr
+tthgyghgwrrrrr
+.tgyygegwrrrrR
+ttssssssyRRRR.
+t...ss........
+frame idle2
+..........qr..
+..........rrr.
+...tt....qRRrr
+...hhhh.wrrrRr
+tthgyghgwrrrrr
+.tgyygegwrrrrR
+ttssssssyRRRR.
+....ss........

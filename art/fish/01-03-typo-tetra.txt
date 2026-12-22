@@ -1,0 +1,24 @@
+name Typo Tetra
+about Did you mean: Tetra?
+color h #bccac0
+color t #7a8a86
+color b #93a79f
+color n #7fe0d6
+color s #647a86
+color e #1b2430
+color r #d9505a
+anchor mouth 8,2
+frame idle
+...bbb....
+t.hhbbbb..
+ttnnnnebb.
+t.ssssss..
+rr..rr..rr
+..rr..rr..
+frame idle2
+...bbb....
+..hhbbbb..
+ttnnnnebb.
+..ssssss..
+..rr..rr..
+rr..rr..rr

@@ -1,0 +1,26 @@
+name Async Anchovy
+about Promised to bite. Still pending.
+color t #2c8f9c
+color b #3fc1c4
+color h #9af0dc
+color s #2b7fa0
+color d #2c8f9c
+color w #ffffff
+color g #2b8aa0
+color e #10283a
+color k #17425a
+anchor mouth 9,4
+frame idle
+.....dd....
+t..hhhhbbb.
+ttbbbbbbbeb
+.tbwbwbgbbb
+tt.ssssskk.
+t......sss.
+frame idle2
+....dd.....
+...hhhhbbb.
+t.bbbbbbbeb
+ttbgbwbwbbb
+tt.ssssskk.
+.......sss.

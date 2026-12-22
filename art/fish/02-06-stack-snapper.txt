@@ -1,0 +1,26 @@
+name Stack Snapper
+about Last in, first out, always overflowing
+color t #b8326b
+color y #ffe05c
+color o #ffa13d
+color r #ff6a4d
+color p #ee4470
+color v #a93a92
+color w #fff6e0
+color e #2a1130
+color k #4a1540
+anchor mouth 10,3
+frame idle
+....yyyy...
+t..oooooo..
+tt.rrrrrwer
+.ttpppppppp
+tt.vvvvvkk.
+t...vvvvvv.
+frame idle2
+...yyyy....
+...oooooo..
+tt.rrrrrwer
+.ttpppppppp
+tt.vvvvvkk.
+....vvvvvv.

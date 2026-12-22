@@ -1,0 +1,44 @@
+name Tabs & Spaces
+about Tabs and spaces. At peace, finally.
+color o #9aa7c8
+color l #f4f6ff
+color r #ff8a4d
+color u #5d6fb8
+color d #2b3566
+color g #ffd257
+color w #ffffff
+color k #12121a
+anchor mouth 13,7
+anchor core 7,7
+fx orbit colors=#f4f6ff,#5d6fb8 count=2 at=core radius=9 tilt=1 every=8 trail=3
+fx glow color=#ffffff size=2 power=0.22 every=6
+frame idle
+....uooooo....
+...uolllloo...
+..udlllllrlo..
+.uddllkkllllo.
+uuddllkklllloo
+udgdllllllrllo
+uddddlllllrllo
+uddgdddddllllo
+uddgddddddlrlo
+uuddddwwddlloo
+.uddddwwddllo.
+..udgdddddlo..
+...uudddduo...
+....uuuuuo....
+frame idle2
+....uooooo....
+...uolllloo...
+..udllllrllo..
+.uddllkkllllo.
+uuddllkklllloo
+uddglllllllrlo
+uddddllllllrlo
+udgddddddllllo
+udgdddddddrllo
+uuddddwwddlloo
+.uddddwwddllo.
+..uddgddddlo..
+...uudddduo...
+....uuuuuo....

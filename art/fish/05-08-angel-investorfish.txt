@@ -1,0 +1,37 @@
+name Angel Investorfish
+about Will grant one wish for 12 percent equity.
+color o #2c6b4a
+color b #4fc47a
+color g #ffd24a
+color h #fff0a8
+color w #fffbe8
+color y #fff0a8
+color e #2a1a22
+color m #8a4a1c
+anchor mouth 13,7
+frame idle
+..oo.....yyyy...
+..obo...y....y..
+...obbo..yyyy...
+oo..obbboooo....
+obo.obgwhggwoo..
+obbobbgwhgweggo.
+.obbbbgwgggegggo
+obbobbgwggggmmo.
+obo.obgwggggoo..
+oo..obbboooo....
+...obbo.........
+..ooo...........
+frame idle2
+..oo............
+..obo....yyyy...
+...obbo.y....y..
+.oo.obbbooyyyo..
+.obo.bgwhggwoo..
+.obobbgwhgweggo.
+.obbbbgwgggegggo
+.obobbgwggggmmo.
+.oboobgwggggoo..
+.oo.obbboooo....
+...obbo.........
+..ooo...........

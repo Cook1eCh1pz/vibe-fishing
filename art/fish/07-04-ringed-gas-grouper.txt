@@ -1,0 +1,42 @@
+name Ringed Gas Grouper
+about Mostly gas. Wears the ring in meetings.
+color o #8a4a3a
+color h #ffe8b0
+color y #f5bd6e
+color a #e08a4e
+color b #b8603e
+color w #ffffff
+color e #2a1a2a
+color l #ff8f86
+color r #7f8fe0
+color R #c8d4ff
+anchor mouth 15,6
+anchor core 9,6
+fx shimmer keys=rR color=#ffffff every=2.6 width=4
+fx orbit colors=#e8e4ff at=core radius=10 tilt=0.5 count=1 trail=1 every=5
+frame idle
+......oooooo......
+....oohhhyyyoo....
+oo.ohhhyyyyyyyo...
+oyooaaaaaaawwwao..
+.oyoyyyyyyywweyo..
+rroyyyyyyyywweyorr
+rRooaaaaaaaaaalllr
+.rRRRyyyyyyyyRlRr.
+...rrRRRRRRRRRrr..
+....obbrrrrrrbo...
+.....oobbbbboo....
+.......ooooo......
+frame idle2
+......oooooo......
+....oohhhyyyoo....
+...ohhhyyyyyyyo...
+ooooaaaaaaawwwao..
+oyyoyyyyyyywweyo..
+rroyyyyyyyywweyorr
+rRooaaaaaaaaaalllr
+.rRRRyyyyyyyyRlRr.
+...rrRRRRRRRRRrr..
+....obbrrrrrrbo...
+.....oobbbbboo....
+.......ooooo......
