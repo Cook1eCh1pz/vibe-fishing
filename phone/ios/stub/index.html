@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<style>body{margin:0;height:100vh;background:#0b1030;color:#fff;font:800 20px ui-rounded;display:grid;place-content:center;text-align:center;gap:12px}button{font:inherit;padding:12px 24px}</style>
+<h1>Touch Bass (stub)</h1><p id="out">-</p><button id="connect">Connect Health</button><button id="cast">Cast</button>
+<script src="core.js"></script>
+<script>
+  const native = m => window.webkit?.messageHandlers?.tb?.postMessage(m)
+  let save = window.__TB_NATIVE__?.save ?? TouchBass.newSave(Date.now())
+  const keep = s => { save = s; native({ type: 'save', save }); show() }
+  const show = () => { const s = JSON.parse(save); out.textContent = `${s.steps} steps, ${s.kcal} kcal, ${s.min} min, ${s.bait} bait` }
+  window.TB = {
+    onHealth(days, status) { const r = JSON.parse(TouchBass.credit(save, days, Date.now())); keep(JSON.stringify(r.save)) },
+    onSave(s) { save = s; show() },
+  }
+  connect.onclick = () => native({ type: 'authorize' })
+  cast.onclick = () => { native({ type: 'haptic', style: 'medium' }); keep(JSON.stringify(JSON.parse(TouchBass.quickCast(save, Date.now(), 1)).save)) }
+  keep(save); native({ type: 'sync' })
+</script>
