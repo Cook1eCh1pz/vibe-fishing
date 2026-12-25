@@ -1,0 +1,22 @@
+name Leg Day Sock
+about .
+color o #4b5270
+color w #f2f4ff
+color s #c3c9e2
+color r #ff4d5e
+color g #9dbf5a
+color d #98a0c0
+anchor grip 6,6
+frame idle
+..oooooo....
+..orrrro....
+..owwwso....
+..orrrro....
+..owwwso.g..
+..owwwso..g.
+..owwwsoo.g.
+.owwwwwwso..
+.owwgwwwwso.
+.osswwwgddo.
+..osssdddo..
+...oooooo...

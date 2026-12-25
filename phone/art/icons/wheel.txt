@@ -1,0 +1,20 @@
+name wheel
+about .
+color o #173a44
+color c #35d0c8
+color l #c8fff8
+color d #1c8f92
+anchor grip 6,6
+frame idle
+...oooooo...
+.oollllccoo.
+.olocooco.o.
+olo.o..o.oco
+olco.oo.ocdo
+oco.olco.odo
+oco.ocdo.odo
+occo.oo.ocdo
+oco.o..o.odo
+.o.ocoodoco.
+.ooccddddoo.
+...oooooo...

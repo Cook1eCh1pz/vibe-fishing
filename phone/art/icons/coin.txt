@@ -1,0 +1,20 @@
+name coin
+about .
+color o #8a4b00
+color y #ffcc33
+color l #fff2a8
+color d #e89a16
+anchor grip 6,6
+frame idle
+...oooooo...
+.oolllllyoo.
+.olyyyyyydo.
+olyyyddyyydo
+olyyldyyyydo
+olyylyyyyydo
+olyylyyyyydo
+olyyldyyyydo
+oyyyyllyyddo
+.oyyyyyyddo.
+.oodddddoo..
+...oooooo...

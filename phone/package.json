@@ -1,0 +1,16 @@
+{
+  "name": "touch-bass",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test --experimental-strip-types --no-warnings 'tests/*.test.ts'",
+    "check": "tsc -p ."
+  },
+  "devDependencies": {
+    "@fontsource/lilita-one": "5.3.1",
+    "@types/node": "^22.0.0",
+    "esbuild": "0.28.2",
+    "typescript": "^5.9.0"
+  }
+}

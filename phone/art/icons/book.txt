@@ -1,0 +1,22 @@
+name book
+about .
+color o #3b2470
+color v #9b6bff
+color l #d6c2ff
+color d #6f3fd8
+color w #ffffff
+color y #ffc83d
+anchor grip 6,6
+frame idle
+.oooooooooo.
+ollvvvvvvvdo
+olvvvvvvvvdo
+olvvyyyvyvdo
+olvyyyyyyvdo
+olvyyyyyyvdo
+olvvyyyvyvdo
+olvvvvvvvvdo
+olvvvvvvvddo
+owwwwwwwwwwo
+oddddddddddo
+.oooooooooo.

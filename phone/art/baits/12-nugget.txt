@@ -1,0 +1,24 @@
+name Forbidden Nugget
+about .
+color o #5a2508
+color n #c8752a
+color l #efa650
+color d #8f4a16
+color e #ff3030
+color v #b44dff
+fx glow color=#b44dff size=2 power=0.55 every=2
+fx sparks colors=#b44dff,#ff7ad9 count=4 at=all move=up reach=5
+anchor grip 6,6
+frame idle
+.....v......
+..v.....v...
+....oooo....
+..oolnlnoo..
+.onlnnnnndo.
+.onnennendo.
+onnneennedo.
+onlnnnnnndov
+odnndnnlddo.
+.oddnnnddo..
+..oodddoo...
+v...ooo.....

@@ -1,0 +1,22 @@
+name Protein Shrimp
+about .
+color o #8c2f24
+color p #ff8a5c
+color l #ffc09a
+color s #e0603c
+color e #26161c
+color w #fff2e0
+anchor grip 6,6
+frame idle
+...o........
+..o..ooo....
+..o.opplo...
+...oopeppo..
+.w.opppppso.
+..wopposspo.
+......oolpo.
+.....opppso.
+....osslpo..
+..oopppso...
+.osspooo....
+.oo.oo......
