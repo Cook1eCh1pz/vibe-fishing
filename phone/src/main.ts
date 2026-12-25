@@ -197,7 +197,7 @@ function act(name: string, a = '', b = '') {
     case 'drop': return quietly(core.dropWorkout(s))
     case 'claim': return void claim()
     case 'paste': if (!claimText($<HTMLTextAreaElement>('paste').value)) toast('That has no steps, calories or minutes in it.', '#bf2f34'); return
-    case 'sync': return tell({ type: 'sync' })
+    case 'sync': return tell({ type: 'authorize' })
     case 'watch': return quietly(core.setWatch(s, !s.hasWatch, now()))
     case 'pick-rod': ui.rod = n; sound.tap(); return drawSheet(true)
     case 'pick-buddy': ui.buddy = n; sound.tap(); return drawSheet(true)
@@ -249,7 +249,7 @@ window.TB = {
 }
 
 drawHud(); drawControls(); drawFeed(); resize()
-if (!s.isOnboarded) openModal(welcome()); else if (native) tell({ type: 'sync' })
+if (!s.isOnboarded) openModal(welcome()); else if (native) tell({ type: 'authorize' }) // iOS asks only if it has no answer yet, say after its sheet was swiped away
 void navigator.storage?.persist?.()
 if ('serviceWorker' in navigator && location.protocol === 'https:') void navigator.serviceWorker.register('sw.js')
 requestAnimationFrame(frame)
