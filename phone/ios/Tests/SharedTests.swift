@@ -22,8 +22,6 @@ final class SaveStoreTests: XCTestCase {
         XCTAssertNil(store.save)
     }
 
-    func testNoteExpires() {
-    }
 
     func testFindsTheGroupASideloadSignerRenamed() {
         let plist = """
