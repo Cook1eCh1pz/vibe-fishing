@@ -94,6 +94,9 @@ with sync_playwright() as p:
     other = last.context.new_page(); other.goto(URL); other.wait_for_timeout(400); other.click('#tabs [data-do="tab:shop"]'); other.click('#sheet [data-do="shelf:luck"]'); other.click('[data-do=buy-luck]'); other.wait_for_timeout(500)
     luck = saved(other)['luck']; last.click('#tabs [data-do="tab:shop"]'); last.click('#sheet [data-do="shelf:luck"]'); last.click('[data-do=buy-luck]'); check('two open copies keep each other\'s purchases', saved(last)['luck'] == luck + 1 == late['luck'] + 2)
     last.context.close()
+    typing = open_game(browser, save={**late, 'place': 0}); typing.click('[data-do=fish]', force=True); typing.click('#tabs [data-do="tab:you"]'); typing.click('[data-do=import]'); typing.fill('#code', 'half a code'); later(typing, 10); typing.click('[data-do=load]')
+    check('a haul does not wipe a half-typed save code', typing.locator('#code').count() == 1 and typing.input_value('#code') == 'half a code')
+    typing.context.close()
     for name, size in {'se': (320, 568), 'mini': (375, 667), 'max': (440, 956)}.items():
         g = open_game(browser, size, save={**late, 'place': 0, 'rod': 3})
         shot(g, f'30-{name}')
