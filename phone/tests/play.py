@@ -105,7 +105,7 @@ with sync_playwright() as p:
             fps = g.evaluate("new Promise(r=>{let n=0,t=performance.now();const f=()=>{n++;performance.now()-t<2000?requestAnimationFrame(f):r(n/2)};f()})")
             check('smooth enough in the busiest place', fps > 40, f'{fps:.0f} frames a second')
         g.context.close()
-    last = open_game(browser, save={**late, 'ms': 1_500, 'bait': 'nugget', 'place': 0}); cast(last)
+    last = open_game(browser, save={**late, 'ms': 1_500, 'rod': 3, 'bait': 'nugget', 'place': 0}); cast(last)
     last.wait_for_function("/Move/.test(document.querySelector('.btn.cast').textContent)", timeout=20000)
     check('at 0:00 the button says to move, and one bait is gone', saved(last)['ms'] == 0 and saved(last)['bag']['nugget'] == 41, str(saved(last)['bag']))
     other = last.context.new_page(); other.goto(URL); other.wait_for_timeout(400); other.click('[data-do="tab:shop"]'); other.click('#sheet [data-do="shelf:luck"]'); other.click('[data-do=buy-luck]'); other.wait_for_timeout(500)
