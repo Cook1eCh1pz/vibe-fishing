@@ -24,7 +24,7 @@ struct DebugProbe: View {
 
     private var text: String {
         let store = SaveStore.shared
-        let wallet = store.save.flatMap { Core.bundled()?.widget($0, now: .now, width: 32, height: 32, seed: 1) }
+        let wallet = store.save.flatMap { Core.bundled()?.widget($0, now: .now, width: 32, height: 32) }
         return """
         {"status":"\(game.lastReading?.status.rawValue ?? "none")",\
         "days":\(DayMath.json(game.lastReading?.days ?? [:])),\
