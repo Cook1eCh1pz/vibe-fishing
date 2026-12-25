@@ -46,9 +46,49 @@ test('a timed workout pays by the clock, and Health does not pay for it again', 
   assert.deepEqual(core.credit(save, { [TODAY]: { steps: 3_200, kcal: 200, min: 20 } }, NOON).gained, { steps: 0, kcal: 0, min: 0 })
 })
 
-test('one day has a ceiling, so nobody is nudged to overdo it', () => {
-  const s = core.startWorkout(fresh(), 'gym', NOON - 11 * 3_600_000)
-  assert.equal(core.finishWorkout(s, NOON).gained.min, 240)
+test('a clock left running stops after three hours, and a day has a ceiling', () => {
+  assert.equal(core.finishWorkout(core.startWorkout(fresh(), 'gym', NOON - 11 * 3_600_000), NOON).gained.min, 180)
+  assert.equal(core.credit(fresh({ hasWatch: true }), { [TODAY]: { steps: 90_000, kcal: 9_000, min: 900 } }, NOON).gained.min, 240)
+})
+
+const MIN = 60_000
+test('Health seeing a timed workout before it is finished does not pay it twice', () => {
+  let s = core.credit(fresh({ hasWatch: true }), { [TODAY]: { steps: 0, kcal: 50, min: 10 } }, NOON).save
+  s = core.startWorkout(s, 'gym', NOON)
+  s = core.credit(s, { [TODAY]: { steps: 0, kcal: 200, min: 40 } }, NOON + 30 * MIN).save
+  assert.equal(core.finishWorkout(s, NOON + 30 * MIN).gained.min, 0)
+  assert.equal(s.total.min, 40)
+})
+test('a workout across midnight is split between the days', () => {
+  const night = new Date(2026, 11, 25, 23, 30).getTime(), end = night + 60 * MIN
+  const { save, gained } = core.finishWorkout(core.startWorkout(fresh({ hasWatch: true }), 'gym', night), end)
+  assert.equal(gained.min, 60)
+  assert.deepEqual([save.days['2026-12-25']!.min, save.days['2026-12-26']!.min], [30, 30])
+  assert.equal(core.credit(save, { '2026-12-25': { steps: 0, kcal: 0, min: 30 }, '2026-12-26': { steps: 0, kcal: 0, min: 30 } }, end).gained.min, 0)
+})
+test('without a Watch, gym and walking add up in either order', () => {
+  const walk = { [TODAY]: { steps: 5_000, kcal: 0, min: 0 } }, gym = (s: core.Save) => core.finishWorkout(core.startWorkout(s, 'gym', NOON), NOON + 60 * MIN).save
+  assert.equal(core.credit(gym(fresh()), walk, NOON + 61 * MIN).save.total.min, 110)
+  assert.equal(gym(core.credit(fresh(), walk, NOON).save).total.min, 110)
+  assert.equal(core.credit(gym(core.credit(fresh(), walk, NOON).save), walk, NOON + 61 * MIN).gained.min, 0)
+})
+test('the workout clock and the fishing clock never run together', () => {
+  const s = core.startWorkout(fresh({ ms: 1e6, bag: { worm: 5 } }), 'walk', NOON)
+  assert.equal(core.canCast(s), false)
+  assert.equal(core.quickCast(s, Math.random).ok, false)
+})
+test("yesterday's clipboard is not today's walk", () => {
+  const e = { steps: 8_123, kcal: 400, min: 30 }, once = core.creditPasted(fresh({ hasWatch: true }), e, NOON)!
+  assert.equal(once.gained.steps, 8_123)
+  assert.equal(core.creditPasted(once.save, e, NOON + 24 * 60 * MIN), null)
+  assert.equal(core.creditPasted(once.save, e, NOON + MIN)!.gained.steps, 0)
+  assert.equal(core.creditPasted(once.save, { ...e, steps: 300 }, NOON + 24 * 60 * MIN)!.gained.steps, 300)
+})
+test('Health pays from the day the game began, and switching the Watch setting does not reopen old days', () => {
+  const week = Object.fromEntries([19, 20, 21, 22, 23, 24, 25].map(d => [`2026-12-${d}`, { steps: 7_000, kcal: 300, min: 5 }]))
+  const s = core.credit(core.setWatch(fresh(), true, NOON), week, NOON)
+  assert.equal(s.gained.steps, 7_000)
+  assert.equal(core.credit(core.setWatch(s.save, false, NOON), week, NOON).gained.min, 65)
 })
 
 test('no exercise, no fishing', () => {
@@ -89,6 +129,7 @@ test('a broken save is refused or repaired, never trusted', () => {
   assert.equal(core.openSave(null), null)
   assert.equal(core.openSave({ v: 2 }), null)
   const s = core.openSave({ v: 1, rods: 999, rod: 999, coins: 'lots', place: 5, bait: 'plutonium', bag: { worm: -3 }, log: [1], dex: 4 })!
+  assert.equal(core.openSave({ v: 1, place: 9, total: { steps: 9e9 } })!.place, PLACES.length - 1)
   assert.deepEqual([s.rods, s.rod, s.coins, s.place, s.bait, s.bag, s.log], [RODS.length, RODS.length - 1, 0, 0, 'worm', {}, []])
 })
 test('a real save survives a round trip', () => {

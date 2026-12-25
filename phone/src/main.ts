@@ -135,7 +135,7 @@ function step(dt: number) {
   }
   if (phase.kind === 'charge') needle.style.left = `${chargeAt(phase.from) * 100}%`
   else if (phase.kind === 'fly' && t - phase.from >= FLY_MS) { sound.plop(); go({ kind: 'wait', isPerfect: phase.isPerfect, biteAt: t + core.biteMs(s, t, rng) }) }
-  else if (phase.kind === 'wait') { if (timeLeft() <= 0) { go({ kind: 'idle' }); toast('Time is up. Your line comes in.', '#1f9a63') } else if (t >= phase.biteAt) bite(phase.isPerfect) }
+  else if (phase.kind === 'wait') { if (timeLeft() <= 0) { settle(); go({ kind: 'idle' }); toast('Time is up. Your line comes in.', '#1f9a63') } else if (t >= phase.biteAt) bite(phase.isPerfect) }
   else if (phase.kind === 'bite' && t >= phase.until) escape('Too slow!')
   else if (phase.kind === 'reel') {
     // A fish on the hook when the time runs out may still be landed.
@@ -152,7 +152,7 @@ function step(dt: number) {
 
 let buf: Buf = newBuf(120, 260), image = new ImageData(buf.px, buf.w, buf.h), shore = 142
 function resize() {
-  const box = document.body.getBoundingClientRect(), dpr = Math.min(3, devicePixelRatio || 1), cell = Math.max(1, Math.round(box.width * dpr / 120)), W = Math.ceil(box.width * dpr / cell), H = Math.ceil(box.height * dpr / cell), css = box.height / H
+  const box = document.body.getBoundingClientRect(), dpr = Math.min(3, devicePixelRatio || 1), cell = Math.max(1, Math.round(box.width * dpr / 120)), W = Math.max(1, Math.ceil(box.width * dpr / cell)), H = Math.max(1, Math.ceil(box.height * dpr / cell)), css = box.height / H
   buf = newBuf(W, H); image = new ImageData(buf.px, W, H); scene.width = W; scene.height = H
   const hudEnd = hud.getBoundingClientRect().bottom / css, floor = controls.getBoundingClientRect().top / css
   // The rod needs about 62 rows above the dock, and the reel panel about 45 below it.
@@ -186,7 +186,7 @@ function drawHud() {
 let shownControls = '', shownTabs = ''
 function drawControls() {
   const left = core.baitLeft(s), isBusy = phase.kind !== 'idle' && phase.kind !== 'charge' && phase.kind !== 'reveal'
-  const text = s.ms <= 0 ? 'Move to fish' : left <= 0 ? 'Get bait' : isBusy ? 'Fishing' : 'CAST', does = s.ms <= 0 ? 'tab:move' : left <= 0 ? 'shelf:bait' : 'cast'
+  const text = s.workout ? 'Finish workout' : s.ms <= 0 ? 'Move to fish' : left <= 0 ? 'Get bait' : isBusy ? 'Fishing' : 'CAST', does = s.workout || s.ms <= 0 ? 'tab:move' : left <= 0 ? 'shelf:bait' : 'cast'
   const key = [s.bait, left, s.rod, text].join()
   if (key !== shownControls) {
     shownControls = key
@@ -220,7 +220,7 @@ function frame(at: number) {
   if (at - lastScene > 31 && page.hidden) { lastScene = at; paintScene(buf, { now: now(), shore, place: s.place, avatar: s.avatar, rod: s.rod, buddy: s.buddies ? s.buddy : null, act: actNow() }); scene.getContext('2d')!.putImageData(image, 0, 0) }
   drawHud()
   if (isDirty) { isDirty = false; drawControls() }
-  if (s.workout && ui.tab === 'move') { const clock = page.querySelector('[data-clock]'), pay = page.querySelector<HTMLElement>('[data-earn]'), text = core.clock(now() - s.workout.from); if (clock && clock.textContent !== text) { clock.textContent = text; const html = earned(core.workoutSoFar(s, now())); if (pay && pay.dataset.v !== html) { pay.dataset.v = html; pay.innerHTML = html; hydrate(pay) } } }
+  if (s.workout && ui.tab === 'move') { const clock = page.querySelector('[data-clock]'), pay = page.querySelector<HTMLElement>('[data-earn]'), text = core.clock(Math.min(core.WORKOUT_CAP * 60_000, now() - s.workout.from)); if (clock && clock.textContent !== text) { clock.textContent = text; const html = earned(core.workoutSoFar(s, now())); if (pay && pay.dataset.v !== html) { pay.dataset.v = html; pay.innerHTML = html; hydrate(pay) } } }
   animate(at)
 }
 
@@ -233,7 +233,8 @@ function gained(e: Effort, none: string) {
 function claimText(text: string): boolean {
   const e = readTotals(text)
   if (!e) return false
-  const r = core.credit(s, { [core.dayOf(now())]: e }, now())
+  const r = core.creditPasted(s, e, now())
+  if (!r) { toast('That is from an earlier day. Run the Shortcut again.', '#bf2f34'); return true }
   ui.isPasting = false; set(r.save); gained(r.gained, 'All of that is paid already. Go and move.'); drawSheet()
   return true
 }
@@ -245,7 +246,7 @@ async function claim() {
 const purchase = (next: Save, text: string) => { if (set(next)) { sound.buy(); buzz('success'); toast(text, '#1f9a63') } else { sound.nope(); buzz('error') } drawSheet() }
 const quietly = (next: Save) => { if (set(next)) sound.tap(); drawSheet() }
 function openTab(tab: Tab, shelf?: Shelf) {
-  if (phase.kind !== 'idle' && phase.kind !== 'wait') return
+  if ((phase.kind !== 'idle' && phase.kind !== 'wait') || (tab === ui.tab && !shelf)) return
   if (phase.kind === 'wait') go({ kind: 'idle' })
   settle(); ui.tab = tab; ui.rod = ui.buddy = null; if (shelf) ui.shelf = shelf
   isDirty = true; sound.tap(); drawSheet(true)
@@ -263,7 +264,7 @@ function act(name: string, a = '', b = '') {
     case 'claim': return void claim()
     case 'paste': if (!claimText($<HTMLTextAreaElement>('paste').value)) toast('That has no steps, calories or minutes in it.', '#bf2f34'); return
     case 'sync': return tell({ type: 'sync' })
-    case 'watch': return quietly(core.setFlags(s, { hasWatch: !s.hasWatch }))
+    case 'watch': return quietly(core.setWatch(s, !s.hasWatch, now()))
     case 'pick-rod': ui.rod = n; sound.tap(); return drawSheet(true)
     case 'pick-buddy': ui.buddy = n; sound.tap(); return drawSheet(true)
     case 'pick-fish': sound.tap(); return openModal(fishCard(s, n))
@@ -286,7 +287,7 @@ function act(name: string, a = '', b = '') {
       if (!next) return toast('That is not a save code', '#bf2f34')
       set({ ...next, rev: Math.max(next.rev, s.rev) + 1 }); setMuted(s.isMuted); modal.hidden = true; toast('Welcome back', '#1f9a63'); return drawSheet(true)
     }
-    case 'hello': set(core.setFlags(s, { hasWatch: a === 'yes', isOnboarded: true })); modal.hidden = true; sound.perfect(); if (native) tell({ type: 'authorize' }); return
+    case 'hello': set(core.setWatch(s, a === 'yes', now())); modal.hidden = true; sound.perfect(); if (native) tell({ type: 'authorize' }); return
     case 'close': modal.hidden = true; modal.innerHTML = ''; return
   }
 }
@@ -296,7 +297,7 @@ document.addEventListener('pointerdown', e => {
   wake()
   if ((e.target as Element).closest('[data-do=cast]')) { e.preventDefault(); charge() }
 })
-document.addEventListener('pointerup', () => { release(); isHeld = false })
+document.addEventListener('pointerup', () => { wake(); release(); isHeld = false })
 document.addEventListener('pointercancel', () => { release(); isHeld = false })
 touch.addEventListener('pointerdown', e => { e.preventDefault(); if (phase.kind === 'bite') hook(); isHeld = true })
 document.addEventListener('keydown', e => { if (e.code !== 'Space' || e.repeat || ui.tab !== 'fish' || !modal.hidden) return; e.preventDefault(); wake(); if (phase.kind === 'reveal') act('again'); else if (phase.kind === 'idle') charge(); else { hook(); isHeld = true } })
@@ -306,13 +307,17 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
 addEventListener('pagehide', flush)
 addEventListener('resize', resize)
 
+/** Another copy of the game moved on: the widget, or a second tab. */
+function adopt(next: Save) { s = next; unpaid = 0; isDirty = true; setMuted(s.isMuted); drawSheet() }
+addEventListener('storage', e => { const next = e.key === KEY ? parse(e.newValue) : null; if (next && next.rev > s.rev) adopt(next) })
+
 window.TB = {
   onHealth(days, status) {
     if (status === 'ok') { const r = core.credit(s, JSON.parse(days), now()); set(r.save); ui.health = `Last synced ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}.`; if (r.gained.steps || r.gained.kcal || r.gained.min) gained(r.gained, '') }
     else ui.health = status === 'denied' ? 'Nothing came back. Open Settings, Health, Data Access, Touch Bass, and turn everything on.' : 'This device has no Health data.'
     if (ui.tab === 'move') drawSheet()
   },
-  onSave(text) { const next = parse(text); if (next && next.rev > s.rev && phase.kind === 'idle') { s = next; isDirty = true; drawSheet() } },
+  onSave(text) { const next = parse(text); if (next && next.rev > s.rev) adopt(next) },
 }
 
 drawHud(); drawControls(); resize()

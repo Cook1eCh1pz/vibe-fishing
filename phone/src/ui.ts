@@ -44,10 +44,10 @@ function move(s: Save, ui: Ui, now: number) {
     <li>${icon('watch')}<span>1 minute of exercise is 1 minute of fishing. No exercise, no fishing.</span></li><li>${icon('coin')}<span>Fish pay coins. Spend them on luck and buddies.</span></li></ul></section>`].join('')
 }
 function workout(s: Save, now: number) {
-  if (!s.workout) return `<section class="card"><h2>Start a workout</h2><p>The clock keeps running with your phone locked. Come back and finish it to get paid.</p>
+  if (!s.workout) return `<section class="card"><h2>Start a workout</h2><p>The clock keeps running with your phone locked. Come back and finish it to get paid. It stops by itself after 3 hours.</p>
     <div class="kinds" style="margin-top:12px">${WORKOUTS.map(w => `<button data-do="start:${w.id}">${icon(w.icon)}${w.name}</button>`).join('')}</div></section>`
   const kind = WORKOUTS.find(w => w.id === s.workout!.id)!, did = core.workoutSoFar(s, now)
-  return `<section class="card running"><h2>${kind.name} in progress</h2><div class="big out" data-clock>${core.clock(now - s.workout.from)}</div>
+  return `<section class="card running"><h2>${kind.name} in progress</h2><div class="big out" data-clock>${core.clock(Math.min(core.WORKOUT_CAP * 60_000, now - s.workout.from))}</div>
     <div class="earn" data-earn>${earned(did)}</div><div class="stack">${btn('finish', 'Finish and get paid', 'wide')}${btn('drop', 'Throw it away', 'grey small wide')}</div></section>`
 }
 export const earned = (e: core.Effort) => `<span>${icon('watch')}${e.min} min</span><span>${icon('flame')}${short(e.kcal)}</span>${e.steps ? `<span>${icon('shoe')}${short(e.steps)}</span>` : ''}`
@@ -131,7 +131,7 @@ function you(s: Save, ui: Ui) {
     <h2 class="out">Places</h2><p class="muted">Walk further, fish further. Lifetime steps open these, so spending never closes one.</p>${PLACES.map((p, i) => { const isOpen = core.placeOpen(i, s.total.steps); return `<section class="card spot ${isOpen ? '' : 'is-shut'}"><canvas data-place="${i}"></canvas><div><h2>${p.name}</h2><p>${isOpen ? p.about : `Opens at ${short(p.steps)} steps`}</p>${p.tiers.length ? `<div class="chips" style="margin-bottom:0">${p.tiers.map(t => `<span class="chip" style="--c:${tierColor(t)}">${tier(t).name} x${p.times}</span>`).join('')}</div>` : ''}</div>${i === s.place ? '<span class="tag" style="--c:#3ddc62">Here</span>' : isOpen ? btn(`place:${i}`, 'Go', 'blue small') : ''}</section>` }).join('')}
     <h2 class="out">Avatars</h2><div class="grid">${AVATARS.map((a, i) => { const need = core.avatarLevel(i), isLocked = level < need; return tile(`avatar:${i}`, `avatar:${i}`, '#ffc62e', isLocked, i === s.avatar, i === s.avatar ? 'You' : '', a.name, isLocked ? `Lv ${need}` : '') }).join('')}</div>
     <h2 class="out">Settings</h2><section class="card stack"><button class="switch" role="switch" aria-checked="${!s.isMuted}" data-do="mute"><b>Sound</b></button>
-    ${native || ui.isStandalone ? '' : `<p><b>Put it on your Home Screen.</b> In Safari tap Share, then Add to Home Screen. It opens full screen and works offline.</p>`}
+    ${native || ui.isStandalone ? '' : `<p><b>Put it on your Home Screen.</b> In Safari tap Share, then Add to Home Screen. It opens full screen and works offline. That copy starts empty, so press Copy save here first and Load save there.</p>`}
     <p>Your game lives only on this phone. A save code moves it to another one.</p><div class="buys">${btn('export', 'Copy save', 'blue small')}${btn('import', 'Load save', 'grey small')}</div></section>`
 }
 const rank = (s: Save, id: string) => (s.goals.includes(id) ? 2 : core.isGoalReady(s, GOALS.find(g => g.id === id)!) ? 0 : 1)

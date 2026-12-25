@@ -23,10 +23,17 @@ export type Save = {
   total: Effort
   /** How much of each day has been paid out already. Syncing twice pays once. */
   days: Days
+  /** Timed workouts with no steps in them, by day. A phone alone cannot see these, so they come on top of its walking. */
+  still: Days
+  /** Health pays from this day on: when the game began, or the Watch setting last changed. */
+  since: string
+  /** The last totals pasted from the Shortcut, so yesterday's clipboard is not paid as today. */
+  pasted: { day: string; effort: Effort } | null
   hasWatch: boolean
   isOnboarded: boolean
   isMuted: boolean
-  workout: { id: WorkoutId; from: number } | null
+  /** `base` is what the day had already paid when the clock started. */
+  workout: { id: WorkoutId; from: number; base: Effort } | null
   rods: number
   rod: number
   avatar: number
@@ -47,6 +54,8 @@ export type Save = {
 }
 
 const DAY_CAP: Effort = { steps: 40_000, kcal: 2_500, min: 240 }
+/** A forgotten clock stops here. */
+export const WORKOUT_CAP = 180
 const DAYS_KEPT = 30
 const LAST_TIER = 15
 const BASE_VALUE = 10
@@ -56,7 +65,7 @@ export const QUICK_CAST_MS = 60_000
 const NONE: Effort = { steps: 0, kcal: 0, min: 0 }
 
 export const newSave = (): Save => ({
-  v: 1, rev: 1, steps: 0, kcal: 0, ms: 3 * 60_000, coins: 0, total: NONE, days: {}, hasWatch: false, isOnboarded: false, isMuted: false, workout: null,
+  v: 1, rev: 1, steps: 0, kcal: 0, ms: 3 * 60_000, coins: 0, total: NONE, days: {}, still: {}, since: '', pasted: null, hasWatch: false, isOnboarded: false, isMuted: false, workout: null,
   rods: 1, rod: 0, avatar: 0, buddies: 0, buddy: 0, buddyMs: 0, luck: 0, bait: 'worm', bag: { worm: 10 }, place: 0,
   xp: 0, caught: 0, perfects: 0, dex: {}, best: {}, log: [], goals: [],
 })
@@ -72,13 +81,14 @@ export function openSave(stored: unknown): Save | null {
   const s = stored as Partial<Save>, fresh = newSave()
   const rods = Math.max(1, int(s.rods, 1, RODS.length)), buddies = int(s.buddies, 0, BUDDIES.length), total = effort(s.total)
   const isCatch = (c: unknown): c is Catch => typeof c === 'object' && c !== null && typeof (c as Catch).name === 'string' && typeof (c as Catch).tier === 'number' && typeof (c as Catch).value === 'number'
-  const workout = s.workout && WORKOUTS.some(w => w.id === s.workout!.id) && typeof s.workout.from === 'number' ? { id: s.workout.id, from: s.workout.from } : null
+  const workout = s.workout && WORKOUTS.some(w => w.id === s.workout!.id) && typeof s.workout.from === 'number' ? { id: s.workout.id, from: s.workout.from, base: effort(s.workout.base) } : null
+  const place = int(s.place, 0, PLACES.length - 1), days = (v: unknown): Days => Object.fromEntries(Object.entries(typeof v === 'object' && v ? v : {}).filter(([k]) => isDay(k)).map(([k, e]) => [k, effort(e)]))
   return {
     v: 1, rev: int(s.rev, 1), steps: int(s.steps, 0), kcal: int(s.kcal, 0), ms: num(s.ms, 0), coins: int(s.coins, 0), total,
-    days: Object.fromEntries(Object.entries(typeof s.days === 'object' && s.days ? s.days : {}).filter(([k]) => isDay(k)).map(([k, v]) => [k, effort(v)])),
+    days: days(s.days), still: days(s.still), since: typeof s.since === 'string' ? s.since : '', pasted: s.pasted && isDay(s.pasted.day) ? { day: s.pasted.day, effort: effort(s.pasted.effort) } : null,
     hasWatch: s.hasWatch === true, isOnboarded: s.isOnboarded === true, isMuted: s.isMuted === true, workout,
     rods, rod: int(s.rod, 0, rods - 1), avatar: int(s.avatar, 0, AVATARS.length - 1), buddies, buddy: int(s.buddy, 0, Math.max(0, buddies - 1)), buddyMs: num(s.buddyMs, 0), luck: int(s.luck, 0, 500),
-    bait: BAITS.some(b => b.id === s.bait) ? s.bait! : fresh.bait, bag: counts(s.bag), place: placeOpen(int(s.place, 0, PLACES.length - 1), total.steps) ? int(s.place, 0) : 0,
+    bait: BAITS.some(b => b.id === s.bait) ? s.bait! : fresh.bait, bag: counts(s.bag), place: placeOpen(place, total.steps) ? place : 0,
     xp: int(s.xp, 0), caught: int(s.caught, 0), perfects: int(s.perfects, 0), dex: counts(s.dex), best: counts(s.best),
     log: Array.isArray(s.log) ? s.log.filter(isCatch).slice(0, 12) : [], goals: Array.isArray(s.goals) ? s.goals.filter(g => typeof g === 'string') : [],
   }
@@ -91,48 +101,55 @@ const isDay = (k: string) => /^\d{4}-\d{2}-\d{2}$/.test(k)
 export const dayOf = (now: number) => { const d = new Date(now); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }
 
 /** An iPhone alone records few exercise minutes, so without a Watch 100 steps count as a minute's walk. */
-function fillIn(e: Effort, hasWatch: boolean): Effort {
-  return hasWatch ? e : { steps: e.steps, kcal: Math.max(e.kcal, Math.floor(e.steps * 0.04)), min: Math.max(e.min, Math.floor(e.steps / 100)) }
+function seen(e: Effort, still: Effort, hasWatch: boolean): Effort {
+  return hasWatch ? e : { steps: e.steps, kcal: Math.max(e.kcal, Math.floor(e.steps * 0.04) + still.kcal), min: Math.max(e.min, Math.floor(e.steps / 100) + still.min) }
 }
 const cap = (e: Effort): Effort => ({ steps: Math.min(DAY_CAP.steps, Math.floor(e.steps)), kcal: Math.min(DAY_CAP.kcal, Math.floor(e.kcal)), min: Math.min(DAY_CAP.min, Math.floor(e.min)) })
+const add = (a: Effort, b: Effort): Effort => ({ steps: a.steps + b.steps, kcal: a.kcal + b.kcal, min: a.min + b.min })
+const recent = (days: Days): Days => Object.fromEntries(Object.entries(days).sort(([a], [b]) => (a < b ? 1 : -1)).slice(0, DAYS_KEPT))
 
-function pay(s: Save, days: Days): { save: Save; gained: Effort } {
+/** Brings each day up to its total. A day never pays twice for the same step, and never takes anything back. */
+function pay(s: Save, totals: Days): { save: Save; gained: Effort } {
   const gained = { ...NONE }, ledger = { ...s.days }
-  for (const [day, now] of Object.entries(days)) {
-    const paid = ledger[day] ?? NONE, next = { ...paid }
+  for (const [day, total] of Object.entries(totals)) {
+    const paid = ledger[day] ?? NONE, next = { ...paid }, now = cap(total)
     for (const k of ['steps', 'kcal', 'min'] as const) if (now[k] > paid[k]) { gained[k] += now[k] - paid[k]; next[k] = now[k] }
     ledger[day] = next
   }
   if (!gained.steps && !gained.kcal && !gained.min) return { save: s, gained }
-  const kept = Object.fromEntries(Object.entries(ledger).sort(([a], [b]) => (a < b ? 1 : -1)).slice(0, DAYS_KEPT))
-  return {
-    gained,
-    save: change(s, {
-      steps: s.steps + gained.steps, kcal: s.kcal + gained.kcal, ms: s.ms + gained.min * 60_000, days: kept,
-      total: { steps: s.total.steps + gained.steps, kcal: s.total.kcal + gained.kcal, min: s.total.min + gained.min },
-    }),
-  }
+  return { gained, save: change(s, { steps: s.steps + gained.steps, kcal: s.kcal + gained.kcal, ms: s.ms + gained.min * 60_000, days: recent(ledger), total: add(s.total, gained) }) }
 }
 
 /** Pays out day totals from Health. Only what a day has beyond its last sync counts, so it is safe to repeat. */
 export function credit(s: Save, days: Days, now: number): { save: Save; gained: Effort } {
   const today = dayOf(now), oldest = dayOf(now - (DAYS_KEPT - 2) * 86_400_000)
-  const known = Object.entries(days).filter(([k]) => isDay(k) && k <= today && k >= oldest).map(([k, v]) => [k, cap(fillIn(effort(v), s.hasWatch))] as const)
-  return pay(s, Object.fromEntries(known))
+  const known = Object.entries(days).filter(([k]) => isDay(k) && k <= today && k >= oldest && k >= s.since)
+  return pay(s, Object.fromEntries(known.map(([k, v]) => [k, seen(effort(v), s.still[k] ?? NONE, s.hasWatch)])))
 }
+/** Pays out today's totals from the Shortcut. Null when they are an older day's, still on the clipboard. */
+export function creditPasted(s: Save, e: Effort, now: number): { save: Save; gained: Effort } | null {
+  const day = dayOf(now), old = s.pasted
+  if (old && old.day !== day && old.effort.steps === e.steps && old.effort.kcal === e.kcal && old.effort.min === e.min) return null
+  const r = credit(s, { [day]: e }, now)
+  return { ...r, save: change(r.save, { pasted: { day, effort: e } }) }
+}
+/** Starts the game, or changes how minutes are counted. Either way earlier days stay as they were paid. */
+export const setWatch = (s: Save, hasWatch: boolean, now: number): Save => change(s, { hasWatch, since: dayOf(now), isOnboarded: true })
 
-export const startWorkout = (s: Save, id: WorkoutId, now: number): Save => change(s, { workout: { id, from: now } })
+export const startWorkout = (s: Save, id: WorkoutId, now: number): Save => change(s, { workout: { id, from: now, base: s.days[dayOf(now)] ?? NONE } })
 export const dropWorkout = (s: Save): Save => change(s, { workout: null })
-export function workoutSoFar(s: Save, now: number): Effort {
-  if (!s.workout) return NONE
-  const { id, from } = s.workout, kind = WORKOUTS.find(w => w.id === id)!, min = Math.min(DAY_CAP.min, Math.max(0, now - from) / 60_000)
-  return { min: Math.floor(min), kcal: Math.floor(min * kind.kcal), steps: Math.floor(min * kind.steps) }
-}
-/** Ends the timed workout and adds it to today, on top of whatever today already paid. */
+const effortOf = (id: WorkoutId, ms: number): Effort => { const kind = WORKOUTS.find(w => w.id === id)!, min = Math.max(0, ms) / 60_000; return { min: Math.floor(min), kcal: Math.floor(min * kind.kcal), steps: Math.floor(min * kind.steps) } }
+export const workoutSoFar = (s: Save, now: number): Effort => (s.workout ? effortOf(s.workout.id, Math.min(WORKOUT_CAP * 60_000, now - s.workout.from)) : NONE)
+/** Ends the timed workout. It adds to what its day had paid when it began, so Health seeing it too changes nothing. */
 export function finishWorkout(s: Save, now: number): { save: Save; gained: Effort } {
-  const did = workoutSoFar(s, now), day = dayOf(now), paid = s.days[day] ?? NONE
-  const total = { steps: paid.steps + did.steps, kcal: paid.kcal + did.kcal, min: paid.min + did.min }
-  return pay(dropWorkout(s), { [day]: cap(total) })
+  if (!s.workout) return { save: s, gained: NONE }
+  const { id, from, base } = s.workout, to = Math.min(now, from + WORKOUT_CAP * 60_000), first = dayOf(from), last = dayOf(to)
+  const midnight = new Date(to).setHours(0, 0, 0, 0), all = effortOf(id, to - from), late = first === last ? NONE : effortOf(id, to - midnight)
+  const parts: [string, Effort, Effort][] = [[first, base, { steps: all.steps - late.steps, kcal: all.kcal - late.kcal, min: all.min - late.min }]]
+  if (first !== last) parts.push([last, NONE, late])
+  const isStill = WORKOUTS.find(w => w.id === id)!.steps === 0, still = { ...s.still }
+  if (isStill) for (const [day, , did] of parts) still[day] = add(still[day] ?? NONE, did)
+  return pay(change(s, { workout: null, still: recent(still) }), Object.fromEntries(parts.map(([day, was, did]) => [day, add(was, did)])))
 }
 
 // --- Prices ---
@@ -164,7 +181,7 @@ export const useBait = (s: Save, id: string): Save => change(s, { bait: baitOf(i
 export const wearAvatar = (s: Save, i: number): Save => (i < AVATARS.length && levelOf(s.xp) >= avatarLevel(i) ? change(s, { avatar: i }) : s)
 export const placeOpen = (i: number, lifetimeSteps: number) => i < PLACES.length && lifetimeSteps >= PLACES[i]!.steps
 export const goTo = (s: Save, i: number): Save => (placeOpen(i, s.total.steps) ? change(s, { place: i }) : s)
-export const setFlags = (s: Save, flags: Partial<Pick<Save, 'hasWatch' | 'isMuted' | 'isOnboarded'>>): Save => change(s, flags)
+export const setFlags = (s: Save, flags: Partial<Pick<Save, 'isMuted'>>): Save => change(s, flags)
 
 export const isGoalReady = (s: Save, g: Goal) => !s.goals.includes(g.id) && g.have(s) >= g.need
 export const claimGoal = (s: Save, id: string): Save => {
@@ -224,7 +241,8 @@ export const land = (s: Save, c: Catch): Save => change(s, {
 /** A second fish from the rod's perk, or null. */
 export const rollDouble = (s: Save, rng: Rng): Catch | null => (rng() < perk(s, 'double') ? rollCatch(s, rng, { noJunk: true }) : null)
 
-export const canCast = (s: Save) => s.ms > 0 && baitLeft(s) > 0
+/** The workout clock and the fishing clock never run together, or one would pay for the other. */
+export const canCast = (s: Save) => s.ms > 0 && baitLeft(s) > 0 && !s.workout
 /** Puts the bait on the hook. The rod's perk may hand it back. */
 export function castOff(s: Save, isPerfect: boolean, rng: Rng): Save {
   const isFree = baitOf(s.bait).steps === 0 || rng() < perk(s, 'saver')
@@ -245,6 +263,7 @@ export function buddyFish(s: Save, ms: number, rng: Rng): { save: Save; caught: 
 export type QuickCast = { save: Save; ok: boolean; reason: string | null; catch: Catch | null }
 /** One tap from the Home Screen: a minute of fishing time and one bait, with no reeling to get wrong. */
 export function quickCast(s: Save, rng: Rng): QuickCast {
+  if (s.workout) return { save: s, ok: false, reason: 'Finish your workout first', catch: null }
   if (s.ms < QUICK_CAST_MS) return { save: s, ok: false, reason: 'Move to earn fishing time', catch: null }
   if (baitLeft(s) <= 0) return { save: s, ok: false, reason: 'Out of bait', catch: null }
   const cast = spendTime(castOff(s, false, rng), QUICK_CAST_MS)

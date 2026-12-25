@@ -3,7 +3,7 @@ import * as core from '../src/core.ts'
 import { BAITS, GOALS, PLACES } from '../src/data.ts'
 const [steps = 7_500, kcal = 380, min = 30] = process.argv.slice(2).map(Number)
 const rng = core.seeded(5), start = new Date(2026, 0, 1, 20).getTime()
-let s = core.setFlags(core.newSave(), { hasWatch: true })
+let s = core.setWatch(core.newSave(), true, start)
 for (let d = 1; d <= 365; d++) {
   const now = start + d * 86_400_000, f = 0.5 + rng(), isRest = d % 7 === 0
   s = core.credit(s, { [core.dayOf(now)]: { steps: Math.round(steps * f), kcal: Math.round(kcal * f), min: isRest ? 0 : Math.round(min * f * 7 / 6) } }, now).save
