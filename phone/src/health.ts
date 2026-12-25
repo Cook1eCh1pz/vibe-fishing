@@ -27,7 +27,7 @@ export function readTotals(text: string): Effort | null {
 }
 
 type Native = { save: string | null; version: string }
-type Message = { type: 'save'; save: string } | { type: 'sync' | 'authorize' } | { type: 'haptic'; style: Haptic }
+type Message = { type: 'save'; save: string } | { type: 'authorize' } | { type: 'haptic'; style: Haptic }
 export type Haptic = 'light' | 'medium' | 'heavy' | 'success' | 'error'
 declare global {
   interface Window {

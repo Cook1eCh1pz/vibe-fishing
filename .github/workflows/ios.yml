@@ -55,6 +55,12 @@ jobs:
             -derivedDataPath build/dd -resultBundlePath "build/$RESULT.xcresult" -only-testing:"$ONLY" | tee "build/$RESULT.log" \
             | grep -vE "^\s*(/Applications|cd |export |builtin)" | tail -400
         env: { RESULT: unit, ONLY: TouchBassTests }
+      # Health's permission sheet comes from another process, and it can open empty until that has run once.
+      - name: Wake Apple Health
+        run: |
+          xcrun simctl launch "$SIM" com.apple.Health || true
+          sleep 25
+          xcrun simctl terminate "$SIM" com.apple.Health || true
       - name: Apple Health reaches the page
         run: *run-tests
         env: { RESULT: health, ONLY: TouchBassUITests/HealthTests }
@@ -86,7 +92,7 @@ jobs:
             node -e '
               const fs = require("fs"), [dir, to] = process.argv.slice(1)
               for (const t of JSON.parse(fs.readFileSync(dir + "/manifest.json"))) for (const a of t.attachments)
-                fs.copyFileSync(dir + "/" + a.exportedFileName, to + "/" + a.suggestedHumanReadableName.replace(/_\d+_[0-9A-F-]{36}/, ""))' "$out" build/shots
+                fs.copyFileSync(dir + "/" + a.exportedFileName, to + "/" + a.suggestedHumanReadableName.replace(/_\d+_[0-9A-F-]{36}/, "").replace(/[^\w.-]+/g, "-"))' "$out" build/shots
           done
           ls -la build/shots
           # Small copies in the log, for reading a run from a phone or through a proxy that blocks artifact storage.

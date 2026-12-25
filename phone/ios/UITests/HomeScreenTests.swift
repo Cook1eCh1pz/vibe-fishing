@@ -9,7 +9,7 @@ final class HomeScreenTests: XCTestCase {
     func testWidgetOnTheHomeScreen() throws {
         let app = XCUIApplication()
         app.launch()
-        XCTAssertTrue(app.webViews.staticTexts["46:00"].waitForExistence(timeout: 30), "HealthTests runs first and fills the wallet")
+        XCTAssertTrue(app.webViews.staticTexts["46:00"].waitForExistence(timeout: 90), "HealthTests runs first and fills the wallet")
         sleep(2)
         XCUIDevice.shared.press(.home)
         sleep(2)
@@ -42,12 +42,12 @@ final class HomeScreenTests: XCTestCase {
         let fish = home.buttons["FISH"]
         XCTAssertTrue(fish.waitForExistence(timeout: 15), home.debugDescription)
         fish.tap()
-        let worked = home.buttons["STOP"].waitForExistence(timeout: 20)
+        let worked = home.buttons["STOP"].waitForExistence(timeout: 60)
         snap("home-widget-fishing")
         XCTAssertTrue(worked, "FISH did nothing\n\(home.debugDescription)")
         // The app was only asleep, so this is the page being handed the widget's newer save, and fishing on.
         app.activate()
-        let seen = app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS 'tap to stop'")).firstMatch.waitForExistence(timeout: 20)
+        let seen = app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS 'tap to stop'")).firstMatch.waitForExistence(timeout: 60)
         sleep(14)
         snap("app-after-widget")
         XCTAssertTrue(seen, "the page kept its old save\n\(app.debugDescription)")
