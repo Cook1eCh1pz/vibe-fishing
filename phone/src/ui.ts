@@ -3,7 +3,7 @@ import { AVATARS, BUDDIES, RODS } from '../../hooks/art-data.ts'
 import { DEX, TIERS, tier } from '../../hooks/fish.ts'
 import { pic } from './art.ts'
 import * as core from './core.ts'
-import type { Save } from './core.ts'
+import type { Bite, Save } from './core.ts'
 import { BAITS, GOALS, PLACES, WORKOUTS, baitOf, perkOf } from './data.ts'
 import type { Bait } from './data.ts'
 import { native } from './health.ts'
@@ -41,7 +41,7 @@ const wallet = (s: Save) => `<div class="wallet">${pills(s).map(([, i, n]) => `<
 function move(s: Save, ui: Ui, now: number) {
   return [workout(s, now), native ? nativeHealth(ui) : webHealth(ui), watch(s), `<section class="card"><h2>What it pays</h2><ul class="sources muted">
     <li>${icon('shoe')}<span>1 step is 1 step. Spend them on bait.</span></li><li>${icon('flame')}<span>1 active calorie is 1 calorie. Spend them on rods.</span></li>
-    <li>${icon('watch')}<span>1 minute of exercise is 1 minute of fishing. No exercise, no fishing.</span></li><li>${icon('coin')}<span>Fish pay coins. Spend them on luck and buddies.</span></li></ul></section>`].join('')
+    <li>${icon('bolt')}<span>1 minute of exercise is 1 minute of fishing energy. He fishes by himself while it lasts, even with the game closed. No exercise, no fishing.</span></li><li>${icon('coin')}<span>Fish pay coins. Spend them on luck and buddies.</span></li></ul></section>`].join('')
 }
 function workout(s: Save, now: number) {
   if (!s.workout) return `<section class="card"><h2>Start a workout</h2><p>The clock keeps running with your phone locked. Come back and finish it to get paid. It stops by itself after 3 hours.</p>
@@ -50,7 +50,7 @@ function workout(s: Save, now: number) {
   return `<section class="card running"><h2>${kind.name} in progress</h2><div class="big out" data-clock>${core.clock(Math.min(core.WORKOUT_CAP * 60_000, now - s.workout.from))}</div>
     <div class="earn" data-earn>${earned(did)}</div><div class="stack">${btn('finish', 'Finish and get paid', 'wide')}${btn('drop', 'Throw it away', 'grey small wide')}</div></section>`
 }
-export const earned = (e: core.Effort) => `<span>${icon('watch')}${e.min} min</span><span>${icon('flame')}${short(e.kcal)}</span>${e.steps ? `<span>${icon('shoe')}${short(e.steps)}</span>` : ''}`
+export const earned = (e: core.Effort) => `<span>${icon('bolt')}${e.min} min</span><span>${icon('flame')}${short(e.kcal)}</span>${e.steps ? `<span>${icon('shoe')}${short(e.steps)}</span>` : ''}`
 const nativeHealth = (ui: Ui) => `<section class="card"><h2>Apple Health</h2><p data-health>${ui.health || 'Your steps, calories and exercise come in by themselves each time you open the game.'}</p><div class="stack" style="margin-top:12px">${btn('sync', 'Sync now', 'blue wide')}</div></section>`
 const webHealth = (ui: Ui) => `<section class="card"><h2>Apple Health</h2><p>A small Shortcut reads today from Health. Run it, come back, then claim. Claiming twice only pays for what is new.</p>
   <div class="buys" style="margin-top:12px"><a class="btn blue" href="shortcuts://run-shortcut?name=Touch%20Bass" style="text-decoration:none;color:inherit"><span>1. Run</span></a>${btn('claim', '2. Claim', 'gold')}</div>
@@ -64,7 +64,7 @@ const webHealth = (ui: Ui) => `<section class="card"><h2>Apple Health</h2><p>A s
 calories [Health Samples]
 minutes [Health Samples]</span></li>
     <li>Add <b>Copy to Clipboard</b>, then run it once and allow Health access</li></ol></details></section>`
-const watch = (s: Save) => `<section class="card"><button class="switch" role="switch" aria-checked="${s.hasWatch}" data-do="watch"><span><b>I wear an Apple Watch</b><br><span class="muted">${s.hasWatch ? 'Only real exercise minutes count as fishing time.' : 'Without one, 100 steps count as a minute of walking.'}</span></span></button></section>`
+const watch = (s: Save) => `<section class="card"><button class="switch" role="switch" aria-checked="${s.hasWatch}" data-do="watch"><span><b>I wear an Apple Watch</b><br><span class="muted">${s.hasWatch ? 'Only real exercise minutes become energy.' : 'Without one, 100 steps count as a minute of walking.'}</span></span></button></section>`
 
 // --- Shop ---
 
@@ -73,7 +73,7 @@ function rods(s: Save, ui: Ui) {
   const action = isOwned ? (i === s.rod ? `<button class="btn grey wide" disabled><span>In your hands</span></button>` : btn(`rod:${i}`, 'Use this rod', 'blue wide')) : isNext ? `<div class="stack">${bar(s.kcal / cost, 'var(--burn)')}${buy('buy-rod', 'flame', cost, s.kcal)}</div>` : `<p>Rods come in order. ${s.rods === i - 1 ? 'One more' : `${i - s.rods} more`} before this one.</p>`
   const next = isOwned && s.rods < RODS.length ? btn(`pick-rod:${s.rods}`, 'See the next rod', 'small wide') : ''
   return `<section class="card hero" style="--c:${tierColor(t)}"><div class="art">${pic(`rod:${i}`, 'data-live style="height:190px"')}</div><h2>${esc(rod.name)}</h2><span class="tag">${TIERS[t]!.name}</span><p style="margin-top:8px">${esc(rod.about)}</p>
-    <div class="stats"><div><b>x${short1(core.rodLuck(i))}</b>luck</div><div><b>${Math.round(core.controlOf(i) * 100)}%</b>reel grip</div><div><b>x${core.powerOf(i).toFixed(2)}</b>reel power</div></div>
+    <div class="stats"><div><b>x${short1(core.rodLuck(i))}</b>luck</div><div><b>${Math.round(core.rodChance(i) * 100)}%</b>catch chance</div><div><b>x${core.rodSpeed(i).toFixed(2)}</b>speed</div></div>
     ${perk ? `<p style="margin-bottom:12px"><span class="chip" style="--c:var(--gold)">${perk.text}</span></p>` : ''}<div class="stack">${action}${next}</div></section>
     <div class="grid">${RODS.map((r, k) => tile(`pick-rod:${k}`, `rod:${k}`, tierColor(Math.floor(k / 5)), k > s.rods, k === i, k === s.rod ? 'Using' : '', r.name)).join('')}</div>`
 }
@@ -83,7 +83,7 @@ const tile = (does: string, art: string, color: string, isLocked: boolean, isPic
 export function baitChips(b: Bait) {
   const chips = [[`x${b.luck} luck`, '#7fd66b']]
   if (b.speed !== 1) chips.push([b.speed > 1 ? `bites x${b.speed} faster` : 'slow bites', b.speed > 1 ? '#5ad0ff' : '#a8b0cc'])
-  if (b.hold >= 0.1) chips.push([`+${Math.round(b.hold * 100)}% hold`, '#ffb36b'])
+  if (b.hold >= 0.05) chips.push([`+${Math.round(b.hold * 100)}% catch chance`, '#ffb36b'])
   if (b.aim) for (const t of b.aim.tiers) chips.push([`${tier(t).name} x${b.aim.times}`, tierColor(t)])
   return `<div class="chips">${chips.map(([text, c]) => `<span class="chip" style="--c:${c}">${text}</span>`).join('')}</div>`
 }
@@ -97,13 +97,13 @@ const bait = (s: Save) => BAITS.map(b => {
 function luck(s: Save) {
   const odds = core.oddsOf(s), cost = core.luckPrice(s)
   return `<section class="card hero" style="--c:#4fbf5a"><div class="art" style="height:120px">${pic('luck:', 'data-live style="height:104px"')}</div><h2>Lucky Clover, level ${s.luck}</h2><p style="margin:7px 0 12px">Each level is 10% more luck, for good. You have x${short1(1.1 ** s.luck)} from clovers.</p>${buy('buy-luck', 'coin', cost, s.coins)}</section>
-    <section class="card"><h2>Your real odds right now</h2><p>With ${esc(RODS[s.rod]!.name)}, ${baitOf(s.bait).name} and ${PLACES[s.place]!.name}. A perfect cast adds half as much luck again.</p><div class="odds" style="margin-top:12px">${odds.slice(0, 10).map((p, t) => `<div style="--c:${tierColor(t)}"><span>${tier(t).name}</span><i style="width:${Math.max(2, 100 * Math.max(0, 1 + Math.log10(p) / 7)).toFixed(0)}%"></i><b>${oneIn(p)}</b></div>`).join('')}</div></section>`
+    <section class="card"><h2>Your real odds right now</h2><p>With ${esc(RODS[s.rod]!.name)}, ${baitOf(s.bait).name} and ${PLACES[s.place]!.name}. ${Math.round(core.chanceOf(s) * 100)}% of bites become fish, and one comes about every ${Math.round(core.paceOf(s) / 1000)} seconds.</p><div class="odds" style="margin-top:12px">${odds.slice(0, 10).map((p, t) => `<div style="--c:${tierColor(t)}"><span>${tier(t).name}</span><i style="width:${Math.max(2, 100 * Math.max(0, 1 + Math.log10(p) / 7)).toFixed(0)}%"></i><b>${oneIn(p)}</b></div>`).join('')}</div></section>`
 }
 function buddies(s: Save, ui: Ui) {
   const i = ui.buddy ?? Math.min(s.buddies, BUDDIES.length - 1), b = BUDDIES[i]!, isOwned = i < s.buddies, isNext = i === s.buddies, cost = core.buddyPrice(i), pace = Math.round(core.buddyPace(Math.max(s.buddies, i + 1)) / 1000)
   const action = isOwned ? (i === s.buddy ? `<button class="btn grey wide" disabled><span>On your dock</span></button>` : btn(`buddy:${i}`, 'Bring along', 'blue wide')) : isNext ? `<div class="stack">${bar(s.coins / cost)}${buy('buy-buddy', 'coin', cost, s.coins)}</div>` : '<p>Meet the one before first.</p>'
   const next = isOwned && s.buddies < BUDDIES.length ? btn(`pick-buddy:${s.buddies}`, 'See the next buddy', 'small wide') : ''
-  return `<section class="card hero" style="--c:#36a5ff"><div class="art" style="height:150px">${pic(`buddy:${i}`, 'data-live style="height:132px"')}</div><h2>${esc(b.name)}</h2><p style="margin:7px 0 4px">${esc(b.about)}</p><p style="margin-bottom:12px">${isOwned ? 'Your buddies catch' : 'With this one, buddies catch'} a fish every ${pace} seconds of your fishing time.</p><div class="stack">${action}${next}</div></section>
+  return `<section class="card hero" style="--c:#36a5ff"><div class="art" style="height:150px">${pic(`buddy:${i}`, 'data-live style="height:132px"')}</div><h2>${esc(b.name)}</h2><p style="margin:7px 0 4px">${esc(b.about)}</p><p style="margin-bottom:12px">${isOwned ? 'Your buddies catch' : 'With this one, buddies catch'} a fish every ${pace} seconds while you fish.</p><div class="stack">${action}${next}</div></section>
     <div class="grid">${BUDDIES.map((x, k) => tile(`pick-buddy:${k}`, `buddy:${k}`, '#36a5ff', k > s.buddies, k === i, s.buddies > 0 && k === s.buddy ? 'Here' : '', x.name)).join('')}</div>`
 }
 
@@ -136,6 +136,18 @@ function you(s: Save, ui: Ui) {
 }
 const rank = (s: Save, id: string) => (s.goals.includes(id) ? 2 : core.isGoalReady(s, GOALS.find(g => g.id === id)!) ? 0 : 1)
 
-export const welcome = () => `<section class="card"><h1 class="out">Touch Bass</h1><ul class="sources"><li>${icon('shoe')}<span>Steps buy bait</span></li><li>${icon('flame')}<span>Calories buy rods</span></li><li>${icon('watch')}<span>Exercise is fishing time</span></li></ul>
-  <p style="margin-top:12px">You cannot fish unless you move. Here are 3 warm-up minutes and 10 worms, once.</p><p>Do you wear an Apple Watch?</p><div class="stack">${btn('hello:yes', 'Yes, I do', 'blue wide')}${btn('hello:no', 'No, just my phone', 'wide')}</div></section>`
+export const welcome = () => `<section class="card"><h1 class="out">Touch Bass</h1><ul class="sources"><li>${icon('shoe')}<span>Steps buy bait</span></li><li>${icon('flame')}<span>Calories buy rods</span></li><li>${icon('bolt')}<span>Exercise is fishing energy</span></li></ul>
+  <p style="margin-top:12px">Spend energy and he fishes by himself, even with the game closed. No exercise, no energy. Here are 3 warm-up minutes and 10 worms, once.</p><p>Do you wear an Apple Watch?</p><div class="stack">${btn('hello:yes', 'Yes, I do', 'blue wide')}${btn('hello:no', 'No, just my phone', 'wide')}</div></section>`
 export const loader = () => `<section class="card stack"><h1 class="out">Load a save</h1><p>This replaces the game on this phone.</p><textarea id="code" aria-label="Save code" placeholder="Paste your save code"></textarea>${btn('load', 'Replace my game', 'red wide')}${btn('close', 'Keep this one', 'grey wide')}</section>`
+
+/** What came in while nobody was looking. */
+export function away(bites: Bite[], isDone: boolean) {
+  const fish = bites.flatMap(b => (b.caught ? [b.caught] : [])), coins = fish.reduce((n, c) => n + c.value, 0), fresh = fish.filter(c => c.isNew).length
+  const best = [...fish].sort((a, b) => b.tier - a.tier || b.value - a.value).slice(0, 8)
+  return `<section class="card"><h1 class="out">While you were away</h1><p class="center">${fish.length === 1 ? '1 fish' : `${short(fish.length)} fish`} and ${short(coins)} coins${fresh ? `. ${fresh} new for the Fishdex` : ''}.</p>
+    <div class="haul">${best.map(c => tile('close', `catch:${c.finish ?? ''}|${c.name}`, c.tier < 0 ? '#7b84a8' : tierColor(c.tier), false, false, c.isNew ? 'NEW' : '', core.label(c))).join('')}</div>
+    <p class="center">${isDone ? 'The energy is used up. Move to charge it again.' : 'He is still fishing.'}</p><div class="stack">${btn('close', 'Nice', 'gold wide')}</div></section>`
+}
+export const feedCard = ({ who, caught: c }: Bite) => c
+  ? `<div class="catch" style="--c:${c.tier < 0 ? '#a08a6c' : tierColor(c.tier)}">${pic(`catch:${c.finish ?? ''}|${c.name}`)}<div><b>${esc(core.label(c))}</b><small>${c.isNew ? '<span class="badge">NEW</span>' : ''}${c.tier < 0 ? 'Junk' : tier(c.tier).name}${who === 'buddy' ? ', by your buddy' : ''}</small></div><em>+${short(c.value)}</em></div>`
+  : `<div class="catch" style="--c:#58608a">${pic('ui:fish')}<div><b>It got away</b><small>Better rods and bait help</small></div><em></em></div>`

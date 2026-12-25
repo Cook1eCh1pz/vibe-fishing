@@ -47,20 +47,36 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(store.rev, rev)
     }
 
-    func testCastFromTheWidgetSavesAndShowsTheCatch() throws {
+    func testTheWidgetStartsAndStopsFishing() throws {
         store.put(try richSave())
-        let ready = try XCTUnwrap(WidgetModel.entry(size: CGSize(width: 170, height: 170), store: store, core: core, now: now).state)
-        XCTAssertTrue(ready.canCast, "a new save with a walk paid in should be able to cast: \(ready.hint)")
-        let rev = store.rev
-        WidgetModel.cast(store: store, core: core, now: now)
-        XCTAssertGreaterThan(store.rev, rev)
-        XCTAssertNotNil(CastNote.load(store))
+        let size = CGSize(width: 170, height: 170)
+        func state(_ at: Date) throws -> WidgetState { try XCTUnwrap(WidgetModel.entry(size: size, store: store, core: core, now: at).state) }
+        XCTAssertFalse(try state(now).isFishing)
+        WidgetModel.toggle(store: store, core: core, now: now)
+        XCTAssertTrue(try state(now).isFishing)
+        let later = now + 10 * 60
+        XCTAssertEqual(try state(later).minutes, try state(now).minutes - 10, accuracy: 1)
+        XCTAssertNotNil(try state(later).last, "ten minutes in, something was caught")
+        let ahead = WidgetModel.entries(size: size, store: store, core: core, now: now)
+        XCTAssertGreaterThan(ahead.count, 4)
+        XCTAssertEqual(ahead[2].state?.last?.name, try state(ahead[2].date).last?.name, "a look ahead is what then happens")
+        WidgetModel.toggle(store: store, core: core, now: later)
+        XCTAssertFalse(try state(later).isFishing)
+        XCTAssertEqual(try state(later + 3600).minutes, try state(later).minutes, "stopped means the energy is kept")
     }
 
-    func testAnUnopenedGameCannotCast() throws {
+    func testEnergyRunsOutByItself() throws {
+        store.put(try richSave())
+        WidgetModel.toggle(store: store, core: core, now: now)
+        let entry = WidgetModel.entry(size: CGSize(width: 170, height: 170), store: store, core: core, now: now + 24 * 3600)
+        XCTAssertEqual(entry.state?.minutes, 0)
+        XCTAssertEqual(entry.hint, "Move for energy")
+    }
+
+    func testAnUnopenedGameCannotFish() throws {
         let entry = WidgetModel.entry(size: CGSize(width: 170, height: 170), store: store, core: core, now: now)
-        XCTAssertEqual(entry.state?.canCast, false)
-        WidgetModel.cast(store: store, core: core, now: now)
+        XCTAssertEqual(entry.hint, "Open to start")
+        WidgetModel.toggle(store: store, core: core, now: now)
         XCTAssertNil(store.save)
     }
 
@@ -108,9 +124,9 @@ final class CoreTests: XCTestCase {
         try shoot("widget-medium-ready", entry(medium), .systemMedium, medium)
         try shoot("widget-circular", entry(small), .accessoryCircular, CGSize(width: 76, height: 76))
         try shoot("widget-rectangular", entry(small), .accessoryRectangular, CGSize(width: 172, height: 76))
-        WidgetModel.cast(store: store, core: core, now: now)
-        try shoot("widget-small-caught", entry(small), .systemSmall, small)
-        try shoot("widget-medium-caught", entry(medium), .systemMedium, medium)
+        WidgetModel.toggle(store: store, core: core, now: now - 300)
+        try shoot("widget-small-fishing", entry(small), .systemSmall, small)
+        try shoot("widget-medium-fishing", entry(medium), .systemMedium, medium)
         let tiny = CGSize(width: 141, height: 141)
         try shoot("widget-small-se", entry(tiny), .systemSmall, tiny)
 

@@ -1,6 +1,6 @@
 # Touch Bass for iPhone
 
-The web game in a native shell. It reads steps, active calories and exercise minutes from Apple Health, and adds widgets for the Home Screen (small and medium, with a CAST button) and the Lock Screen. It needs iOS 17 or later.
+The web game in a native shell. It reads steps, active calories and exercise minutes from Apple Health, and adds widgets for the Home Screen (small and medium, with a button that starts and stops fishing) and the Lock Screen. It needs iOS 17 or later.
 
 GitHub builds it: every push that touches `phone/` runs [`ios.yml`](../../.github/workflows/ios.yml). On `main` the app is attached to the `touch-bass-latest` release as `TouchBass.ipa`. That file is unsigned, and an iPhone will not open it until something signs it with an Apple Account. There are two ways.
 
@@ -34,7 +34,7 @@ This is the good one: real Apple Health, no computer, and a build lasts 90 days.
 
 ## What is tested
 
-Each run, on an iPhone simulator: sample activity goes into Apple Health, through the real permission sheet, into the game, and is paid once. The widget is added to the Home Screen from the gallery, CAST is pressed, and the app picks up the result. The app also starts with every permission stripped, as after sideloading.
+Each run, on an iPhone simulator: sample activity goes into Apple Health, through the real permission sheet, into the game, and is paid once. The widget is added to the Home Screen from the gallery, FISH is pressed, and the app carries on from there. The app also starts with every permission stripped, as after sideloading.
 
 Not tested: a real iPhone, a real Watch, the motion chip (the simulator has none), the Lock Screen widgets on an actual Lock Screen, and both install routes above.
 

@@ -23,9 +23,6 @@ final class SaveStoreTests: XCTestCase {
     }
 
     func testNoteExpires() {
-        CastNote(text: "Bass", detail: "", color: "#ffffff", at: .now).store(store)
-        XCTAssertEqual(CastNote.load(store)?.text, "Bass")
-        XCTAssertNil(CastNote.load(store, now: .now + CastNote.lifetime + 1))
     }
 
     func testFindsTheGroupASideloadSignerRenamed() {

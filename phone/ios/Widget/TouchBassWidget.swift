@@ -8,7 +8,7 @@ struct TouchBassWidget: Widget {
             WidgetRoot(entry: entry)
         }
         .configurationDisplayName("Touch Bass")
-        .description("Your fishing spot. Walk to earn bait, then cast from here.")
+        .description("Your fishing spot. Move for energy, then let him fish from here.")
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular, .accessoryCircular])
         .contentMarginsDisabled()
         .containerBackgroundRemovable(false)
@@ -39,15 +39,7 @@ struct FishProvider: TimelineProvider {
         Task {
             // A locked phone gives no reading; the wallet then simply stays as it was.
             if let reading = await HealthReader().read(), reading.status == .ok { WidgetModel.credit(reading.days) }
-            let entry = WidgetModel.entry(size: size)
-            var entries = [entry]
-            if let note = entry.note {
-                var after = entry
-                after.note = nil
-                after.date = note.at + CastNote.lifetime
-                entries.append(after)
-            }
-            completion(Timeline(entries: entries, policy: .after(.now + 20 * 60)))
+            completion(Timeline(entries: WidgetModel.entries(size: size), policy: .after(.now + 20 * 60)))
         }
     }
 }

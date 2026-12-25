@@ -10,9 +10,9 @@ struct FamilyView: View {
         if let state = entry.state {
             switch family {
             case .accessoryCircular: CircularView(state: state)
-            case .accessoryRectangular: RectangularView(state: state)
-            case .systemMedium: MediumView(state: state, note: entry.note)
-            default: SmallView(state: state, note: entry.note)
+            case .accessoryRectangular: RectangularView(state: state, hint: entry.hint)
+            case .systemMedium: MediumView(state: state, hint: entry.hint)
+            default: SmallView(state: state, hint: entry.hint)
             }
         } else {
             Text("Open Touch Bass").font(.system(size: 14, weight: .heavy, design: .rounded)).foregroundStyle(.white)
@@ -24,18 +24,18 @@ struct FamilyView: View {
 
 struct SmallView: View {
     let state: WidgetState
-    let note: CastNote?
+    let hint: String?
 
     var body: some View {
         VStack(spacing: 6) {
             HStack(spacing: 0) {
                 Pill("shoeprints.fill", state.stepsText, .mint)
                 Spacer(minLength: 4)
-                Pill("stopwatch.fill", state.minutesText, .cyan)
+                EnergyPill(state: state)
             }
-            if let note { NoteView(note: note) }
+            if state.isFishing, let last = state.last { CatchView(last: last) }
             Spacer(minLength: 0)
-            CastButton(state: state)
+            FishButton(state: state, hint: hint)
         }
         .padding(10)
     }
@@ -43,29 +43,25 @@ struct SmallView: View {
 
 struct MediumView: View {
     let state: WidgetState
-    let note: CastNote?
+    let hint: String?
 
     var body: some View {
         VStack(spacing: 6) {
             HStack(spacing: 5) {
                 Pill("shoeprints.fill", state.stepsText, .mint)
                 Pill("flame.fill", state.kcalText, .orange)
-                Pill("stopwatch.fill", state.minutesText, .cyan)
+                EnergyPill(state: state)
                 Spacer(minLength: 0)
                 Pill("dollarsign.circle.fill", state.coinsText, .yellow)
             }
             Spacer(minLength: 0)
             HStack(alignment: .bottom, spacing: 8) {
-                if let note {
-                    NoteView(note: note)
-                } else {
-                    VStack(alignment: .leading, spacing: 5) {
-                        if let last = state.last { Pill("fish.fill", last.name, Color(hex: last.color)) }
-                        Pill("circle.circle.fill", state.baitText, .pink)
-                    }
+                VStack(alignment: .leading, spacing: 5) {
+                    if let last = state.last { CatchView(last: last) }
+                    if !state.isFishing { Pill("circle.circle.fill", state.baitText, .pink) }
                 }
                 Spacer(minLength: 0)
-                CastButton(state: state).frame(width: 118)
+                FishButton(state: state, hint: hint).frame(width: 118)
             }
         }
         .padding(12)
@@ -89,52 +85,69 @@ struct Pill: View {
     }
 }
 
-struct NoteView: View {
-    let note: CastNote
+/// Energy left. While he fishes it counts down by itself.
+struct EnergyPill: View {
+    let state: WidgetState
+
+    var body: some View {
+        if let end = state.end {
+            HStack(spacing: 3) {
+                Image(systemName: "bolt.fill").font(.system(size: 10, weight: .black)).foregroundStyle(.yellow)
+                Text(timerInterval: min(.now, end)...end, countsDown: true)
+                    .font(.system(size: 13, weight: .heavy, design: .rounded).monospacedDigit()).foregroundStyle(.white)
+                    .frame(width: 44, alignment: .leading)
+            }
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
+            .padding(.horizontal, 6)
+            .frame(height: 24)
+            .background(Chunk(fill: Color(hex: "#0d5a3c")))
+        } else {
+            Pill("bolt.fill", state.minutesText, .yellow)
+        }
+    }
+}
+
+struct CatchView: View {
+    let last: WidgetState.Last
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(note.text).font(.system(size: 13, weight: .heavy, design: .rounded)).foregroundStyle(.white)
-            if !note.detail.isEmpty {
-                Text(note.detail).font(.system(size: 11, weight: .black, design: .rounded)).foregroundStyle(Color(hex: note.color))
-            }
+            Text(last.name).font(.system(size: 13, weight: .heavy, design: .rounded)).foregroundStyle(.white)
+            Text(last.tierName).font(.system(size: 11, weight: .black, design: .rounded)).foregroundStyle(Color(hex: last.color))
         }
         .lineLimit(1)
         .minimumScaleFactor(0.65)
         .padding(.horizontal, 9)
         .padding(.vertical, 5)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Chunk(fill: .ink, edge: Color(hex: note.color)))
+        .background(Chunk(fill: .ink, edge: Color(hex: last.color)))
     }
 }
 
-struct CastButton: View {
+struct FishButton: View {
     let state: WidgetState
+    let hint: String?
 
     var body: some View {
-        if state.canCast {
-            Button(intent: CastIntent()) {
-                Text("CAST")
-                    .font(.system(size: 17, weight: .black, design: .rounded))
-                    .foregroundStyle(Color.ink)
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 36)
-                    .background(Chunk(fill: Color(hex: "#ffd34a"), edge: .white, shade: Color(hex: "#c97a1e")))
+        if let hint {
+            // Not a button: a tap here falls through to the widget and opens the app.
+            label(hint, 13).foregroundStyle(.white).background(Chunk(fill: .ink))
+        } else {
+            Button(intent: FishIntent()) {
+                if state.isFishing {
+                    label("STOP", 17).foregroundStyle(.white).background(Chunk(fill: Color(hex: "#36a5ff"), edge: .white, shade: Color(hex: "#1c70cc")))
+                } else {
+                    label("FISH", 17).foregroundStyle(Color.ink).background(Chunk(fill: Color(hex: "#ffd34a"), edge: .white, shade: Color(hex: "#c97a1e")))
+                }
             }
             .buttonStyle(.plain)
-        } else {
-            // Not a button: a tap here falls through to the widget and opens the app.
-            Text(state.hint)
-                .font(.system(size: 12, weight: .heavy, design: .rounded))
-                .foregroundStyle(.white)
-                .multilineTextAlignment(.center)
-                .lineLimit(2)
-                .minimumScaleFactor(0.75)
-                .padding(.horizontal, 6)
-                .frame(maxWidth: .infinity)
-                .frame(height: 36)
-                .background(Chunk(fill: .ink))
         }
+    }
+
+    private func label(_ text: String, _ size: CGFloat) -> some View {
+        Text(text).font(.system(size: size, weight: .black, design: .rounded)).lineLimit(1).minimumScaleFactor(0.7)
+            .padding(.horizontal, 6).frame(maxWidth: .infinity).frame(height: 36)
     }
 }
 
@@ -212,6 +225,7 @@ struct CircularView: View {
 
 struct RectangularView: View {
     let state: WidgetState
+    let hint: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 1) {
@@ -220,10 +234,10 @@ struct RectangularView: View {
                 .widgetAccentable()
             HStack(spacing: 8) {
                 Label(state.stepsText, systemImage: "shoeprints.fill")
-                Label(state.minutesText, systemImage: "stopwatch.fill")
+                Label(state.minutesText, systemImage: "bolt.fill")
             }
             .font(.system(size: 14, weight: .bold, design: .rounded))
-            Text(state.canCast ? state.baitText : state.hint)
+            Text(state.isFishing ? "Fishing. \(state.last?.name ?? "Line is out")" : hint ?? state.baitText)
                 .font(.system(size: 12, weight: .semibold, design: .rounded))
                 .opacity(0.8)
         }
@@ -243,6 +257,7 @@ struct TightLabel: LabelStyle {
 // MARK: Small helpers
 
 extension WidgetState {
+    var end: Date? { isFishing ? endsAt.map { Date(timeIntervalSince1970: $0 / 1000) } : nil }
     var minutesText: String { "\(minutes.short)m" }
     /// A count of -1 is bait that never runs out.
     var baitText: String { bait.count < 0 ? bait.name : "\(bait.name) ×\(bait.count.short)" }

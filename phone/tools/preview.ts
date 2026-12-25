@@ -6,7 +6,7 @@ import { paintScene } from '../src/scene.ts'
 import type { Act } from '../src/scene.ts'
 import { png } from './png.ts'
 
-const acts: Act[] = [{ kind: 'wait' }, { kind: 'reel', pull: 0.3 }, { kind: 'idle' }, { kind: 'wait' }, { kind: 'leap', share: 0.55, sprite: DEX[60]!.sprite, finish: 'Golden' }, { kind: 'bite' }]
+const acts: Act[] = [{ kind: 'wait' }, { kind: 'leap', share: 0.2, sprite: null, finish: null }, { kind: 'idle' }, { kind: 'wait' }, { kind: 'leap', share: 0.7, sprite: DEX[60]!.sprite, finish: 'Golden' }, { kind: 'wait' }]
 const W = 120, H = 260, all = newBuf(W * 6 + 10, H)
 acts.forEach((act, i) => {
   const b = newBuf(W, H)

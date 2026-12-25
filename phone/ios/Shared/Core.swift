@@ -48,12 +48,10 @@ final class Core {
         call("credit", [save, days, now.ms], as: Credit.self)
     }
 
-    func quickCast(_ save: String, now: Date, seed: UInt32 = .random(in: 1 ... .max)) -> Cast? {
-        call("quickCast", [save, now.ms, Double(seed)], as: Cast.self)
-    }
+    func toggle(_ save: String, now: Date) -> Toggle? { call("toggle", [save, now.ms], as: Toggle.self) }
 
-    func widget(_ save: String, now: Date, width: Int, height: Int, seed: Int) -> WidgetState? {
-        call("widget", [save, now.ms, width, height, seed], as: WidgetState.self)
+    func widget(_ save: String, now: Date, width: Int, height: Int) -> WidgetState? {
+        call("widget", [save, now.ms, width, height], as: WidgetState.self)
     }
 }
 
@@ -63,12 +61,9 @@ struct Credit: Decodable {
     var gained: Gained
 }
 
-struct Cast: Decodable {
-    struct Fish: Decodable { var name, tierName, color: String; var value: Double; var isNew: Bool }
+struct Toggle: Decodable {
     var save: String
     var ok: Bool
-    var reason: String?
-    var `catch`: Fish?
 }
 
 struct WidgetState: Decodable {
@@ -81,8 +76,10 @@ struct WidgetState: Decodable {
     var bait: Bait
     var rod: String
     var last: Last?
-    var canCast: Bool
-    var hint: String
+    /// Energy is being used: he fishes by himself until `endsAt`, in milliseconds since 1970.
+    var isFishing: Bool
+    var endsAt: Double?
+    var canFish: Bool
 }
 
 extension Date {

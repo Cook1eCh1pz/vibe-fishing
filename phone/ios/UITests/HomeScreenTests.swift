@@ -1,6 +1,6 @@
 import XCTest
 
-/// Puts the real widget on the real Home Screen and presses CAST, after HealthTests has filled the wallet.
+/// Puts the real widget on the real Home Screen and presses FISH, after HealthTests has filled the wallet.
 final class HomeScreenTests: XCTestCase {
     private let home = XCUIApplication(bundleIdentifier: "com.apple.springboard")
 
@@ -39,18 +39,17 @@ final class HomeScreenTests: XCTestCase {
         XCUIDevice.shared.press(.home)
         sleep(5)
         snap("home-widget")
-        let cast = home.buttons["CAST"]
-        XCTAssertTrue(cast.waitForExistence(timeout: 15), home.debugDescription)
-        cast.tap()
-        // One cast costs a minute.
-        let paid = home.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '45m'")).firstMatch
-        let worked = paid.waitForExistence(timeout: 20)
-        snap("home-widget-after-cast")
-        XCTAssertTrue(worked, "CAST did nothing\n\(home.debugDescription)")
-        // The app was only asleep, so this is the page being handed the widget's newer save.
+        let fish = home.buttons["FISH"]
+        XCTAssertTrue(fish.waitForExistence(timeout: 15), home.debugDescription)
+        fish.tap()
+        let worked = home.buttons["STOP"].waitForExistence(timeout: 20)
+        snap("home-widget-fishing")
+        XCTAssertTrue(worked, "FISH did nothing\n\(home.debugDescription)")
+        // The app was only asleep, so this is the page being handed the widget's newer save, and fishing on.
         app.activate()
-        let seen = app.webViews.staticTexts["45:00"].waitForExistence(timeout: 20)
-        snap("app-after-widget-cast")
+        let seen = app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS 'tap to stop'")).firstMatch.waitForExistence(timeout: 20)
+        sleep(14)
+        snap("app-after-widget")
         XCTAssertTrue(seen, "the page kept its old save\n\(app.debugDescription)")
     }
 

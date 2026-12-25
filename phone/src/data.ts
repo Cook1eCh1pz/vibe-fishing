@@ -11,7 +11,7 @@ export type Bait = {
   luck: number
   /** Bites this many times sooner. */
   speed: number
-  /** Added to the reel's starting progress and to the widget's odds of landing the fish. */
+  /** Added to the chance that a bite becomes a fish. */
   hold: number
   /** Tiers this bait is made for, and how much more often they bite. */
   aim?: { tiers: number[]; times: number }
@@ -19,17 +19,17 @@ export type Bait = {
 
 export const BAITS: Bait[] = [
   { id: 'crumb', name: 'Bread Crumbs', about: 'Technically littering.', steps: 0, luck: 0.6, speed: 0.75, hold: 0 },
-  { id: 'worm', name: 'Certified Worm', about: 'Signed the waiver.', steps: 15, luck: 1, speed: 1, hold: 0.05 },
-  { id: 'cheese', name: 'Cheese Cube', about: 'Sticky. The fish hang on.', steps: 30, luck: 1.1, speed: 1, hold: 0.2 },
-  { id: 'preworkout', name: 'Pre-Workout Pellet', about: 'The fish cannot feel their faces.', steps: 50, luck: 1.2, speed: 2.2, hold: 0.05 },
-  { id: 'shrimp', name: 'Protein Shrimp', about: '40 grams of protein. Bros love it.', steps: 75, luck: 1.4, speed: 1.2, hold: 0.08, aim: { tiers: [2, 3], times: 3 } },
-  { id: 'grub', name: 'Glow Grub', about: 'Has been near the reactor.', steps: 130, luck: 1.7, speed: 1.2, hold: 0.08, aim: { tiers: [3, 4], times: 4 } },
-  { id: 'sock', name: 'Leg Day Sock', about: 'Nothing gets off this hook. Nothing wants to be near it.', steps: 180, luck: 1.8, speed: 1, hold: 0.4 },
-  { id: 'golden', name: 'Golden Worm', about: 'Same worm. Better agent.', steps: 280, luck: 3.5, speed: 1.3, hold: 0.1 },
-  { id: 'cricket', name: 'Creatine Cricket', about: 'Loading phase complete.', steps: 420, luck: 2.6, speed: 1.4, hold: 0.12, aim: { tiers: [4, 5], times: 6 } },
-  { id: 'moon', name: 'Moon Cheese', about: 'One small bite for a fish.', steps: 750, luck: 4, speed: 1.4, hold: 0.12, aim: { tiers: [5, 6], times: 9 } },
-  { id: 'cursor', name: 'Corrupted Cursor', about: 'It is loading. It has always been loading.', steps: 1300, luck: 6, speed: 1.6, hold: 0.15, aim: { tiers: [7, 8], times: 14 } },
-  { id: 'nugget', name: 'Forbidden Nugget', about: 'Found under the seat. Do not ask which seat.', steps: 2500, luck: 10, speed: 1.8, hold: 0.2, aim: { tiers: [8, 9], times: 25 } },
+  { id: 'worm', name: 'Certified Worm', about: 'Signed the waiver.', steps: 15, luck: 1, speed: 1, hold: 0.03 },
+  { id: 'cheese', name: 'Cheese Cube', about: 'Sticky. Fish that bite stay bitten.', steps: 30, luck: 1.1, speed: 1, hold: 0.1 },
+  { id: 'preworkout', name: 'Pre-Workout Pellet', about: 'The fish cannot feel their faces.', steps: 50, luck: 1.2, speed: 2.2, hold: 0.03 },
+  { id: 'shrimp', name: 'Protein Shrimp', about: '40 grams of protein. Bros love it.', steps: 75, luck: 1.4, speed: 1.2, hold: 0.05, aim: { tiers: [2, 3], times: 3 } },
+  { id: 'grub', name: 'Glow Grub', about: 'Has been near the reactor.', steps: 130, luck: 1.7, speed: 1.2, hold: 0.05, aim: { tiers: [3, 4], times: 4 } },
+  { id: 'sock', name: 'Leg Day Sock', about: 'Nothing gets off this hook. Nothing wants to be near it.', steps: 180, luck: 1.8, speed: 1, hold: 0.25 },
+  { id: 'golden', name: 'Golden Worm', about: 'Same worm. Better agent.', steps: 280, luck: 3.5, speed: 1.3, hold: 0.06 },
+  { id: 'cricket', name: 'Creatine Cricket', about: 'Loading phase complete.', steps: 420, luck: 2.6, speed: 1.4, hold: 0.08, aim: { tiers: [4, 5], times: 6 } },
+  { id: 'moon', name: 'Moon Cheese', about: 'One small bite for a fish.', steps: 750, luck: 4, speed: 1.4, hold: 0.08, aim: { tiers: [5, 6], times: 9 } },
+  { id: 'cursor', name: 'Corrupted Cursor', about: 'It is loading. It has always been loading.', steps: 1300, luck: 6, speed: 1.6, hold: 0.1, aim: { tiers: [7, 8], times: 14 } },
+  { id: 'nugget', name: 'Forbidden Nugget', about: 'Found under the seat. Do not ask which seat.', steps: 2500, luck: 10, speed: 1.8, hold: 0.12, aim: { tiers: [8, 9], times: 25 } },
 ]
 export const baitOf = (id: string): Bait => BAITS.find(b => b.id === id) ?? BAITS[0]!
 
@@ -44,17 +44,17 @@ export const PLACES: Place[] = [
   { name: 'Low Orbit', about: 'A million steps, mostly up.', steps: 1_000_000, tiers: [6, 7, 8], times: 3 },
 ]
 
-export type PerkKind = 'value' | 'double' | 'finish' | 'saver' | 'calm' | 'quick' | 'perfect'
+export type PerkKind = 'value' | 'double' | 'finish' | 'saver' | 'grip' | 'quick' | 'luck'
 export type Perk = { kind: PerkKind; amount: number; text: string }
 const pct = (n: number) => `${Math.round(n * 100)}%`
 const PERKS: { kind: PerkKind; amount: (tier: number) => number; text: (n: number) => string }[] = [
   { kind: 'value', amount: t => 0.15 + 0.1 * t, text: n => `Fish sell for ${pct(n)} more` },
   { kind: 'double', amount: t => 0.05 + 0.03 * t, text: n => `${pct(n)} chance of a second fish` },
-  { kind: 'calm', amount: t => 0.08 + 0.03 * t, text: n => `Fish fight ${pct(n)} less` },
+  { kind: 'grip', amount: t => 0.04 + 0.015 * t, text: n => `${pct(n)} more bites become fish` },
   { kind: 'saver', amount: t => 0.08 + 0.035 * t, text: n => `${pct(n)} chance to keep the bait` },
   { kind: 'finish', amount: t => 0.5 + 0.35 * t, text: n => `Finishes ${pct(n)} more often` },
   { kind: 'quick', amount: t => 0.1 + 0.06 * t, text: n => `Bites come ${pct(n)} sooner` },
-  { kind: 'perfect', amount: t => 0.25 + 0.12 * t, text: n => `Perfect zone ${pct(n)} wider` },
+  { kind: 'luck', amount: t => 0.15 + 0.1 * t, text: n => `${pct(n)} more luck` },
 ]
 /** The first five rods are plain. After that each has one perk, and a higher tier makes it stronger. */
 export function perkOf(rod: number): Perk | null {
@@ -83,7 +83,7 @@ export const GOALS: Goal[] = [
   { id: 's1', name: 'Left The House', about: 'Walk 5,000 steps', need: 5_000, have: s => s.total.steps, coins: 100, bait: ['cheese', 10] },
   { id: 'm1', name: 'Broke A Sweat', about: 'Exercise for 30 minutes', need: 30, have: s => s.total.min, coins: 150, bait: ['preworkout', 10] },
   { id: 'r1', name: 'Rod Goblin', about: 'Own 5 rods', need: 5, have: s => s.rods, coins: 400, bait: ['shrimp', 8] },
-  { id: 'p1', name: 'Clean Form', about: 'Land 10 perfect casts', need: 10, have: s => s.perfects, coins: 200, bait: ['cheese', 10] },
+  { id: 'p1', name: 'Power Nap', about: 'Use 60 minutes of fishing energy', need: 60, have: s => Math.floor(s.used / 60_000), coins: 200, bait: ['cheese', 10] },
   { id: 'd1', name: 'Fishfluencer', about: 'Find 10 kinds of fish', need: 10, have: found, coins: 300, bait: ['shrimp', 10] },
   { id: 'k1', name: 'Slow Cooked', about: 'Burn 2,500 calories', need: 2_500, have: s => s.total.kcal, coins: 500, bait: ['grub', 10] },
   { id: 's2', name: 'Marathon, Eventually', about: 'Walk 50,000 steps', need: 50_000, have: s => s.total.steps, coins: 1_000, bait: ['grub', 15] },

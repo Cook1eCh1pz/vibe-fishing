@@ -65,7 +65,7 @@ targets:
       - { sdk: HealthKit.framework }
       - { sdk: CoreMotion.framework }
       - { sdk: WidgetKit.framework }
-      # Named, or Xcode leaves CastIntent out of the widget's metadata and the CAST button does nothing.
+      # Named, or Xcode leaves FishIntent out of the widget's metadata and its button does nothing.
       - { sdk: AppIntents.framework }
       - { sdk: SwiftUI.framework }
     settings:

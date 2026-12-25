@@ -41,27 +41,6 @@ struct SaveStore {
     }
 }
 
-/// What the last tap on CAST gave, shown on the widget for a moment.
-struct CastNote: Codable, Equatable {
-    var text: String
-    var detail: String
-    var color: String
-    var at: Date
-
-    static let lifetime: TimeInterval = 25
-
-    static func load(_ store: SaveStore = .shared, now: Date = .now) -> CastNote? {
-        guard let data = store.defaults.data(forKey: "castNote"),
-              let note = try? JSONDecoder().decode(CastNote.self, from: data),
-              now.timeIntervalSince(note.at) < lifetime else { return nil }
-        return note
-    }
-
-    func store(_ store: SaveStore = .shared) {
-        store.defaults.set(try? JSONEncoder().encode(self), forKey: "castNote")
-    }
-}
-
 enum AppGroup {
     static let wanted = "group.com.cook1ech1pz.touchbass"
 

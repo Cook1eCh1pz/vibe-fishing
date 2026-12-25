@@ -11,15 +11,10 @@ for (let d = 1; d <= 365; d++) {
   for (const g of GOALS) s = core.claimGoal(s, g.id)
   while (s.coins >= Math.min(core.luckPrice(s), s.buddies < 11 ? core.buddyPrice(s.buddies) : Infinity)) s = s.buddies < 11 && core.buddyPrice(s.buddies) <= core.luckPrice(s) ? core.buyBuddy(s) : core.buyLuck(s)
   s = core.goTo(s, PLACES.filter(p => s.total.steps >= p.steps).length - 1)
-  const casts = Math.floor(s.ms / 12_000) || 1, want = [...BAITS].reverse().find(b => b.steps * casts <= s.steps)!
-  if (want.steps) s = core.buyBait(s, want.id, casts)
-  let n = 0
-  while (s.ms > 0) {
-    if (core.baitLeft(s) <= 0) s = core.useBait(s, Object.keys(s.bag).find(k => s.bag[k]! > 0) ?? 'crumb')
-    const roll = core.rollCatch(s, rng, { isPerfect: rng() < 0.3 })
-    s = core.castOff(s, false, rng)
-    if (rng() < 0.88) s = core.land(s, roll)
-    const b = core.buddyFish(core.spendTime(s, 9_000), 9_000, rng); s = b.save; n++
-  }
-  if ([1, 2, 3, 7, 14, 30, 60, 90, 120, 180, 270, 365].includes(d)) console.log(`day ${String(d).padStart(3)}  casts ${String(n).padStart(3)}  rods ${s.rods}  buddies ${s.buddies}  luck +${s.luck}  level ${core.levelOf(s.xp)}  dex ${core.knownFish(s)}/92  best tier ${Math.max(...s.log.map(c => c.tier))}  bait ${want.id}  place ${s.place}  goals ${s.goals.length}  coins ${core.short(s.coins)}`)
+  const bites = Math.floor(s.ms / core.paceOf({ ...s, bait: 'worm' })) || 1, want = [...BAITS].reverse().find(b => b.steps * bites <= s.steps)!
+  if (want.steps) s = core.useBait(core.buyBait(s, want.id, bites), want.id)
+  const minutes = Math.round(s.ms / 60_000), had = s.caught
+  s = core.advance(core.startFishing(s, now), now + 23 * 3_600_000).save
+  const n = s.caught - had
+  if ([1, 2, 3, 7, 14, 30, 60, 90, 120, 180, 270, 365].includes(d)) console.log(`day ${String(d).padStart(3)}  energy ${String(minutes).padStart(3)}m  fish ${String(n).padStart(3)}  rods ${s.rods}  buddies ${s.buddies}  luck +${s.luck}  level ${core.levelOf(s.xp)}  dex ${core.knownFish(s)}/92  best tier ${Math.max(...s.log.map(c => c.tier))}  bait ${want.id}  place ${s.place}  goals ${s.goals.length}  coins ${core.short(s.coins)}`)
 }

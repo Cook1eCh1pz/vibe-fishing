@@ -4,7 +4,7 @@ An idle fishing game that lives above your Claude Code prompt. Type `/vibe-fishi
 
 ![A polar bear in a yellow rain hat fishing at night beside a worm in a bucket](docs/scene.png)
 
-**On a phone?** [Touch Bass](phone/README.md) is the same fish in a game you can only play by exercising: steps buy bait, calories buy rods, and workouts are fishing time.
+**On a phone?** [Touch Bass](phone/README.md) is the same fish in an idle game that runs on exercise: steps buy bait, calories buy rods, and workouts are fishing energy.
 
 ## Install
 

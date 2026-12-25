@@ -25,11 +25,8 @@ const SCALE = [523, 659, 784, 1047, 1319, 1568, 2093, 2637]
 export const sound = {
   tap: () => play([{ f: 660, to: 880, long: 0.05, loud: 0.03 }]),
   cast: () => play([{ f: 300, to: 900, long: 0.22, type: 'triangle', loud: 0.08 }]),
-  perfect: () => play([{ f: 988, long: 0.08 }, { f: 1319, at: 0.07, long: 0.16 }]),
+  ding: () => play([{ f: 988, long: 0.08 }, { f: 1319, at: 0.07, long: 0.16 }]),
   plop: () => splash(0.1, 0.25),
-  bite: () => { splash(0.16); play([{ f: 880, long: 0.09, loud: 0.08 }, { f: 880, at: 0.12, long: 0.12, loud: 0.08 }]) },
-  tick: (u: number) => play([{ f: 300 + u * 700, long: 0.03, type: 'triangle', loud: 0.03 }]),
-  lost: () => play([{ f: 330, to: 160, long: 0.35, type: 'sawtooth', loud: 0.04 }]),
   buy: () => play([{ f: 784, long: 0.07 }, { f: 1047, at: 0.06, long: 0.07 }, { f: 1568, at: 0.12, long: 0.18 }]),
   nope: () => play([{ f: 180, long: 0.1 }, { f: 140, at: 0.1, long: 0.14 }]),
   win: (tier: number) => { splash(0.14); const n = Math.min(SCALE.length, 3 + Math.max(0, tier)); play(SCALE.slice(0, n).map((f, i) => ({ f, at: i * 0.075, long: i === n - 1 ? 0.6 : 0.12, loud: 0.055 }))); if (tier >= 4) play([{ f: 65, to: 40, long: 0.9, type: 'sine', loud: 0.3 }]) },

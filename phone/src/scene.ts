@@ -9,12 +9,9 @@ import type { Buf, RGB } from './pixels.ts'
 
 export type Act =
   | { kind: 'idle' }
-  | { kind: 'charge' }
-  | { kind: 'fly'; share: number }
   | { kind: 'wait' }
-  | { kind: 'bite' }
-  | { kind: 'reel'; pull: number }
-  | { kind: 'leap'; share: number; sprite: Sprite; finish: string | null }
+  /** A fish coming out of the water. Without one, it got away. */
+  | { kind: 'leap'; share: number; sprite: Sprite | null; finish: string | null }
 export type View = {
   now: number
   /** Row of the dock's top. The water starts just below. */
@@ -143,7 +140,7 @@ export function paintScene(b: Buf, v: View) {
   for (const x of [13, DOCK_END - 9]) { box(b, x, v.shore + 4, 5, H - v.shore, post); box(b, x + 3, v.shore + 4, 2, H - v.shore, hex('#6d3d27')); for (let y = sea + 1; y < H; y++) box(b, x, y, 5, 1, deep, 0.45) }
   for (let x = 8; x < DOCK_END; x++) { put(b, x, v.shore, lip); put(b, x, v.shore + 1, plank); put(b, x, v.shore + 2, (x - 8) % 9 === 8 ? under : plank); put(b, x, v.shore + 3, under); put(b, x, v.shore + 4, hex('#7d4a2c')) }
 
-  const act = v.act, isTight = act.kind === 'bite' || act.kind === 'reel', bx = bobAt(W), bobY = sea - 1 + Math.round(Math.sin(t * 2.2) * 0.8), wire: RGB = look.isNight ? [220, 226, 250] : [250, 252, 255]
+  const act = v.act, isTight = act.kind === 'leap' && act.share < 0.3, bx = bobAt(W), bobY = sea - 1 + Math.round(Math.sin(t * 2.2) * 0.8), wire: RGB = look.isNight ? [220, 226, 250] : [250, 252, 255]
   const bob = (x: number, y: number) => { box(b, x - 1, y - 3, 3, 2, [255, 74, 74]); box(b, x - 1, y - 1, 3, 2, [255, 255, 255]); put(b, x - 1, y - 3, [255, 160, 150]) }
 
   if (v.buddy !== null) {
@@ -153,20 +150,19 @@ export function paintScene(b: Buf, v: View) {
   }
 
   const who = slim(AVATARS[v.avatar]!), rod = RODS[v.rod]!, ax = 31, ay = v.shore - sizeOf(who).h * 2, hand = who.anchors.hand!, grip = rod.anchors.grip!
-  const shake = isTight ? Math.round(Math.sin(t * 40) * 0.7) : 0, ox = ax + (hand.x - grip.x) * 2 + shake, oy = ay + (hand.y - grip.y) * 2 + (act.kind === 'charge' ? 2 : 0)
-  const isBent = isTight || act.kind === 'charge', tip = (isBent && rod.anchors.tipbend) || rod.anchors.tip!, tx = ox + tip.x * 2 + 1, ty = oy + tip.y * 2 + 1
+  const shake = isTight ? Math.round(Math.sin(t * 40) * 0.7) : 0, ox = ax + (hand.x - grip.x) * 2 + shake, oy = ay + (hand.y - grip.y) * 2
+  const isBent = isTight, tip = (isBent && rod.anchors.tipbend) || rod.anchors.tip!, tx = ox + tip.x * 2 + 1, ty = oy + tip.y * 2 + 1
   stamp(b, who, ax, ay, { t, frame: poseAt(t), scale: 2 })
-  if (act.kind === 'idle' || act.kind === 'charge') { line(b, tx, ty, tx + Math.sin(t * 1.3) * 1.5, ty + 12, 0, wire); bob(Math.round(tx + Math.sin(t * 1.3) * 1.5), ty + 14) }
-  else if (act.kind === 'fly') { const u = act.share, x = tx + (bx - tx) * u, y = ty + (bobY - ty) * u * u - Math.sin(u * Math.PI) * 26; line(b, tx, ty, x, y, -0.3, wire); bob(Math.round(x), Math.round(y)) }
-  else if (act.kind !== 'leap') {
-    const x = act.kind === 'reel' ? bx - act.pull * 26 + Math.round(Math.sin(t * 9) * 3) : bx, y = isTight ? bobY + 3 : bobY
+  if (act.kind === 'idle') { line(b, tx, ty, tx + Math.sin(t * 1.3) * 1.5, ty + 12, 0, wire); bob(Math.round(tx + Math.sin(t * 1.3) * 1.5), ty + 14) }
+  else {
+    const x = bx, y = isTight ? bobY + 3 : bobY
     line(b, tx, ty, x, y - 2, isTight ? 0 : 0.45, wire); bob(x, y)
     if (isTight) for (let i = 0; i < 12; i++) { const u = (t * 2.4 + noise(i)) % 1, d = (noise(i + 7) - 0.5) * 26; put(b, x + d * u, sea - 2 - Math.sin(u * Math.PI) * (5 + noise(i + 3) * 9), i % 3 ? foam : [255, 255, 255], 0.95) }
     else for (const r of [((t * 0.5) % 1), ((t * 0.5 + 0.5) % 1)]) for (const d of [-1, 1]) for (let k = 0; k < 3; k++) put(b, x + d * (2 + r * 9 + k), sea - 1, foam, 0.8 * (1 - r))
   }
   stamp(b, rod, ox, oy, { t, frame: isBent ? 'bend' : 'idle', scale: 2 })
-  if (act.kind === 'leap') {
-    const u = act.share, art = inFinish(act.sprite, act.finish), size = sizeOf(art), scale = size.w <= 22 ? 2 : 1, w = size.w * scale, h = size.h * scale, x = bx - 24 + (52 - (bx - 24)) * u, y = sea - Math.sin(u * Math.PI * 0.8) * 62
+  if (act.kind === 'leap' && act.sprite && !isTight) {
+    const u = (act.share - 0.3) / 0.7, art = inFinish(act.sprite, act.finish), size = sizeOf(art), scale = size.w <= 22 ? 2 : 1, w = size.w * scale, h = size.h * scale, x = bx - 24 + (52 - (bx - 24)) * u, y = sea - Math.sin(u * Math.PI * 0.8) * 62
     for (let i = 0; i < 14; i++) { const d = (noise(i + 7) - 0.5) * 34; if (u < 0.6) put(b, bx - 22 + d * u * 2, sea - Math.sin(Math.min(1, u * 1.7) * Math.PI) * (8 + noise(i) * 18), foam, 0.95) }
     stamp(b, art, Math.round(x - w / 2), Math.round(y - h / 2), { t, frame: t % 0.24 > 0.12 ? 'idle2' : 'idle', scale })
   }

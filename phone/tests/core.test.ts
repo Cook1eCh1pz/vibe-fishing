@@ -4,9 +4,8 @@ import { RODS } from '../../hooks/art-data.ts'
 import { DEX } from '../../hooks/fish.ts'
 import * as core from '../src/core.ts'
 import { BAITS, GOALS, PLACES } from '../src/data.ts'
-import { newReel, reelEnd, stepReel } from '../src/reel.ts'
 
-const NOON = new Date(2026, 11, 25, 12).getTime(), TODAY = '2026-12-25'
+const MIN = 60_000, NOON = new Date(2026, 11, 25, 12).getTime(), TODAY = '2026-12-25'
 const fresh = (over: Partial<core.Save> = {}): core.Save => ({ ...core.newSave(), ms: 0, bag: {}, ...over })
 
 test('health pays steps, calories and minutes into three separate wallets', () => {
@@ -51,7 +50,6 @@ test('a clock left running stops after three hours, and a day has a ceiling', ()
   assert.equal(core.credit(fresh({ hasWatch: true }), { [TODAY]: { steps: 90_000, kcal: 9_000, min: 900 } }, NOON).gained.min, 240)
 })
 
-const MIN = 60_000
 test('Health seeing a timed workout before it is finished does not pay it twice', () => {
   let s = core.credit(fresh({ hasWatch: true }), { [TODAY]: { steps: 0, kcal: 50, min: 10 } }, NOON).save
   s = core.startWorkout(s, 'gym', NOON)
@@ -72,11 +70,6 @@ test('without a Watch, gym and walking add up in either order', () => {
   assert.equal(gym(core.credit(fresh(), walk, NOON).save).total.min, 110)
   assert.equal(core.credit(gym(core.credit(fresh(), walk, NOON).save), walk, NOON + 61 * MIN).gained.min, 0)
 })
-test('the workout clock and the fishing clock never run together', () => {
-  const s = core.startWorkout(fresh({ ms: 1e6, bag: { worm: 5 } }), 'walk', NOON)
-  assert.equal(core.canCast(s), false)
-  assert.equal(core.quickCast(s, Math.random).ok, false)
-})
 test("yesterday's clipboard is not today's walk", () => {
   const e = { steps: 8_123, kcal: 400, min: 30 }, once = core.creditPasted(fresh({ hasWatch: true }), e, NOON)!
   assert.equal(once.gained.steps, 8_123)
@@ -91,10 +84,54 @@ test('Health pays from the day the game began, and switching the Watch setting d
   assert.equal(core.credit(core.setWatch(s.save, false, NOON), week, NOON).gained.min, 65)
 })
 
-test('no exercise, no fishing', () => {
-  assert.equal(core.canCast(fresh({ bag: { worm: 5 } })), false)
-  assert.equal(core.quickCast(fresh({ bag: { worm: 5 } }), Math.random).ok, false)
-  assert.equal(core.buddyFish(fresh(), 1e9, Math.random).caught, null)
+const angler = (over: Partial<core.Save> = {}) => fresh({ ms: 30 * MIN, bag: { worm: 1_000 }, seed: 7, ...over })
+const HOUR = 60 * MIN
+test('no exercise, no fishing: without energy nothing starts, however long you wait', () => {
+  const s = fresh({ bag: { worm: 5 }, buddies: 3 })
+  assert.equal(core.startFishing(s, NOON), s)
+  assert.equal(core.advance(s, NOON + 1_000 * HOUR).save, s)
+})
+test('energy unused is energy kept', () => assert.equal(core.advance(angler(), NOON + 9 * HOUR).save.ms, 30 * MIN))
+test('30 minutes of energy is 30 minutes of fishing, closed or open, and then it stops', () => {
+  const s = core.startFishing(angler(), NOON), closed = core.advance(s, NOON + 9 * HOUR)
+  assert.deepEqual([closed.save.ms, closed.save.fishing, closed.save.used], [0, null, 30 * MIN])
+  assert.ok(closed.save.caught > 60 && closed.save.caught < 160, `${closed.save.caught} fish`)
+  assert.ok(closed.bites.every(b => b.at <= NOON + 30 * MIN))
+  let open = s
+  for (let t = NOON; t <= NOON + 31 * MIN; t += 777) open = core.advance(open, t).save
+  assert.deepEqual({ ...open, rev: 0 }, { ...closed.save, rev: 0 }, 'watching changes nothing')
+})
+test('new energy is not spent on hours that have already passed', () => {
+  const s = core.advance(core.startFishing(angler(), NOON), NOON + 5 * HOUR).save, fed = core.credit({ ...s, hasWatch: true }, { [TODAY]: { steps: 0, kcal: 0, min: 20 } }, NOON + 5 * HOUR).save
+  assert.equal(core.advance(fed, NOON + 6 * HOUR).save.ms, 20 * MIN)
+})
+test('the very first bite always lands', () => { for (let seed = 0; seed < 200; seed++) assert.ok(core.advance(core.startFishing(angler({ seed }), NOON), NOON + 20_000).bites[0]!.caught!.tier >= 0) })
+test('stopping keeps the rest', () => {
+  const at = NOON + 10 * MIN, s = core.stopFishing(core.advance(core.startFishing(angler(), NOON), at).save, at)
+  assert.ok(Math.abs(s.ms - 20 * MIN) < 5)
+  assert.equal(core.advance(s, at + HOUR).save, s)
+})
+test('when the good bait runs out he goes on with crumbs', () => {
+  const s = core.advance(core.startFishing(angler({ bag: { worm: 3 } }), NOON), NOON + HOUR).save
+  assert.deepEqual([s.bait, s.bag.worm], ['crumb', 0])
+  assert.ok(s.caught > 20)
+})
+test('buddies fish while you do, and only then', () => {
+  const bites = core.advance(core.startFishing(angler({ buddies: 5 }), NOON), NOON + 9 * HOUR).bites.filter(b => b.who === 'buddy')
+  assert.equal(bites.length, Math.floor(30 * MIN / core.buddyPace(5)))
+})
+test('better rods and stickier bait land more bites', () => {
+  assert.ok(core.chanceOf(angler({ rods: 50, rod: 49 })) > core.chanceOf(angler()))
+  assert.ok(core.chanceOf(angler({ bait: 'sock' })) > core.chanceOf(angler()) + 0.2)
+})
+test('a clock set back does not break or refund anything', () => {
+  const s = core.advance(core.startFishing(angler(), NOON), NOON + 5 * MIN).save
+  assert.ok(core.advance(s, NOON - HOUR).save.ms <= s.ms)
+  assert.ok(core.energyLeft(s, NOON - HOUR) <= s.ms)
+})
+test('a week away is worked out quickly', () => {
+  const t = performance.now(), s = core.advance(core.startFishing(angler({ ms: 28 * HOUR, buddies: 11, rods: 50, rod: 49, bait: 'preworkout', bag: { preworkout: 1e6 } }), NOON), NOON + 168 * HOUR).save
+  assert.ok(s.caught > 10_000 && performance.now() - t < 1_500, `${s.caught} fish in ${Math.round(performance.now() - t)} ms`)
 })
 
 test('rods cost calories, bait costs steps, luck and buddies cost coins', () => {
@@ -104,11 +141,6 @@ test('rods cost calories, bait costs steps, luck and buddies cost coins', () => 
   assert.deepEqual([core.buyLuck(s).coins, core.buyBuddy(s).coins, core.buyBuddy(s).kcal], [850, 600, 1_000])
   const broke = fresh()
   for (const buy of [core.buyRod, core.buyLuck, core.buyBuddy, (x: core.Save) => core.buyBait(x, 'worm', 1)]) assert.equal(buy(broke), broke)
-})
-
-test('a cast uses one bait, and crumbs never run out', () => {
-  assert.equal(core.castOff(fresh({ bag: { worm: 3 } }), false, () => 0.99).bag.worm, 2)
-  assert.equal(core.baitLeft(core.castOff(fresh({ bait: 'crumb' }), false, () => 0.99)), Infinity)
 })
 
 test('odds add up to one, and better bait finds rarer fish', () => {
@@ -134,12 +166,12 @@ test('a broken save is refused or repaired, never trusted', () => {
 })
 test('a real save survives a round trip', () => {
   let s = core.credit(core.newSave(), { [TODAY]: { steps: 9_000, kcal: 500, min: 40 } }, NOON).save
-  s = core.land(core.buyBait(core.buyRod(s), 'shrimp', 10), core.rollCatch(s, core.seeded(3), { noJunk: true }))
+  s = core.advance(core.startFishing(core.buyBait(core.buyRod(s), 'shrimp', 10), NOON), NOON + 5 * MIN).save
   assert.deepEqual(core.openSave(JSON.parse(JSON.stringify(s))), s)
 })
 
 test('every goal can be reached and pays once', () => {
-  const all = fresh({ caught: 1e6, perfects: 1e6, rods: 50, total: { steps: 1e7, kcal: 1e7, min: 1e7 }, dex: Object.fromEntries(DEX.map(d => [d.sprite.name, 1])) })
+  const all = fresh({ caught: 1e6, used: 1e9, rods: 50, total: { steps: 1e7, kcal: 1e7, min: 1e7 }, dex: Object.fromEntries(DEX.map(d => [d.sprite.name, 1])) })
   const done = GOALS.reduce((s, g) => core.claimGoal(s, g.id), all)
   assert.equal(done.goals.length, GOALS.length)
   assert.equal(core.claimGoal(done, 'c1'), done)
@@ -151,25 +183,3 @@ test('places open with lifetime steps, not with the wallet', () => {
   assert.equal(core.goTo(fresh({ total: { steps: PLACES[1]!.steps, kcal: 0, min: 0 } }), 1).place, 1)
 })
 
-/** A person with a slow thumb: reacts 0.18 s late and is a bit sloppy. */
-export function playReel(tier: number, rod: number, hold: number, rng: core.Rng) {
-  let r = newReel({ tier, control: core.controlOf(rod), power: core.powerOf(rod), hold, calm: 1 }), t = 0
-  const seen: { at: number; fish: number; bar: number; speed: number }[] = []
-  let isHeld = false
-  while (reelEnd(r) === 'playing' && t < 60) {
-    seen.push({ at: t, fish: r.fish, bar: r.bar, speed: r.speed })
-    const old = seen.find(p => p.at >= t - 0.18)!
-    isHeld = old.bar + old.speed * 0.35 < old.fish + (rng() - 0.5) * 0.1
-    r = stepReel(r, 1 / 60, isHeld, rng); t += 1 / 60
-  }
-  return { end: reelEnd(r), t }
-}
-test('reeling is easy at first, tense later, and never endless', () => {
-  const rng = core.seeded(11), run = (tier: number, rod: number, hold = 0.05) => { const all = Array.from({ length: 200 }, () => playReel(tier, rod, hold, rng)); return { wins: all.filter(x => x.end === 'landed').length / 200, time: all.reduce((a, x) => a + x.t, 0) / 200, longest: Math.max(...all.map(x => x.t)) } }
-  const table = [0, 2, 4, 6, 9].map(t => ({ tier: t, starter: run(t, 0), fitting: run(t, Math.min(49, t * 5 + 2), 0.12) }))
-  if (process.env.SHOW) console.dir(table, { depth: 4 })
-  assert.ok(table[0]!.starter.wins > 0.9)
-  for (const row of table) { assert.ok(row.fitting.wins > 0.6, `tier ${row.tier} with a fitting rod: ${row.fitting.wins}`); assert.ok(row.fitting.longest < 45) }
-  const idle = Array.from({ length: 50 }, () => { let r = newReel({ tier: 2, control: 0.25, power: 1, hold: 0, calm: 1 }); for (let i = 0; i < 3600 && reelEnd(r) === 'playing'; i++) r = stepReel(r, 1 / 60, false, rng); return reelEnd(r) })
-  assert.ok(idle.filter(e => e === 'lost').length > 45, 'doing nothing must lose the fish')
-})
