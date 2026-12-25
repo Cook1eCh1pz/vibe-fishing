@@ -14,4 +14,9 @@ await build({ ...common, entryPoints: [`${root}/src/main.ts`], outfile: `${dist}
 await build({ ...common, entryPoints: [`${root}/src/core-js.ts`], globalName: 'TouchBass', outfile: `${dist}/core.js` })
 const version = createHash('sha256').update(['game.js', 'style.css', 'index.html'].map(f => readFileSync(`${dist}/${f}`)).join('')).digest('hex').slice(0, 10)
 writeFileSync(`${dist}/sw.js`, readFileSync(`${dist}/sw.js`, 'utf8').replace('VERSION', version))
+// One file with everything inside, for places that take a single page.
+const read = f => readFileSync(`${dist}/${f}`, 'utf8'), font = readFileSync(`${dist}/lilita.woff2`).toString('base64')
+writeFileSync(`${root}/touch-bass.html`, read('index.html').replace(/<link rel="(manifest|apple-touch-icon|icon)".*\n/g, '')
+  .replace('<link rel="stylesheet" href="style.css">', () => `<style>${read('style.css').replace('url(lilita.woff2)', `url(data:font/woff2;base64,${font})`)}</style>`)
+  .replace('<script src="game.js"></script>', () => `<script>${read('game.js').replace(/<\/script/g, '<\\/script')}</script>`))
 console.log(`dist/ ready, version ${version}, game.js ${Math.round(readFileSync(`${dist}/game.js`).length / 1024)} KB`)
