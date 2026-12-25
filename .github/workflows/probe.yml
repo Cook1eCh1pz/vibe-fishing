@@ -1,0 +1,33 @@
+name: Probe
+on: { push: { branches: [touch-bass], paths: ['.github/workflows/probe.yml', 'phone/shortcut/**'] } }
+permissions: { contents: read }
+jobs:
+  probe:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          sw_vers; xcodebuild -version; ls /Applications | grep -i xcode; which xcodegen
+          xcrun simctl list runtimes; xcrun simctl list devices available | grep -i iphone | head -20
+      - name: Sign
+        if: always()
+        run: |
+          python3 phone/shortcut/build.py "Touch Bass Sync.shortcut"
+          plutil -lint "Touch Bass Sync.shortcut" || true
+          shortcuts sign --mode anyone --input "Touch Bass Sync.shortcut" --output signed.shortcut; echo "exit $?"
+          ls -la; head -c 4 signed.shortcut | xxd
+      - name: Health names
+        if: always()
+        run: |
+          B=/System/Library/PrivateFrameworks/WorkflowKit.framework
+          find $B/ /System/Library/PrivateFrameworks/ContentKit.framework/ -iname '*health*' 2>/dev/null | head
+          find $B/ -name '*.plist' | grep -i action | head
+          for f in $(find $B/ -name 'WFActions.plist' -o -name '*Actions*.plist'); do plutil -convert json -o - "$f" 2>/dev/null | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)
+          for k,v in d.items():
+              if 'health' in k.lower(): print(k, json.dumps(v)[:2500])
+          " ; done
+          find / -name '*.strings' -o -name '*.loctable' 2>/dev/null | grep -iE 'health|WorkflowKit|ContentKit' | head -20
