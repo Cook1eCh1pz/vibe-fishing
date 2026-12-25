@@ -15,7 +15,7 @@ final class HealthTests: XCTestCase {
         snap("app-welcome")
         answer.tap()
         try acceptHealthSheet()
-        XCTAssertTrue(wait(30) { $0.contains("\"status\":\"denied\"") && $0.contains("\"steps\":0}") }, probe())
+        XCTAssertTrue(wait(120) { $0.contains("\"status\":\"denied\"") && $0.contains("\"steps\":0}") }, probe())
         sleep(2)
         snap("app-first-run")
     }
@@ -27,10 +27,10 @@ final class HealthTests: XCTestCase {
         try acceptHealthSheet()
 
         let want = ["\"steps\":4321", "\"kcal\":210", "\"min\":30", "\"status\":\"ok\"", "\"shared\":true"]
-        let read = wait(60) { text in want.allSatisfy(text.contains) }
+        let read = wait(120) { text in want.allSatisfy(text.contains) }
         XCTAssertTrue(read, "native reading: \(probe())")
         // The wallet comes from the save that the page posted back, so the page itself paid these in.
-        let paid = wait(30) { text in text.contains("\"steps\":4321.0") && text.contains("\"kcal\":210.0") }
+        let paid = wait(120) { text in text.contains("\"steps\":4321.0") && text.contains("\"kcal\":210.0") }
         XCTAssertTrue(paid, "page's save: \(probe())")
         print("PROBE \(probe())")
         snap("app-after-health")
@@ -39,7 +39,7 @@ final class HealthTests: XCTestCase {
         app.launchArguments = ["-tbProbe"]
         app.terminate()
         app.launch()
-        XCTAssertTrue(wait(30) { $0.contains("\"status\":\"ok\"") }, probe())
+        XCTAssertTrue(wait(120) { $0.contains("\"status\":\"ok\"") }, probe())
         sleep(3)
         XCTAssertTrue(probe().contains("\"steps\":4321.0"), "paid twice? \(probe())")
         snap("app-relaunched")

@@ -55,6 +55,12 @@ jobs:
             -derivedDataPath build/dd -resultBundlePath "build/$RESULT.xcresult" -only-testing:"$ONLY" | tee "build/$RESULT.log" \
             | grep -vE "^\s*(/Applications|cd |export |builtin)" | tail -400
         env: { RESULT: unit, ONLY: TouchBassTests }
+      # Health's permission sheet comes from another process, and it can open empty until that has run once.
+      - name: Wake Apple Health
+        run: |
+          xcrun simctl launch "$SIM" com.apple.Health || true
+          sleep 25
+          xcrun simctl terminate "$SIM" com.apple.Health || true
       - name: Apple Health reaches the page
         run: *run-tests
         env: { RESULT: health, ONLY: TouchBassUITests/HealthTests }
