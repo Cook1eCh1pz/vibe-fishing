@@ -86,7 +86,7 @@ jobs:
             node -e '
               const fs = require("fs"), [dir, to] = process.argv.slice(1)
               for (const t of JSON.parse(fs.readFileSync(dir + "/manifest.json"))) for (const a of t.attachments)
-                fs.copyFileSync(dir + "/" + a.exportedFileName, to + "/" + a.suggestedHumanReadableName.replace(/_\d+_[0-9A-F-]{36}/, ""))' "$out" build/shots
+                fs.copyFileSync(dir + "/" + a.exportedFileName, to + "/" + a.suggestedHumanReadableName.replace(/_\d+_[0-9A-F-]{36}/, "").replace(/[^\w.-]+/g, "-"))' "$out" build/shots
           done
           ls -la build/shots
           # Small copies in the log, for reading a run from a phone or through a proxy that blocks artifact storage.

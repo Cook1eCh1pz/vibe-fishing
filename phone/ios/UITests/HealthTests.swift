@@ -48,7 +48,13 @@ final class HealthTests: XCTestCase {
     private func acceptHealthSheet() throws {
         let allow = app.buttons["UIA.Health.Allow.Button"]
         let all = app.descendants(matching: .any)["UIA.Health.AuthSheet.AllCategoryButton"]
-        if !all.waitForExistence(timeout: 60) { print("SHEET\n\(app.debugDescription)") }
+        // On a slow simulator iOS now and then opens its Health sheet empty. A second launch asks again.
+        if !all.waitForExistence(timeout: 60) {
+            print("SHEET\n\(app.debugDescription)")
+            app.terminate()
+            app.launch()
+            _ = all.waitForExistence(timeout: 60)
+        }
         XCTAssertTrue(all.exists, "the Health sheet did not appear")
         snap("health-sheet")
         all.tap()
