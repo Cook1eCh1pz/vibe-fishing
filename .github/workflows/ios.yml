@@ -1,0 +1,211 @@
+name: iPhone app
+
+on:
+  push:
+    branches: [main, 'touch-bass*']
+    paths: ['phone/**', 'art/**', 'hooks/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: phone/ios
+
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - &game
+        name: Build the web game
+        run: scripts/prepare.sh
+      - &project
+        name: Make the Xcode project
+        run: |
+          brew install -q xcodegen
+          xcodegen generate
+      - name: Pick and start a simulator
+        run: |
+          id=$(xcrun simctl list devices available -j | node -e '
+            const all = Object.entries(JSON.parse(require("fs").readFileSync(0)).devices).filter(([k]) => /iOS/.test(k)).flatMap(([, v]) => v)
+            console.log((all.find(d => d.name === "iPhone 17 Pro") ?? all.find(d => /^iPhone 1\d Pro$/.test(d.name)) ?? all[0]).udid)')
+          echo "SIM=$id" >> "$GITHUB_ENV"
+          xcrun simctl boot "$id" && xcrun simctl bootstatus "$id" -b
+          xcrun simctl status_bar "$id" override --time 9:41 --batteryState charged --batteryLevel 100
+      - name: Build for the simulator
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project TouchBass.xcodeproj -scheme TouchBass -destination "id=$SIM" \
+            -derivedDataPath build/dd | tee build/build.log | grep -E "error:|warning:|BUILD|\*\*" || { tail -60 build/build.log; exit 1; }
+          # The .ipa job looks for this name to prove test code stays out of Release, so it must be findable here.
+          strings -a build/dd/Build/Products/Debug-iphonesimulator/TouchBass.app/TouchBass.debug.dylib | grep -q DebugProbe
+      - name: Unit tests and widget pictures
+        run: &run-tests |
+          set -o pipefail
+          xcodebuild test-without-building -project TouchBass.xcodeproj -scheme TouchBass -destination "id=$SIM" \
+            -derivedDataPath build/dd -resultBundlePath "build/$RESULT.xcresult" -only-testing:"$ONLY" | tee "build/$RESULT.log" \
+            | grep -vE "^\s*(/Applications|cd |export |builtin)" | tail -400
+        env: { RESULT: unit, ONLY: TouchBassTests }
+      - name: Apple Health reaches the page
+        run: *run-tests
+        env: { RESULT: health, ONLY: TouchBassUITests/HealthTests }
+      - name: Widget on the Home Screen
+        # Drives Apple's own widget gallery, which can change under us, so it reports but does not block.
+        continue-on-error: true
+        run: *run-tests
+        env: { RESULT: home, ONLY: TouchBassUITests/HomeScreenTests }
+      - name: Runs without its entitlements
+        # What most sideload signers leave: no HealthKit, no App Group. The app has to start and say so.
+        run: |
+          xcodebuild build -quiet -project TouchBass.xcodeproj -scheme TouchBass -destination "id=$SIM" \
+            -derivedDataPath build/bare CODE_SIGN_ENTITLEMENTS=
+          xcrun simctl uninstall "$SIM" com.cook1ech1pz.touchbass
+          xcrun simctl install "$SIM" build/bare/Build/Products/Debug-iphonesimulator/TouchBass.app
+          xcrun simctl launch --stdout="$PWD/build/bare.out" --stderr="$PWD/build/bare.out" "$SIM" com.cook1ech1pz.touchbass -tbProbe
+          sleep 20
+          mkdir -p build/shots && xcrun simctl io "$SIM" screenshot build/shots/app-without-entitlements.png
+          xcrun simctl spawn "$SIM" log show --last 1m --predicate 'process == "TouchBass" AND (eventMessage BEGINSWITH "PROBE" OR eventMessage BEGINSWITH "health:")' --style compact | tee build/bare.log
+          grep -q '"status":"unavailable"' build/bare.log
+          xcrun simctl spawn "$SIM" launchctl list | grep -q com.cook1ech1pz.touchbass
+      - name: Collect pictures
+        if: always()
+        run: |
+          mkdir -p build/shots
+          for r in build/*.xcresult; do
+            out=$(mktemp -d)
+            xcrun xcresulttool export attachments --path "$r" --output-path "$out" || continue
+            node -e '
+              const fs = require("fs"), [dir, to] = process.argv.slice(1)
+              for (const t of JSON.parse(fs.readFileSync(dir + "/manifest.json"))) for (const a of t.attachments)
+                fs.copyFileSync(dir + "/" + a.exportedFileName, to + "/" + a.suggestedHumanReadableName.replace(/_\d+_[0-9A-F-]{36}/, ""))' "$out" build/shots
+          done
+          ls -la build/shots
+          # Small copies in the log, for reading a run from a phone or through a proxy that blocks artifact storage.
+          for f in build/shots/*.png; do
+            sips -s format jpeg -s formatOptions 70 -Z 900 "$f" --out /tmp/s.jpg >/dev/null
+            echo "SHOT $(basename "$f" .png) $(base64 -i /tmp/s.jpg)"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: screenshots, path: phone/ios/build/shots, if-no-files-found: ignore }
+
+  ipa:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - *game
+      - *project
+      - name: Build for the iPhone, unsigned
+        run: |
+          set -o pipefail
+          xcodebuild build -project TouchBass.xcodeproj -scheme TouchBass -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} | tee build/build.log | grep -E "error:|warning:|\*\*" || { tail -60 build/build.log; exit 1; }
+      - name: Package TouchBass.ipa
+        run: |
+          mkdir -p build/Payload
+          app=build/Payload/TouchBass.app
+          cp -R build/dd/Build/Products/Release-iphoneos/TouchBass.app "$app"
+          # Ad-hoc: worth nothing to an iPhone, but it carries the entitlements for the sideload signer to read.
+          codesign -f -s - --entitlements Generated/Widget.entitlements "$app/PlugIns/TouchBassWidget.appex"
+          codesign -f -s - --entitlements Generated/App.entitlements "$app"
+          (cd build && zip -qry TouchBass.ipa Payload)
+      - name: Check the package
+        run: |
+          app=build/Payload/TouchBass.app
+          codesign --verify --deep --strict --verbose=2 "$app"
+          for b in "$app" "$app/PlugIns/TouchBassWidget.appex"; do
+            codesign -d --entitlements - --xml "$b" 2>/dev/null | plutil -p - | tee /tmp/ents
+            grep -q healthkit /tmp/ents && grep -q group.com.cook1ech1pz.touchbass /tmp/ents
+            plutil -p "$b/Info.plist" | grep -E "NSHealth|NSMotion|BundleIdentifier|BundleVersion|MinimumOS"
+            if plutil -extract NSHealthUpdateUsageDescription raw "$b/Info.plist"; then echo "::error::Release must not ask to write Health data"; exit 1; fi
+            lipo -archs "$b/$(plutil -extract CFBundleExecutable raw "$b/Info.plist")"
+          done
+          if strings -a "$app/TouchBass" | grep -q DebugProbe; then echo "::error::debug code in Release"; exit 1; fi
+          test -f "$app/dist/index.html" && test -f "$app/PlugIns/TouchBassWidget.appex/core.js"
+          # Without this the CAST button is drawn but dead.
+          grep -q CastIntent "$app/PlugIns/TouchBassWidget.appex/Metadata.appintents/extract.actionsdata"
+          ls -la build/TouchBass.ipa
+      - uses: actions/upload-artifact@v4
+        with: { name: TouchBass.ipa, path: phone/ios/build/TouchBass.ipa, if-no-files-found: error }
+
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: [test, ipa]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    defaults: { run: { working-directory: . } }
+    steps:
+      - uses: actions/download-artifact@v5
+        with: { name: TouchBass.ipa }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          notes="Unsigned build ${{ github.run_number }} from ${{ github.sha }}. A sideload signer has to sign it before an iPhone will open it."
+          if gh release view touch-bass-latest >/dev/null 2>&1; then
+            gh release upload touch-bass-latest TouchBass.ipa --clobber
+            gh release edit touch-bass-latest --notes "$notes"
+          else
+            gh release create touch-bass-latest TouchBass.ipa --target "${{ github.sha }}" --title "Touch Bass" --notes "$notes" --latest=false
+          fi
+
+  # TestFlight needs a paid Apple Developer account. Nobody has run this part yet: there was no account to try it with.
+  testflight-ready:
+    if: github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: . } }
+    outputs: { go: "${{ steps.check.outputs.go }}" }
+    steps:
+      - id: check
+        env:
+          HAVE: ${{ secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' && secrets.ASC_KEY_P8 != '' && secrets.APPLE_TEAM_ID != '' }}
+        run: |
+          echo "go=$HAVE" >> "$GITHUB_OUTPUT"
+          [ "$HAVE" = true ] || echo "::notice::TestFlight skipped: the Apple secrets are not set."
+
+  testflight:
+    needs: testflight-ready
+    if: needs.testflight-ready.outputs.go == 'true'
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - *game
+      - *project
+      - name: Archive, sign and upload
+        env:
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          key="$RUNNER_TEMP/AuthKey_$KEY_ID.p8"
+          trap 'rm -f "$key"' EXIT
+          (umask 077; printf '%s' "$KEY_P8" > "$key")
+          auth=(-allowProvisioningUpdates -authenticationKeyPath "$key" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID")
+          xcodebuild archive -project TouchBass.xcodeproj -scheme TouchBass -destination 'generic/platform=iOS' \
+            -archivePath build/TouchBass.xcarchive DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic \
+            CODE_SIGN_IDENTITY="Apple Development" CURRENT_PROJECT_VERSION=${{ github.run_number }} "${auth[@]}"
+          plutil -create xml1 build/export.plist
+          plutil -insert method -string app-store-connect build/export.plist
+          plutil -insert destination -string upload build/export.plist
+          plutil -insert teamID -string "$TEAM_ID" build/export.plist
+          xcodebuild -exportArchive -archivePath build/TouchBass.xcarchive -exportPath build/export \
+            -exportOptionsPlist build/export.plist "${auth[@]}"
