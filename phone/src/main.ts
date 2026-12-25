@@ -58,7 +58,7 @@ function catchUp() {
   if (core.levelOf(s.xp) > core.levelOf(was.xp)) toast(`Level ${core.levelOf(s.xp)}!`, '#6f7dff')
   if (was.bait !== s.bait) toast('Out of that bait. He went on with crumbs.', '#d58a10')
   const isDone = was.fishing !== null && s.fishing === null
-  if (bites.length > 6 || (bites.length > 0 && now() - bites[0]!.at > 25_000)) { if (bites.some(b => b.caught)) openModal(away(bites, isDone)); return }
+  if (bites.length > 6 || (bites.length > 0 && now() - bites[0]!.at > 25_000)) { if (modal.hidden && bites.some(b => b.caught)) openModal(away(bites, isDone)); return }
   const mine = bites.findLast(b => b.who === 'you')
   if (mine) {
     leap = { from: now(), caught: mine.caught }
