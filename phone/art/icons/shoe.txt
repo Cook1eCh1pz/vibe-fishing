@@ -1,0 +1,22 @@
+name shoe
+about .
+color o #12315e
+color b #36a5ff
+color l #9fdcff
+color w #ffffff
+color r #ff5a5a
+color d #1f74d0
+anchor grip 6,6
+frame idle
+............
+.ooo........
+obblo.......
+obbblo......
+obwbbloo....
+obbwbbbloo..
+obbbwbbbblo.
+odbbbbwbbbbo
+oddbbbbbbbbo
+owwwwwwwwwwo
+orrrrrrrrrro
+.oooooooooo.

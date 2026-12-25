@@ -1,0 +1,22 @@
+name Creatine Cricket
+about .
+color o #23461e
+color g #66b83c
+color l #b4ec74
+color d #3f8a2c
+color e #ff4b3a
+color k #1a2616
+anchor grip 6,6
+frame idle
+.o......o...
+..o....o....
+...oooo.....
+..oglleo.o..
+..oggggo.oo.
+.oglllggodo.
+oggggggdogo.
+oddgggddogo.
+.oddddoodo..
+..o.o..odo..
+.o..o...oo..
+............

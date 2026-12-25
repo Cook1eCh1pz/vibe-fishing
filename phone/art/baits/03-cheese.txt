@@ -1,0 +1,21 @@
+name Cheese Cube
+about .
+color o #a8631a
+color y #ffd046
+color l #fff0a0
+color d #e89f24
+color h #c97f16
+anchor grip 6,6
+frame idle
+............
+............
+.....ooooo..
+...oolllllo.
+..ollllllyo.
+.ooooooooyo.
+.oyyyyyydyo.
+.oyhhyyydyo.
+.oyhhyyhdyo.
+.oyyyyhhdo..
+.oyyyyyydo..
+.oooooooo...

@@ -1,0 +1,23 @@
+name Golden Worm
+about .
+color o #8a5200
+color p #ffc928
+color l #fff6b8
+color s #e6951a
+color e #3a2200
+color b #ffffff
+fx shimmer keys=pls color=#ffffff every=2.4 width=3
+anchor grip 6,6
+frame idle
+.b....oooo..
+bbb..opplpo.
+.b...opepeo.
+.....opppps.
+..oo.oppso..
+.oppoopso.b.
+.opppppso...
+.oslpppo....
+.ossooo...b.
+..oo.....bbb
+..........b.
+............

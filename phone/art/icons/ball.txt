@@ -1,0 +1,20 @@
+name ball
+about .
+color o #7a2d0a
+color r #ff8a34
+color l #ffc78a
+color d #d95f16
+anchor grip 6,6
+frame idle
+...oooooo...
+.oorlorrroo.
+.olrrorrrdo.
+orlrrorrrrdo
+orrorrorordo
+oooooooooooo
+orrorrorordo
+orrrrorrrrdo
+orrrrorrrddo
+.orrrorrddo.
+.oorroddooo.
+...oooooo...

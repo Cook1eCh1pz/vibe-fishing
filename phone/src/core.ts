@@ -1,0 +1,267 @@
+// The rules of Touch Bass as pure functions of a Save. No clock, storage or drawing in here.
+import { AVATARS, BUDDIES, RODS } from '../../hooks/art-data.ts'
+import { DEX, FINISHES, species, tier } from '../../hooks/fish.ts'
+import { weatherAt } from '../../hooks/sky.ts'
+import { BAITS, GOALS, JUNK, PLACES, WORKOUTS, baitOf, perkOf } from './data.ts'
+import type { Goal, WorkoutId } from './data.ts'
+
+export type Rng = () => number
+/** What exercise produces: steps, active calories, minutes. */
+export type Effort = { steps: number; kcal: number; min: number }
+export type Days = Record<string, Effort>
+export type Catch = { name: string; tier: number; finish: string | null; size: number; value: number; isNew: boolean }
+
+export type Save = {
+  v: 1
+  /** Grows with every change, so the app and the widget can tell which save is newer. */
+  rev: number
+  steps: number
+  kcal: number
+  /** Fishing time left, in milliseconds. */
+  ms: number
+  coins: number
+  total: Effort
+  /** How much of each day has been paid out already. Syncing twice pays once. */
+  days: Days
+  hasWatch: boolean
+  isOnboarded: boolean
+  isMuted: boolean
+  workout: { id: WorkoutId; from: number } | null
+  rods: number
+  rod: number
+  avatar: number
+  buddies: number
+  buddy: number
+  buddyMs: number
+  luck: number
+  bait: string
+  bag: Record<string, number>
+  place: number
+  xp: number
+  caught: number
+  perfects: number
+  dex: Record<string, number>
+  best: Record<string, number>
+  log: Catch[]
+  goals: string[]
+}
+
+const DAY_CAP: Effort = { steps: 40_000, kcal: 2_500, min: 240 }
+const DAYS_KEPT = 30
+const LAST_TIER = 15
+const BASE_VALUE = 10
+export const JUNK_CHANCE = 0.06
+export const PERFECT_LUCK = 1.5
+export const QUICK_CAST_MS = 60_000
+const NONE: Effort = { steps: 0, kcal: 0, min: 0 }
+
+export const newSave = (): Save => ({
+  v: 1, rev: 1, steps: 0, kcal: 0, ms: 3 * 60_000, coins: 0, total: NONE, days: {}, hasWatch: false, isOnboarded: false, isMuted: false, workout: null,
+  rods: 1, rod: 0, avatar: 0, buddies: 0, buddy: 0, buddyMs: 0, luck: 0, bait: 'worm', bag: { worm: 10 }, place: 0,
+  xp: 0, caught: 0, perfects: 0, dex: {}, best: {}, log: [], goals: [],
+})
+
+const num = (v: unknown, or: number, max = Number.MAX_SAFE_INTEGER) => (typeof v === 'number' && Number.isFinite(v) ? Math.min(max, Math.max(0, v)) : or)
+const int = (v: unknown, or: number, max?: number) => Math.floor(num(v, or, max))
+const counts = (v: unknown): Record<string, number> => Object.fromEntries(Object.entries(typeof v === 'object' && v ? v : {}).filter((e): e is [string, number] => typeof e[1] === 'number' && Number.isFinite(e[1]) && e[1] > 0))
+const effort = (v: unknown): Effort => { const e = (typeof v === 'object' && v ? v : {}) as Partial<Effort>; return { steps: int(e.steps, 0), kcal: int(e.kcal, 0), min: num(e.min, 0) } }
+
+/** Reads a stored or pasted save. Null when it is not one of ours. */
+export function openSave(stored: unknown): Save | null {
+  if (typeof stored !== 'object' || stored === null || (stored as Save).v !== 1) return null
+  const s = stored as Partial<Save>, fresh = newSave()
+  const rods = Math.max(1, int(s.rods, 1, RODS.length)), buddies = int(s.buddies, 0, BUDDIES.length), total = effort(s.total)
+  const isCatch = (c: unknown): c is Catch => typeof c === 'object' && c !== null && typeof (c as Catch).name === 'string' && typeof (c as Catch).tier === 'number' && typeof (c as Catch).value === 'number'
+  const workout = s.workout && WORKOUTS.some(w => w.id === s.workout!.id) && typeof s.workout.from === 'number' ? { id: s.workout.id, from: s.workout.from } : null
+  return {
+    v: 1, rev: int(s.rev, 1), steps: int(s.steps, 0), kcal: int(s.kcal, 0), ms: num(s.ms, 0), coins: int(s.coins, 0), total,
+    days: Object.fromEntries(Object.entries(typeof s.days === 'object' && s.days ? s.days : {}).filter(([k]) => isDay(k)).map(([k, v]) => [k, effort(v)])),
+    hasWatch: s.hasWatch === true, isOnboarded: s.isOnboarded === true, isMuted: s.isMuted === true, workout,
+    rods, rod: int(s.rod, 0, rods - 1), avatar: int(s.avatar, 0, AVATARS.length - 1), buddies, buddy: int(s.buddy, 0, Math.max(0, buddies - 1)), buddyMs: num(s.buddyMs, 0), luck: int(s.luck, 0, 500),
+    bait: BAITS.some(b => b.id === s.bait) ? s.bait! : fresh.bait, bag: counts(s.bag), place: placeOpen(int(s.place, 0, PLACES.length - 1), total.steps) ? int(s.place, 0) : 0,
+    xp: int(s.xp, 0), caught: int(s.caught, 0), perfects: int(s.perfects, 0), dex: counts(s.dex), best: counts(s.best),
+    log: Array.isArray(s.log) ? s.log.filter(isCatch).slice(0, 12) : [], goals: Array.isArray(s.goals) ? s.goals.filter(g => typeof g === 'string') : [],
+  }
+}
+const change = (s: Save, to: Partial<Save>): Save => ({ ...s, ...to, rev: s.rev + 1 })
+
+// --- Exercise in ---
+
+const isDay = (k: string) => /^\d{4}-\d{2}-\d{2}$/.test(k)
+export const dayOf = (now: number) => { const d = new Date(now); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }
+
+/** An iPhone alone records few exercise minutes, so without a Watch 100 steps count as a minute's walk. */
+function fillIn(e: Effort, hasWatch: boolean): Effort {
+  return hasWatch ? e : { steps: e.steps, kcal: Math.max(e.kcal, Math.floor(e.steps * 0.04)), min: Math.max(e.min, Math.floor(e.steps / 100)) }
+}
+const cap = (e: Effort): Effort => ({ steps: Math.min(DAY_CAP.steps, Math.floor(e.steps)), kcal: Math.min(DAY_CAP.kcal, Math.floor(e.kcal)), min: Math.min(DAY_CAP.min, Math.floor(e.min)) })
+
+function pay(s: Save, days: Days): { save: Save; gained: Effort } {
+  const gained = { ...NONE }, ledger = { ...s.days }
+  for (const [day, now] of Object.entries(days)) {
+    const paid = ledger[day] ?? NONE, next = { ...paid }
+    for (const k of ['steps', 'kcal', 'min'] as const) if (now[k] > paid[k]) { gained[k] += now[k] - paid[k]; next[k] = now[k] }
+    ledger[day] = next
+  }
+  if (!gained.steps && !gained.kcal && !gained.min) return { save: s, gained }
+  const kept = Object.fromEntries(Object.entries(ledger).sort(([a], [b]) => (a < b ? 1 : -1)).slice(0, DAYS_KEPT))
+  return {
+    gained,
+    save: change(s, {
+      steps: s.steps + gained.steps, kcal: s.kcal + gained.kcal, ms: s.ms + gained.min * 60_000, days: kept,
+      total: { steps: s.total.steps + gained.steps, kcal: s.total.kcal + gained.kcal, min: s.total.min + gained.min },
+    }),
+  }
+}
+
+/** Pays out day totals from Health. Only what a day has beyond its last sync counts, so it is safe to repeat. */
+export function credit(s: Save, days: Days, now: number): { save: Save; gained: Effort } {
+  const today = dayOf(now), oldest = dayOf(now - (DAYS_KEPT - 2) * 86_400_000)
+  const known = Object.entries(days).filter(([k]) => isDay(k) && k <= today && k >= oldest).map(([k, v]) => [k, cap(fillIn(effort(v), s.hasWatch))] as const)
+  return pay(s, Object.fromEntries(known))
+}
+
+export const startWorkout = (s: Save, id: WorkoutId, now: number): Save => change(s, { workout: { id, from: now } })
+export const dropWorkout = (s: Save): Save => change(s, { workout: null })
+export function workoutSoFar(s: Save, now: number): Effort {
+  if (!s.workout) return NONE
+  const { id, from } = s.workout, kind = WORKOUTS.find(w => w.id === id)!, min = Math.min(DAY_CAP.min, Math.max(0, now - from) / 60_000)
+  return { min: Math.floor(min), kcal: Math.floor(min * kind.kcal), steps: Math.floor(min * kind.steps) }
+}
+/** Ends the timed workout and adds it to today, on top of whatever today already paid. */
+export function finishWorkout(s: Save, now: number): { save: Save; gained: Effort } {
+  const did = workoutSoFar(s, now), day = dayOf(now), paid = s.days[day] ?? NONE
+  const total = { steps: paid.steps + did.steps, kcal: paid.kcal + did.kcal, min: paid.min + did.min }
+  return pay(dropWorkout(s), { [day]: cap(total) })
+}
+
+// --- Prices ---
+
+const neat = (n: number) => { const unit = 10 ** Math.max(0, Math.floor(Math.log10(n)) - 1); return Math.round(n / unit) * unit }
+/** In calories. The first rod is free. */
+export const rodPrice = (i: number) => (i === 0 ? 0 : neat(60 * 1.09 ** (i - 1)))
+/** In coins, as are upgrades. */
+export const buddyPrice = (i: number) => neat(400 * 2.3 ** i)
+export const luckPrice = (s: Save) => neat(150 * 1.42 ** s.luck)
+
+export const buyRod = (s: Save): Save => {
+  const price = rodPrice(s.rods)
+  return s.rods >= RODS.length || s.kcal < price ? s : change(s, { kcal: s.kcal - price, rods: s.rods + 1, rod: s.rods })
+}
+export const buyBuddy = (s: Save): Save => {
+  const price = buddyPrice(s.buddies)
+  return s.buddies >= BUDDIES.length || s.coins < price ? s : change(s, { coins: s.coins - price, buddies: s.buddies + 1, buddy: s.buddies })
+}
+export const buyLuck = (s: Save): Save => (s.coins < luckPrice(s) ? s : change(s, { coins: s.coins - luckPrice(s), luck: s.luck + 1 }))
+export const buyBait = (s: Save, id: string, count: number): Save => {
+  const price = baitOf(id).steps * count
+  return price === 0 || s.steps < price ? s : change(s, { steps: s.steps - price, bag: { ...s.bag, [id]: (s.bag[id] ?? 0) + count }, bait: baitLeft(s) > 0 && s.bait !== 'crumb' ? s.bait : id })
+}
+
+export const useRod = (s: Save, i: number): Save => (i < s.rods ? change(s, { rod: i }) : s)
+export const useBuddy = (s: Save, i: number): Save => (i < s.buddies ? change(s, { buddy: i }) : s)
+export const useBait = (s: Save, id: string): Save => change(s, { bait: baitOf(id).id })
+export const wearAvatar = (s: Save, i: number): Save => (i < AVATARS.length && levelOf(s.xp) >= avatarLevel(i) ? change(s, { avatar: i }) : s)
+export const placeOpen = (i: number, lifetimeSteps: number) => i < PLACES.length && lifetimeSteps >= PLACES[i]!.steps
+export const goTo = (s: Save, i: number): Save => (placeOpen(i, s.total.steps) ? change(s, { place: i }) : s)
+export const setFlags = (s: Save, flags: Partial<Pick<Save, 'hasWatch' | 'isMuted' | 'isOnboarded'>>): Save => change(s, flags)
+
+export const isGoalReady = (s: Save, g: Goal) => !s.goals.includes(g.id) && g.have(s) >= g.need
+export const claimGoal = (s: Save, id: string): Save => {
+  const g = GOALS.find(x => x.id === id)
+  if (!g || !isGoalReady(s, g)) return s
+  return change(s, { goals: [...s.goals, id], coins: s.coins + g.coins, bag: g.bait ? { ...s.bag, [g.bait[0]]: (s.bag[g.bait[0]] ?? 0) + g.bait[1] } : s.bag })
+}
+
+// --- Levels ---
+
+export const xpFor = (level: number) => Math.ceil(60 * (level - 1) ** 2.3)
+export const levelOf = (xp: number) => Math.floor((xp / 60) ** (1 / 2.3) + 1e-9) + 1
+const AVATAR_LEVELS = [1, 4, 8, 13, 19, 26, 34, 43, 53, 64, 77, 90]
+export const avatarLevel = (i: number) => AVATAR_LEVELS[i]!
+export const levelShare = (xp: number) => { const l = levelOf(xp), from = xpFor(l); return Math.min(1, (xp - from) / (xpFor(l + 1) - from)) }
+
+// --- Fishing ---
+
+/** Pieces of the chosen bait left. Crumbs never run out. */
+export const baitLeft = (s: Save, id = s.bait) => (baitOf(id).steps === 0 ? Infinity : s.bag[id] ?? 0)
+const perk = (s: Save, kind: string) => { const p = perkOf(s.rod); return p?.kind === kind ? p.amount : 0 }
+
+export const rodLuck = (i: number) => 1.09 ** i
+export const luckOf = (s: Save) => rodLuck(s.rod) * 1.1 ** s.luck * baitOf(s.bait).luck
+/** Share of the reel bar the player's marker covers. */
+export const controlOf = (rod: number) => 0.24 + 0.0035 * rod
+export const powerOf = (rod: number) => 1 + 0.02 * rod
+export const perfectZone = (s: Save) => Math.min(0.3, 0.12 * (1 + perk(s, 'perfect')))
+export const biteMs = (s: Save, now: number, rng: Rng) => ((2_200 + 3_800 * rng()) / baitOf(s.bait).speed) * (1 - perk(s, 'quick')) * (weatherAt(now) === 'rain' ? 0.75 : 1)
+export const fightOf = (s: Save) => 1 - perk(s, 'calm')
+
+/** The chance of each tier for the next fish. This is the roll itself, so the odds shown are the real ones. */
+export function oddsOf(s: Save, isPerfect = false, times = 1): number[] {
+  const luck = luckOf(s) * (isPerfect ? PERFECT_LUCK : 1) * times, bait = baitOf(s.bait), place = PLACES[s.place]!
+  const atLeast = (t: number) => (t > LAST_TIER ? 0 : luck / (luck + tier(t).oneIn - 1))
+  const aim = (t: number) => (bait.aim?.tiers.includes(t) ? bait.aim.times : 1) * (place.tiers.includes(t) ? place.times : 1)
+  const raw = Array.from({ length: LAST_TIER + 1 }, (_, t) => (atLeast(t) - atLeast(t + 1)) * aim(t)), sum = raw.reduce((a, b) => a + b, 0)
+  return raw.map(p => p / sum)
+}
+
+export function rollCatch(s: Save, rng: Rng, { isPerfect = false, luck = 1, noJunk = false } = {}): Catch {
+  if (!noJunk && rng() < JUNK_CHANCE) return { name: JUNK[Math.floor(rng() * JUNK.length)]!, tier: -1, finish: null, size: 1, value: 1, isNew: false }
+  const odds = oddsOf(s, isPerfect, luck)
+  let left = rng(), t = 0
+  while (t < LAST_TIER && (left -= odds[t]!) >= 0) t++
+  const name = species(t, rng()), finish = FINISHES.find(f => rng() < (1 + perk(s, 'finish')) / f.oneIn) ?? null
+  const size = Math.round((0.5 + 1.8 * rng() ** 2.2) * 100) / 100
+  return { name, tier: t, finish: finish?.name ?? null, size, value: Math.max(1, Math.round(BASE_VALUE * 2.8 ** t * 1.06 ** s.rod * size * (finish?.times ?? 1) * (1 + perk(s, 'value')))), isNew: !(name in s.dex) }
+}
+export const xpOf = (c: Catch) => (c.tier < 0 ? 3 : Math.round(10 * 1.7 ** c.tier) * (c.isNew ? 5 : 1))
+
+export const land = (s: Save, c: Catch): Save => change(s, {
+  coins: s.coins + c.value, caught: s.caught + 1, xp: s.xp + xpOf(c),
+  ...(c.tier >= 0 && { dex: { ...s.dex, [c.name]: (s.dex[c.name] ?? 0) + 1 }, best: { ...s.best, [c.name]: Math.max(s.best[c.name] ?? 0, c.size) } }),
+  log: [{ ...c, isNew: false }, ...s.log].slice(0, 12),
+})
+/** A second fish from the rod's perk, or null. */
+export const rollDouble = (s: Save, rng: Rng): Catch | null => (rng() < perk(s, 'double') ? rollCatch(s, rng, { noJunk: true }) : null)
+
+export const canCast = (s: Save) => s.ms > 0 && baitLeft(s) > 0
+/** Puts the bait on the hook. The rod's perk may hand it back. */
+export function castOff(s: Save, isPerfect: boolean, rng: Rng): Save {
+  const isFree = baitOf(s.bait).steps === 0 || rng() < perk(s, 'saver')
+  return change(s, { bag: isFree ? s.bag : { ...s.bag, [s.bait]: Math.max(0, (s.bag[s.bait] ?? 0) - 1) }, perfects: s.perfects + (isPerfect ? 1 : 0) })
+}
+export const spendTime = (s: Save, ms: number): Save => change(s, { ms: Math.max(0, s.ms - ms) })
+
+/** The buddy only fishes while you do: it shares your fishing time instead of earning in your sleep. */
+export const buddyPace = (buddies: number) => 60_000 * 0.86 ** Math.max(0, buddies - 1)
+export function buddyFish(s: Save, ms: number, rng: Rng): { save: Save; caught: Catch | null } {
+  if (s.buddies === 0) return { save: s, caught: null }
+  const at = s.buddyMs + ms
+  if (at < buddyPace(s.buddies)) return { save: { ...s, buddyMs: at }, caught: null }
+  const caught = rollCatch({ ...s, bait: 'worm' }, rng, { luck: 0.5 })
+  return { save: { ...land(s, caught), buddyMs: 0 }, caught }
+}
+
+export type QuickCast = { save: Save; ok: boolean; reason: string | null; catch: Catch | null }
+/** One tap from the Home Screen: a minute of fishing time and one bait, with no reeling to get wrong. */
+export function quickCast(s: Save, rng: Rng): QuickCast {
+  if (s.ms < QUICK_CAST_MS) return { save: s, ok: false, reason: 'Move to earn fishing time', catch: null }
+  if (baitLeft(s) <= 0) return { save: s, ok: false, reason: 'Out of bait', catch: null }
+  const cast = spendTime(castOff(s, false, rng), QUICK_CAST_MS)
+  if (rng() > 0.7 + baitOf(s.bait).hold * 0.6) return { save: cast, ok: true, reason: 'It got away', catch: null }
+  const got = rollCatch(s, rng)
+  return { save: land(cast, got), ok: true, reason: null, catch: got }
+}
+
+const UNITS = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi']
+export function short(n: number): string {
+  if (n < 10_000) return Math.floor(n).toLocaleString('en-GB')
+  let u = 0
+  while (n >= 999.5 && u < UNITS.length - 1) { n /= 1000; u++ }
+  return `${n < 10 ? n.toFixed(2) : n < 100 ? n.toFixed(1) : Math.round(n)}${UNITS[u]}`
+}
+export const clock = (ms: number) => { const s = Math.ceil(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return h ? `${h}h ${String(m).padStart(2, '0')}m` : `${m}:${String(s % 60).padStart(2, '0')}` }
+export const label = (c: Catch) => `${c.finish ? `${c.finish} ` : ''}${c.name}`
+export const knownFish = (s: Save) => DEX.filter(d => s.dex[d.sprite.name]).length
+/** Small, fast and seedable. */
+export const seeded = (seed: number): Rng => () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }

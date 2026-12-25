@@ -1,0 +1,22 @@
+name Moon Cheese
+about .
+color o #6a6fa8
+color m #fdf6d0
+color s #dccf9c
+color h #a89e78
+color b #9fd8ff
+fx glow color=#cfe4ff size=2 power=0.3 every=3
+anchor grip 6,6
+frame idle
+.b..oooo....
+...ommmmoo..
+..ommhmoo...
+.ommmmo.....
+.omsmmo...b.
+.ommmmo.....
+.omhhmmo..oo
+.osmhmmmoomo
+..osmmmmmso.
+...osssmso..
+b...ooooo...
+............

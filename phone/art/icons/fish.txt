@@ -1,0 +1,22 @@
+name fish
+about .
+color o #17456e
+color b #49c8ff
+color l #c5f3ff
+color d #2690d8
+color e #10233c
+color y #ffc83d
+anchor grip 6,6
+frame idle
+............
+.....oooo...
+....oyyyo..o
+..ooobbbooyo
+.obblllbboyo
+obbbbbbbbbyo
+obebbbdbbdyo
+obbbbdbbddyo
+.obbbbbddoyo
+..oodddoo.oo
+....oyo.....
+.....o......

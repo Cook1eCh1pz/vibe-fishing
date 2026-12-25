@@ -1,0 +1,22 @@
+name watch
+about .
+color o #1c4a3a
+color g #38e08c
+color l #c6ffdf
+color w #ffffff
+color d #1da866
+color k #17352b
+anchor grip 6,6
+frame idle
+....oooo....
+....oggo....
+..oooooooo..
+.oglllllgdo.
+oglwwkwwwgdo
+oglwwkwwwwdo
+oglwwkkkwwdo
+oglwwwwwwwdo
+oggwwwwwwddo
+.oggwwwwddo.
+..ogddddoo..
+...oooooo...

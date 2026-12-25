@@ -1,0 +1,22 @@
+name crown
+about .
+color o #7a4300
+color y #ffcf3a
+color l #fff1a0
+color d #eb9a1c
+color r #ff4f6d
+color b #4ab8ff
+anchor grip 6,6
+frame idle
+............
+.o...oo...o.
+oyo.oyyo.oyo
+oyyooylooyyo
+olyyylyyyydo
+olyyyyyyyydo
+olyyyyyyyydo
+olybyyryybdo
+olyyyyyyyydo
+oddddddddddo
+.oooooooooo.
+............
