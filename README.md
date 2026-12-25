@@ -4,6 +4,8 @@ An idle fishing game that lives above your Claude Code prompt. Type `/vibe-fishi
 
 ![A polar bear in a yellow rain hat fishing at night beside a worm in a bucket](docs/scene.png)
 
+**On a phone?** [Touch Bass](phone/README.md) is the same fish in an idle game that runs on exercise: steps buy bait, calories buy rods, and workouts are fishing energy.
+
 ## Install
 
 Type this in Claude Code (2.1.275 or later):
@@ -49,6 +51,7 @@ Try a copy from disk with `claude --plugin-dir <this folder>`.
 - `hooks/game.ts` has the rules, `hooks/menu.ts` the menu, `hooks/scene.ts` and `hooks/sky.ts` the drawing, `hooks/register.tsx` the plugin.
 - `node tools/preview.mjs out.html scene` (or `menu`) shows real panel frames in a browser. `node tools/pace.mjs` plays through the prices.
 - `claude plugin validate .` and `claude plugin test .` check it.
+- `phone/` is Touch Bass. It reads the drawings from `hooks/art-data.ts`, and the plugin does not use anything in it.
 - [DESIGN.md](DESIGN.md) explains the game design.
 
 [MIT licence](LICENSE). An independent fan project, not made or endorsed by Anthropic.

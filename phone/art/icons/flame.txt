@@ -1,0 +1,21 @@
+name flame
+about .
+color o #7e1e0c
+color r #ff5426
+color y #ffc22e
+color w #fff3b0
+color d #d93414
+anchor grip 6,6
+frame idle
+.....o......
+....oro.....
+....orro....
+...orrro.o..
+.o.orrrooro.
+orororyrrro.
+orrrryyrrrro
+orryyyyyrrdo
+orrywwyyrrdo
+odrywwwyrdo.
+.odywwyddo..
+..oooooo....

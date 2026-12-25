@@ -1,0 +1,22 @@
+name Glow Grub
+about .
+color o #1f5a2a
+color g #7dff5a
+color l #e4ffb8
+color d #38c44c
+color e #12301a
+fx glow color=#7dff5a size=2 power=0.45 every=2
+anchor grip 6,6
+frame idle
+............
+............
+....oooo....
+...ogllgo...
+..ogglggdo..
+.ogegegggdo.
+.oggggdggdo.
+.ogllgdggdo.
+..ogggdgdo..
+...odoodoo..
+...o..o..o..
+............

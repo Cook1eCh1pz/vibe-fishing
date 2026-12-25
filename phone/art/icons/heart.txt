@@ -1,0 +1,20 @@
+name heart
+about .
+color o #7a1230
+color r #ff4568
+color l #ffb0c0
+color d #d11f48
+anchor grip 6,6
+frame idle
+............
+..ooo..ooo..
+.olrroorrro.
+olrrrrrrrrdo
+olrrrrrrrrdo
+orrrrrrrrrdo
+orrrrrrrrddo
+.orrrrrrddo.
+..orrrrddo..
+...orrddo...
+....oddo....
+.....oo.....

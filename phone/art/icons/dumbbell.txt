@@ -1,0 +1,21 @@
+name dumbbell
+about .
+color o #1d2238
+color g #8f9ab8
+color l #dbe3f7
+color d #5b6585
+color r #ff5a5a
+anchor grip 6,6
+frame idle
+............
+............
+.ooo....ooo.
+olgdo..olgdo
+olgdooooglgo
+orrdllllgrro
+orrdggggdrro
+olgdoooodlgo
+olgdo..olgdo
+.ooo....ooo.
+............
+............

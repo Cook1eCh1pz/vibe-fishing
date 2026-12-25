@@ -1,0 +1,21 @@
+name bag
+about .
+color o #6a1f3c
+color p #ff5f8f
+color l #ffb3cb
+color d #d63a6c
+color w #ffffff
+anchor grip 6,6
+frame idle
+....oooo....
+...oo..oo...
+...o....o...
+.oooooooooo.
+.olpppppppo.
+.olpwppwpdo.
+.olpwppwpdo.
+.olppwwppdo.
+.olppppppdo.
+.oppppppddo.
+.opddddddoo.
+.oooooooooo.

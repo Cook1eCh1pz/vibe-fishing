@@ -1,0 +1,2 @@
+{ "name": "Touch Bass", "short_name": "Touch Bass", "description": "An idle fishing game that runs on exercise.", "id": "./", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait", "background_color": "#0b1030", "theme_color": "#0b1030",
+  "icons": [{ "src": "icon-180.png", "sizes": "180x180", "type": "image/png" }, { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }] }

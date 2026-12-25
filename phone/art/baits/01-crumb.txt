@@ -1,0 +1,20 @@
+name Bread Crumbs
+about .
+color o #8a5a2c
+color b #e0ab62
+color l #f6d596
+color d #b97f3e
+anchor grip 6,6
+frame idle
+............
+............
+......oo....
+.....ollo...
+..oo.obbdo..
+.ollo.oddo..
+.obbdo.oo...
+..oddo..oo..
+...oo..ollo.
+.oo....obdo.
+olbo....oo..
+.oo.........
