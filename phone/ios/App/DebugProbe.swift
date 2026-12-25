@@ -17,6 +17,7 @@ struct DebugProbe: View {
                         .accessibilityElement()
                         .accessibilityIdentifier("probe")
                         .accessibilityLabel(text)
+                        .onChange(of: text, initial: true) { _, text in NSLog("PROBE %@", text) }
                 }
             }
     }

@@ -22,14 +22,12 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 24 }
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
       - &game
         name: Build the web game
-        run: |
-          if [ -f ../package-lock.json ]; then (cd .. && npm ci && node build.mjs); fi
-          scripts/prepare.sh
+        run: scripts/prepare.sh
       - &project
         name: Make the Xcode project
         run: |
@@ -48,6 +46,8 @@ jobs:
           set -o pipefail
           xcodebuild build-for-testing -project TouchBass.xcodeproj -scheme TouchBass -destination "id=$SIM" \
             -derivedDataPath build/dd | tee build/build.log | grep -E "error:|warning:|BUILD|\*\*" || { tail -60 build/build.log; exit 1; }
+          # The .ipa job looks for this name to prove test code stays out of Release, so it must be findable here.
+          strings -a build/dd/Build/Products/Debug-iphonesimulator/TouchBass.app/TouchBass.debug.dylib | grep -q DebugProbe
       - name: Unit tests and widget pictures
         run: &run-tests |
           set -o pipefail
@@ -63,6 +63,19 @@ jobs:
         continue-on-error: true
         run: *run-tests
         env: { RESULT: home, ONLY: TouchBassUITests/HomeScreenTests }
+      - name: Runs without its entitlements
+        # What most sideload signers leave: no HealthKit, no App Group. The app has to start and say so.
+        run: |
+          xcodebuild build -quiet -project TouchBass.xcodeproj -scheme TouchBass -destination "id=$SIM" \
+            -derivedDataPath build/bare CODE_SIGN_ENTITLEMENTS=
+          xcrun simctl uninstall "$SIM" com.cook1ech1pz.touchbass
+          xcrun simctl install "$SIM" build/bare/Build/Products/Debug-iphonesimulator/TouchBass.app
+          xcrun simctl launch --stdout="$PWD/build/bare.out" --stderr="$PWD/build/bare.out" "$SIM" com.cook1ech1pz.touchbass -tbProbe
+          sleep 20
+          mkdir -p build/shots && xcrun simctl io "$SIM" screenshot build/shots/app-without-entitlements.png
+          xcrun simctl spawn "$SIM" log show --last 1m --predicate 'process == "TouchBass" AND (eventMessage BEGINSWITH "PROBE" OR eventMessage BEGINSWITH "health:")' --style compact | tee build/bare.log
+          grep -q '"status":"unavailable"' build/bare.log
+          xcrun simctl spawn "$SIM" launchctl list | grep -q com.cook1ech1pz.touchbass
       - name: Collect pictures
         if: always()
         run: |
@@ -76,6 +89,11 @@ jobs:
                 fs.copyFileSync(dir + "/" + a.exportedFileName, to + "/" + a.suggestedHumanReadableName.replace(/_\d+_[0-9A-F-]{36}/, ""))' "$out" build/shots
           done
           ls -la build/shots
+          # Small copies in the log, for reading a run from a phone or through a proxy that blocks artifact storage.
+          for f in build/shots/*.png; do
+            sips -s format jpeg -s formatOptions 70 -Z 900 "$f" --out /tmp/s.jpg >/dev/null
+            echo "SHOT $(basename "$f" .png) $(base64 -i /tmp/s.jpg)"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: screenshots, path: phone/ios/build/shots, if-no-files-found: ignore }
@@ -84,9 +102,9 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 24 }
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
       - *game
       - *project
       - name: Build for the iPhone, unsigned
@@ -115,7 +133,7 @@ jobs:
             if plutil -extract NSHealthUpdateUsageDescription raw "$b/Info.plist"; then echo "::error::Release must not ask to write Health data"; exit 1; fi
             lipo -archs "$b/$(plutil -extract CFBundleExecutable raw "$b/Info.plist")"
           done
-          if strings "$app/TouchBass" | grep -q tbSeedHealth; then echo "::error::debug code in Release"; exit 1; fi
+          if strings -a "$app/TouchBass" | grep -q DebugProbe; then echo "::error::debug code in Release"; exit 1; fi
           test -f "$app/dist/index.html" && test -f "$app/PlugIns/TouchBassWidget.appex/core.js"
           ls -la build/TouchBass.ipa
       - uses: actions/upload-artifact@v4
@@ -129,7 +147,7 @@ jobs:
       contents: write
     defaults: { run: { working-directory: . } }
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v5
         with: { name: TouchBass.ipa }
       - env:
           GH_TOKEN: ${{ github.token }}
@@ -164,9 +182,9 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 24 }
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
       - *game
       - *project
       - name: Archive, sign and upload

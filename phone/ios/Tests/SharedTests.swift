@@ -97,11 +97,8 @@ final class DayMathTests: XCTestCase {
         XCTAssertEqual(DayMath.minutes([], in: days[6]), 0)
     }
 
-    func testWalkLastsUntilTheNextActivity() {
-        let now = at("2026-12-25T12:00:00Z")
-        let list = [MotionReader.Activity(start: now - 600, active: false), .init(start: now - 300, active: true),
-                    .init(start: now - 180, active: false), .init(start: now - 60, active: true)]
-        XCTAssertEqual(MotionReader.spans(list, now).map(\.duration), [120, 60])
+    func testStepsAloneStillEarnTime() {
+        XCTAssertEqual(MotionReader.totals(steps: 8123), DayTotals(steps: 8123, kcal: 324, min: 81))
     }
 
     func testDaysJSON() {

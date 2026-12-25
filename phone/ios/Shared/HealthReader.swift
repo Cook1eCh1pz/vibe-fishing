@@ -31,13 +31,8 @@ struct HealthReader {
         do {
             let asked = try await store.statusForAuthorizationRequest(toShare: [], read: Self.readTypes)
             guard asked == .unnecessary else { return HealthReading(status: .denied) }
-            var days = try await healthDays(now)
-            let total = days.values.reduce(into: DayTotals()) { $0.steps += $1.steps; $0.kcal += $1.kcal; $0.min += $1.min }
-            // Without a Watch, Health has steps but no exercise minutes unless a workout was logged.
-            if total.min == 0, total.steps > 0, let walked = await MotionReader(calendar: calendar).minutes(mayAsk, now) {
-                for (key, min) in walked { days[key, default: DayTotals()].min = min }
-            }
-            return HealthReading(days: days, status: total == DayTotals() ? .denied : .ok)
+            let days = try await healthDays(now)
+            return HealthReading(days: days, status: days.values.allSatisfy { $0 == DayTotals() } ? .denied : .ok)
         } catch let error as HKError where error.code == .errorDatabaseInaccessible {
             return nil
         } catch {

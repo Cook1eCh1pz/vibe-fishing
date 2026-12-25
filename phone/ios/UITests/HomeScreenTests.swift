@@ -23,7 +23,8 @@ final class HomeScreenTests: XCTestCase {
         snap("gallery-search")
         let result = home.staticTexts.matching(NSPredicate(format: "label == 'Touch Bass'")).firstMatch
         XCTAssertTrue(result.waitForExistence(timeout: 15), home.debugDescription)
-        result.tap()
+        // The row is not "hittable" to XCTest, though a finger can press it.
+        result.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         sleep(4)
         snap("gallery-small")
         home.swipeLeft()

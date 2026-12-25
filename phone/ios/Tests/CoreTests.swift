@@ -32,10 +32,10 @@ final class CoreTests: XCTestCase {
     func testCreditIsPaidOnce() throws {
         let fresh = try XCTUnwrap(core.newSave(now))
         let first = try XCTUnwrap(core.credit(fresh, days: DayMath.json([today: DayTotals(steps: 4321, kcal: 210, min: 30)]), now: now))
-        XCTAssertEqual([first.gained.steps, first.gained.kcal, first.gained.min], [4321, 210, 30])
+        XCTAssertEqual([first.gained.steps, first.gained.kcal, first.gained.min], [4321, 210, 43], "no Watch: 100 steps make a minute")
         XCTAssertGreaterThan(try XCTUnwrap(SaveStore.rev(first.save)), try XCTUnwrap(SaveStore.rev(fresh)))
         let again = try XCTUnwrap(core.credit(first.save, days: DayMath.json([today: DayTotals(steps: 4400, kcal: 210, min: 30)]), now: now))
-        XCTAssertEqual([again.gained.steps, again.gained.kcal, again.gained.min], [79, 0, 0])
+        XCTAssertEqual([again.gained.steps, again.gained.kcal, again.gained.min], [79, 0, 1])
     }
 
     func testWidgetCreditsOnceAndLeavesALockedPhoneAlone() throws {
@@ -72,6 +72,27 @@ final class CoreTests: XCTestCase {
             let state = try XCTUnwrap(WidgetModel.entry(size: size, store: store, core: core, now: now).state)
             XCTAssertNotNil(Picture.make(state), "\(size): \(state.w)x\(state.h) with \(state.px.count) characters")
         }
+    }
+
+    /// iOS ends a widget that uses more than about 30 MB. This is the part of that which is ours.
+    func testOneRefreshFitsInAWidgetsMemory() throws {
+        store.put(try richSave())
+        core = nil
+        let before = Self.footprint
+        let entry = WidgetModel.entry(size: CGSize(width: 364, height: 170), store: store, now: now)
+        let picture = Picture.make(try XCTUnwrap(entry.state))
+        let used = Double(Self.footprint - before) / 1_048_576
+        print("PROBE one refresh used \(used) MB")
+        XCTAssertNotNil(picture)
+        XCTAssertLessThan(used, 18)
+    }
+
+    private static var footprint: Int64 {
+        var info = task_vm_info_data_t(), count = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / 4)
+        _ = withUnsafeMutablePointer(to: &info) {
+            $0.withMemoryRebound(to: integer_t.self, capacity: Int(count)) { task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &count) }
+        }
+        return Int64(info.phys_footprint)
     }
 
     // MARK: Pictures of the widgets, kept as attachments

@@ -47,7 +47,7 @@ targets:
         UIRequiresFullScreen: true
         ITSAppUsesNonExemptEncryption: false
         NSHealthShareUsageDescription: &health "Your steps buy bait, the calories you burn buy rods, and your exercise minutes are your fishing time."
-        NSMotionUsageDescription: &motion "Counts your steps and active minutes when Apple Health can't, so your walks still pay for fishing."
+        NSMotionUsageDescription: &motion "Counts your steps when Apple Health can't, so your walks still pay for fishing."
     entitlements:
       path: Generated/App.entitlements
       properties: &ents

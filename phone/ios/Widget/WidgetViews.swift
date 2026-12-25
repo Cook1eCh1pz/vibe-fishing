@@ -61,7 +61,7 @@ struct MediumView: View {
                 } else {
                     VStack(alignment: .leading, spacing: 5) {
                         if let last = state.last { Pill("fish.fill", last.name, Color(hex: last.color)) }
-                        Pill("circle.circle.fill", "\(state.bait.name) ×\(state.bait.count.short)", .pink)
+                        Pill("circle.circle.fill", state.baitText, .pink)
                     }
                 }
                 Spacer(minLength: 0)
@@ -219,7 +219,7 @@ struct RectangularView: View {
                 Label(state.minutesText, systemImage: "stopwatch.fill")
             }
             .font(.system(size: 14, weight: .bold, design: .rounded))
-            Text(state.canCast ? "\(state.bait.name) ×\(state.bait.count.short)" : state.hint)
+            Text(state.canCast ? state.baitText : state.hint)
                 .font(.system(size: 12, weight: .semibold, design: .rounded))
                 .opacity(0.8)
         }
@@ -240,6 +240,8 @@ struct TightLabel: LabelStyle {
 
 extension WidgetState {
     var minutesText: String { "\(minutes.short)m" }
+    /// A count of -1 is bait that never runs out.
+    var baitText: String { bait.count < 0 ? bait.name : "\(bait.name) ×\(bait.count.short)" }
 }
 
 extension Double {

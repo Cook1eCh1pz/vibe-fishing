@@ -10,7 +10,7 @@ struct FishEntry: TimelineEntry {
 
 enum WidgetModel {
     /// Points across one picture pixel. The picture is drawn slightly too big and centred, so pixels stay square.
-    static let pixel: CGFloat = 3
+    static let pixel: CGFloat = 2
 
     static func entry(size: CGSize, store: SaveStore = .shared, core: Core? = .bundled(), now: Date = .now) -> FishEntry {
         guard let core, let save = store.save ?? core.newSave(now) else { return FishEntry(date: now) }

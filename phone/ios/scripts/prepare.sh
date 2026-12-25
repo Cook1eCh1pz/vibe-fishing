@@ -1,8 +1,8 @@
 #!/bin/bash
-# Puts the web game where the Xcode project expects it. Uses the stub only when phone/dist was not built.
+# Builds the web game and puts it where the Xcode project expects it.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+(cd .. && npm ci --no-audit --no-fund && node build.mjs)
 rm -rf build/web && mkdir -p build/web
-if [ -f ../dist/index.html ] && [ -f ../dist/core.js ]; then src=../dist; else src=stub; fi
-cp -R "$src" build/web/dist
-echo "web game: $src"
+cp -R ../dist build/web/dist
+cp ../dist/icon-1024.png App/Assets.xcassets/AppIcon.appiconset/icon.png

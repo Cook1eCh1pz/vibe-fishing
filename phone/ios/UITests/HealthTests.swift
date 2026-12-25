@@ -5,8 +5,23 @@ final class HealthTests: XCTestCase {
 
     override func setUp() { continueAfterFailure = false }
 
+    /// A new player: the page's own button opens the real Health sheet, and an empty Health is not a crash.
+    func test1FirstRun() throws {
+        app.launchArguments = ["-tbProbe"]
+        app.launch()
+        let answer = app.webViews.buttons["No, just my phone"]
+        XCTAssertTrue(answer.waitForExistence(timeout: 60), app.debugDescription)
+        sleep(2)
+        snap("app-welcome")
+        answer.tap()
+        try acceptHealthSheet()
+        XCTAssertTrue(wait(30) { $0.contains("\"status\":\"denied\"") && $0.contains("\"steps\":0}") }, probe())
+        sleep(2)
+        snap("app-first-run")
+    }
+
     /// A real sample in Apple Health, through the real permission sheet, into the page, and back out of its save.
-    func testStepsReachThePage() throws {
+    func test2StepsReachThePage() throws {
         app.launchArguments = ["-tbSeedHealth", "-tbProbe"]
         app.launch()
         try acceptHealthSheet()
