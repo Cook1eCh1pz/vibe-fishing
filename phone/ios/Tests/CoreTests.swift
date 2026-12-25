@@ -69,8 +69,10 @@ final class CoreTests: XCTestCase {
         // Widget sizes in points, from the iPhone SE to the Pro Max.
         for size in [CGSize(width: 141, height: 141), .init(width: 170, height: 170), .init(width: 292, height: 141), .init(width: 364, height: 170)] {
             store.put(save)
-            let state = try XCTUnwrap(WidgetModel.entry(size: size, store: store, core: core, now: now).state)
-            XCTAssertNotNil(Picture.make(state), "\(size): \(state.w)x\(state.h) with \(state.px.count) characters")
+            let entry = WidgetModel.entry(size: size, store: store, core: core, now: now)
+            let state = try XCTUnwrap(entry.state)
+            let picture = try XCTUnwrap(Picture.make(state), "\(size): \(state.w)x\(state.h) with \(state.px.count) characters")
+            XCTAssertGreaterThanOrEqual(CGFloat(picture.height) * WidgetModel.pixel, size.height)
         }
     }
 

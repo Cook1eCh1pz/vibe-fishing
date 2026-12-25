@@ -28,13 +28,13 @@ struct SmallView: View {
 
     var body: some View {
         VStack(spacing: 6) {
-            HStack(spacing: 5) {
+            HStack(spacing: 0) {
                 Pill("shoeprints.fill", state.stepsText, .mint)
-                Spacer(minLength: 0)
+                Spacer(minLength: 4)
                 Pill("stopwatch.fill", state.minutesText, .cyan)
             }
-            Spacer(minLength: 0)
             if let note { NoteView(note: note) }
+            Spacer(minLength: 0)
             CastButton(state: state)
         }
         .padding(10)
@@ -77,13 +77,13 @@ struct Pill: View {
     init(_ icon: String, _ text: String, _ tint: Color) { (self.icon, self.text, self.tint) = (icon, text, tint) }
 
     var body: some View {
-        HStack(spacing: 4) {
-            Image(systemName: icon).font(.system(size: 11, weight: .black)).foregroundStyle(tint)
+        HStack(spacing: 3) {
+            Image(systemName: icon).font(.system(size: 10, weight: .black)).foregroundStyle(tint)
             Text(text).font(.system(size: 13, weight: .heavy, design: .rounded)).foregroundStyle(.white)
         }
         .lineLimit(1)
-        .minimumScaleFactor(0.7)
-        .padding(.horizontal, 7)
+        .minimumScaleFactor(0.6)
+        .padding(.horizontal, 6)
         .frame(height: 24)
         .background(Chunk(fill: .ink))
     }
@@ -159,7 +159,7 @@ struct SceneView: View {
     var body: some View {
         Color.ink.overlay {
             if let state, let picture = Picture.make(state) {
-                scene(picture).frame(width: CGFloat(state.w) * WidgetModel.pixel, height: CGFloat(state.h) * WidgetModel.pixel)
+                scene(picture).frame(width: CGFloat(state.w) * WidgetModel.pixel, height: CGFloat(picture.height) * WidgetModel.pixel)
             }
         }
         .clipped()
@@ -173,15 +173,19 @@ struct SceneView: View {
 }
 
 enum Picture {
-    /// "rrggbb" for each pixel, row by row.
+    /// "rrggbb" for each pixel, row by row. The lowest rows repeat to make the extra ground.
     static func make(_ state: WidgetState) -> CGImage? {
         let hex = Array(state.px.utf8), count = state.w * state.h
         guard count > 0, hex.count == count * 6 else { return nil }
         func nibble(_ c: UInt8) -> UInt8 { c < 58 ? c &- 48 : (c | 32) &- 87 }
         var bytes = [UInt8](repeating: 0, count: count * 3)
         for i in bytes.indices { bytes[i] = nibble(hex[i * 2]) << 4 | nibble(hex[i * 2 + 1]) & 15 }
+        let row = state.w * 3, ground = 6
+        guard state.h >= ground else { return nil }
+        for _ in 0..<WidgetModel.lift { bytes += bytes[(bytes.count - ground * row)..<(bytes.count - (ground - 1) * row)] }
+        let height = state.h + WidgetModel.lift
         guard let data = CGDataProvider(data: Data(bytes) as CFData), let space = CGColorSpace(name: CGColorSpace.sRGB) else { return nil }
-        return CGImage(width: state.w, height: state.h, bitsPerComponent: 8, bitsPerPixel: 24, bytesPerRow: state.w * 3,
+        return CGImage(width: state.w, height: height, bitsPerComponent: 8, bitsPerPixel: 24, bytesPerRow: state.w * 3,
                        space: space, bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.none.rawValue),
                        provider: data, decode: nil, shouldInterpolate: false, intent: .defaultIntent)
     }

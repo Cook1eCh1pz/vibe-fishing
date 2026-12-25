@@ -7,6 +7,10 @@ final class HomeScreenTests: XCTestCase {
     override func setUp() { continueAfterFailure = false }
 
     func testWidgetOnTheHomeScreen() throws {
+        let app = XCUIApplication()
+        app.launch()
+        XCTAssertTrue(app.webViews.staticTexts["46:00"].waitForExistence(timeout: 30), "HealthTests runs first and fills the wallet")
+        sleep(2)
         XCUIDevice.shared.press(.home)
         sleep(2)
         XCUIDevice.shared.press(.home)
@@ -38,8 +42,16 @@ final class HomeScreenTests: XCTestCase {
         let cast = home.buttons["CAST"]
         XCTAssertTrue(cast.waitForExistence(timeout: 15), home.debugDescription)
         cast.tap()
-        sleep(4)
+        // One cast costs a minute.
+        let paid = home.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '45m'")).firstMatch
+        let worked = paid.waitForExistence(timeout: 20)
         snap("home-widget-after-cast")
+        XCTAssertTrue(worked, "CAST did nothing\n\(home.debugDescription)")
+        // The app was only asleep, so this is the page being handed the widget's newer save.
+        app.activate()
+        let seen = app.webViews.staticTexts["45:00"].waitForExistence(timeout: 20)
+        snap("app-after-widget-cast")
+        XCTAssertTrue(seen, "the page kept its old save\n\(app.debugDescription)")
     }
 
     private func tap(_ names: [String]) {

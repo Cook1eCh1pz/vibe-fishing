@@ -11,11 +11,13 @@ struct FishEntry: TimelineEntry {
 enum WidgetModel {
     /// Points across one picture pixel. The picture is drawn slightly too big and centred, so pixels stay square.
     static let pixel: CGFloat = 2
+    /// Rows of extra ground under the picture, so the dock and the angler stand above the button.
+    static let lift = 10
 
     static func entry(size: CGSize, store: SaveStore = .shared, core: Core? = .bundled(), now: Date = .now) -> FishEntry {
         guard let core, let save = store.save ?? core.newSave(now) else { return FishEntry(date: now) }
         var state = core.widget(save, now: now, width: Int((size.width / pixel).rounded(.up)),
-                                height: Int((size.height / pixel).rounded(.up)), seed: Int(now.timeIntervalSince1970 / 900))
+                                height: Int((size.height / pixel).rounded(.up)) - lift, seed: Int(now.timeIntervalSince1970 / 900))
         if store.save == nil {
             state?.canCast = false
             // Without the shared group this widget can never see the app's save, so it must not pretend to play.

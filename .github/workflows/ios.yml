@@ -135,6 +135,8 @@ jobs:
           done
           if strings -a "$app/TouchBass" | grep -q DebugProbe; then echo "::error::debug code in Release"; exit 1; fi
           test -f "$app/dist/index.html" && test -f "$app/PlugIns/TouchBassWidget.appex/core.js"
+          # Without this the CAST button is drawn but dead.
+          grep -q CastIntent "$app/PlugIns/TouchBassWidget.appex/Metadata.appintents/extract.actionsdata"
           ls -la build/TouchBass.ipa
       - uses: actions/upload-artifact@v4
         with: { name: TouchBass.ipa, path: phone/ios/build/TouchBass.ipa, if-no-files-found: error }
