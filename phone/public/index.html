@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Touch Bass</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="A fishing game you can only play by moving. Steps buy bait, calories buy rods, exercise is fishing time.">
+<meta name="theme-color" content="#0b1030">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Touch Bass">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<header id="hud"></header>
+<div id="spot"></div>
+<div id="callout" aria-live="polite"></div>
+<section id="meter" hidden><div class="track"><i class="perfect"></i><b></b></div><p>Let go in the gold</p></section>
+<section id="reel" hidden>
+  <div class="track"><b class="mark"></b><canvas class="fishy" width="12" height="12"></canvas></div>
+  <div class="fill"><i></i></div>
+  <p>Hold to pull right, let go to drift left</p>
+</section>
+<div id="touch" hidden></div>
+<div id="controls"></div>
+<nav id="tabs" aria-label="Sections"></nav>
+<main id="sheet" hidden></main>
+<div id="reveal" role="dialog" aria-label="Your catch" hidden></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="modal" role="dialog" aria-modal="true" hidden></div>
+<script src="game.js"></script>
+</body>
+</html>
